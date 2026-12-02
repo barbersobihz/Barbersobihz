@@ -879,6 +879,57 @@ location.reload();
 };r.readAsText(f);
 
 }
+  
+// سازگاری با مرورگر آیفون و Safari
+document.querySelectorAll("[id]").forEach(function(el){
+  window[el.id] = el;
+});
+
+// اصلاح ثبت‌نام
+window.registerUser = function(){
+  const f = $("first").value.trim();
+  const l = $("last").value.trim();
+  const p = $("phone").value.trim();
+
+  if(!f || !l){
+    alert("نام و نام خانوادگی را وارد کن");
+    return;
+  }
+
+  const u = {
+    id:"BS"+Date.now().toString().slice(-7),
+    first:f,
+    last:l,
+    phone:p,
+    points:signupPoints
+  };
+
+  users.push(u);
+  history.push({
+    id:u.id,
+    text:"هدیه عضویت",
+    points:signupPoints,
+    date:new Date().toLocaleDateString("fa-IR")
+  });
+
+  saveAll();
+  openUser(u.id);
+};
+
+// اصلاح ورود مدیریت
+window.loginAdmin = function(){
+  const pass = $("adminPass").value;
+
+  if(pass !== ADMIN_PASSWORD){
+    alert("رمز مدیریت اشتباه است");
+    return;
+  }
+
+  $("admin").classList.remove("hidden");
+  adminRender();
+  alert("ورود به پنل مدیریت موفق بود");
+};
+
 
 applyDesign();renderPublic();
 
