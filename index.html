@@ -1,4 +1,4 @@
- <!doctype html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -137,7 +137,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
     <button class="ghost" onclick="logout()">خروج</button>
   </div>
 
-  <!-- Avatar bar -->
   <div class="avatarBox">
     <div id="avatarSmall"></div>
     <div class="avatarInfo">
@@ -147,7 +146,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
     </div>
   </div>
 
-  <!-- Member card -->
   <section class="member">
     <div class="muted">BARBERSOBIHZ • MEMBER CARD</div>
     <div class="pts" id="points">0</div>
@@ -157,7 +155,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
     <div class="code" id="memberCode"></div>
   </section>
 
-  <!-- VIP Card -->
   <div id="vipCardHolder" class="hidden" style="margin-top:13px"></div>
 
   <div class="grid">
@@ -270,7 +267,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
   <section id="c-gallery" class="section">
     <div class="card"><h3>نمونه‌کارها 📸</h3><p class="muted">عکس‌ها و ویدیوهای نمونه‌کار را ببین.</p><div class="gallery" id="customerGallery"></div></div>
   </section>
-  
+
   <!-- FAQ -->
   <section id="c-faq" class="section">
     <div class="card">
@@ -490,6 +487,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
       <button class="ghost" onclick="backup()">دانلود پشتیبان</button>
       <input id="restoreFile" type="file" accept="application/json">
       <button class="ghost" onclick="restoreBackup()">بازیابی</button>
+      <hr style="border-color:var(--line)">
+      <h3>ثبت دائمی تغییرات (برای همه)</h3>
+      <p class="muted">اگر قیمت‌ها یا جوایز را عوض کردی، این دکمه را بزن و کد گرفته شده را در فایل اصلی سایت جایگزین کن تا برای همه اعمال شود.</p>
+      <button class="purple" style="width:100%" onclick="generateHardcode()">دریافت کد آپدیت قیمت‌ها و جوایز</button>
     </div>
   </section>
 </div>
@@ -505,21 +506,19 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 
 <div id="toast" class="toast hidden"></div><script>
 const $=id=>document.getElementById(id);
-const defaults={
- brand:'BARBERSOBIHZ 💈',slogan:'باشگاه اختصاصی مشتریان',color:'#d8b15e',
- adminPass:'362946',hours:'شنبه تا پنجشنبه ۱۰ تا ۲۲',
- users:[],bookings:[],messages:[],history:[],news:[],media:[],ads:[],
- faqs:[],
- rewards:[{name:'تخفیف ویژه',cost:100},{name:'اصلاح رایگان',cost:200},{name:'جایزه ویژه',cost:500}],
- services:[{name:'اصلاح مو',price:'۱۵۰ هزار تومان'},{name:'اصلاح و فید',price:'۲۰۰ هزار تومان'},{name:'اصلاح مو و ریش',price:'۲۵۰ هزار تومان'}],
- missions:[
-  {id:'m1',title:'اصلاح مو واقعی',reward:100,desc:'یه بار اصلاح مو انجام بده'},
-  {id:'m2',title:'فید + ریش',reward:150,desc:'فید و ریش کامل'},
-  {id:'m3',title:'معرفی دوست جدید',reward:200,desc:'یه دوستت رو معرفی کن'},
-  {id:'m4',title:'۷ روز ورود پیاپی',reward:50,desc:'۷ روز پشت‌سرهم وارد شو'},
-  {id:'m5',title:'اولین نوبت آنلاین',reward:30,desc:'اولین نوبتت رو ثبت کن'}
- ],
- shop:[
+
+// ⬇️ قیمت‌ها و جوایز جدید شما (هاردکد شده) ⬇️
+let defaultServices = [
+  {name:'اصلاح مو',price:'۵۰۰ هزار تومان'},
+  {name:'اصلاح و فید',price:'۵۵۰ هزار تومان'},
+  {name:'اصلاح مو و ریش',price:'۶۰۰ هزار تومان'}
+];
+let defaultRewards = [
+  {name:'۲۰٪ تخفیف روی تمام خدمات',cost:1500},
+  {name:'پاکسازی صورت',cost:2500},
+  {name:'اصلاح رایگان',cost:4000}
+];
+let defaultShop = [
   {id:'s1',cat:'hair',name:'موی مرتب',price:80,icon:'💇'},
   {id:'s2',cat:'hair',name:'موی فشن',price:200,icon:'💈'},
   {id:'s3',cat:'hair',name:'موی سلطنتی',price:400,icon:'👑'},
@@ -530,7 +529,23 @@ const defaults={
   {id:'s8',cat:'acc',name:'ساعت',price:180,icon:'⌚'},
   {id:'s9',cat:'acc',name:'گردنبند طلا',price:350,icon:'📿'},
   {id:'s10',cat:'acc',name:'تاج VIP',price:600,icon:'👑'}
- ]
+];
+let defaultMissions = [
+  {id:'m1',title:'اصلاح مو واقعی',reward:100,desc:'یه بار اصلاح مو انجام بده'},
+  {id:'m2',title:'فید + ریش',reward:150,desc:'فید و ریش کامل'},
+  {id:'m3',title:'معرفی دوست جدید',reward:200,desc:'یه دوستت رو معرفی کن'},
+  {id:'m4',title:'۷ روز ورود پیاپی',reward:50,desc:'۷ روز پشت‌سرهم وارد شو'},
+  {id:'m5',title:'اولین نوبت آنلاین',reward:30,desc:'اولین نوبتت رو ثبت کن'}
+];
+
+const defaults={
+ brand:'BARBERSOBIHZ 💈',slogan:'باشگاه اختصاصی مشتریان',color:'#d8b15e',
+ adminPass:'362946',hours:'شنبه تا پنجشنبه ۱۰ تا ۲۲',
+ users:[],bookings:[],messages:[],history:[],news:[],media:[],ads:[],faqs:[],
+ rewards:JSON.parse(JSON.stringify(defaultRewards)),
+ services:JSON.parse(JSON.stringify(defaultServices)),
+ missions:JSON.parse(JSON.stringify(defaultMissions)),
+ shop:JSON.parse(JSON.stringify(defaultShop))
 };
 
 function readData(){
@@ -539,27 +554,17 @@ function readData(){
   return {...defaults,...p,
    users:p.users||[],bookings:p.bookings||[],messages:p.messages||[],history:p.history||[],
    news:p.news||[],media:p.media||[],ads:p.ads||[],faqs:p.faqs||[],
-   rewards:p.rewards||JSON.parse(JSON.stringify(defaults.rewards)),
-   services:p.services||JSON.parse(JSON.stringify(defaults.services)),
-   missions:p.missions||JSON.parse(JSON.stringify(defaults.missions)),
-   shop:p.shop||JSON.parse(JSON.stringify(defaults.shop))
+   rewards:p.rewards||JSON.parse(JSON.stringify(defaultRewards)),
+   services:p.services||JSON.parse(JSON.stringify(defaultServices)),
+   missions:p.missions||JSON.parse(JSON.stringify(defaultMissions)),
+   shop:p.shop||JSON.parse(JSON.stringify(defaultShop))
   };
  }catch(e){return JSON.parse(JSON.stringify(defaults))}
 }
 
 let data=readData(),current=localStorage.getItem('bsclub_current')||'',wheelRotation=0,wheelBusy=false;
 
-// 🌟 اصلاح باگ ذخیره قیمت‌ها
-function syncDefaults(){
- defaults.services = data.services;
- defaults.rewards = data.rewards;
- defaults.news = data.news;
- defaults.ads = data.ads;
- defaults.faqs = data.faqs;
- defaults.missions = data.missions;
- defaults.shop = data.shop;
-}
-function save(){try{syncDefaults();localStorage.setItem('bsclub_data',JSON.stringify(data))}catch(e){toast('حافظه پر شد!')}}
+function save(){try{localStorage.setItem('bsclub_data',JSON.stringify(data))}catch(e){toast('حافظه پر شد!')}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(t){let x=$('toast');x.textContent=t;x.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>x.classList.add('hidden'),2800)}
 function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -862,6 +867,16 @@ function uploadMedia(){
   reader.onerror=()=>next();reader.readAsDataURL(f);
  };
  next();
+}
+
+// 🌟 تابع جدید برای کپی کردن قیمت‌ها و جوایز
+function generateHardcode(){
+  let sc = 'let defaultServices = ' + JSON.stringify(data.services, null, 2) + ';\n';
+  let rw = 'let defaultRewards = ' + JSON.stringify(data.rewards, null, 2) + ';\n';
+  let sh = 'let defaultShop = ' + JSON.stringify(data.shop, null, 2) + ';\n';
+  let ms = 'let defaultMissions = ' + JSON.stringify(data.missions, null, 2) + ';\n';
+  let fullCode = sc + rw + sh + ms;
+  prompt("این کد رو کپی کن و توی فایل index.html جایگزین ۴ خط بالای کدهای اسکریپت (defaultServices، defaultRewards و...) کن:", fullCode);
 }
 
 function openAdmin(){
