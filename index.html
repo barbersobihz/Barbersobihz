@@ -3,109 +3,354 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>باشگاه مشتریان وفادار | Sobhanhz</title>
+<title>باشگاه مشتریان | Barbersobihz</title>
 <style>
-  body { font-family: Tahoma, sans-serif; background: #1a1a2e; color: #fff; margin: 0; padding: 20px; }
-  .lang-bar { text-align: center; margin-bottom: 15px; }
-  .lang-bar select { padding: 8px 12px; border-radius: 8px; border: none; font-size: 14px; }
-  .card { background: linear-gradient(135deg, #e94560, #533483); border-radius: 20px; padding: 25px; max-width: 400px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
-  h1 { text-align: center; font-size: 20px; }
-  input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px; border: none; box-sizing: border-box; }
-  button { width: 100%; padding: 14px; background: #e94560; color: #fff; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; margin-top: 10px; }
-  .card-view { display: none; background: #16213e; border-radius: 15px; padding: 20px; margin-top: 20px; text-align: center; }
-  .points { font-size: 40px; color: #ffd369; font-weight: bold; }
-  .brand { text-align: center; font-size: 12px; opacity: .6; margin-top: 20px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
+  body { background: #12121c; color: #fff; padding-bottom: 80px; }
+  
+  /* هدر بالای صفحه */
+  .header { padding: 20px; text-align: center; background: linear-gradient(180deg, #1a1a2e 0%, #12121c 100%); border-bottom: 1px solid #2a2a3e; }
+  .header h1 { font-size: 20px; color: #e94560; }
+  .header p { font-size: 12px; color: #888; margin-top: 5px; }
+
+  /* محتوا */
+  .content { padding: 20px; max-width: 500px; margin: auto; }
+  
+  /* بخش‌های داشبورد (تب‌ها) */
+  .tab-content { display: none; animation: fadeIn 0.3s; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* کارت اصلی (بنفش/صورتی) */
+  .main-card { background: linear-gradient(135deg, #e94560, #533483); border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(233,69,96,.2); text-align: center; margin-bottom: 20px; }
+  .main-card h2 { font-size: 16px; margin-bottom: 15px; }
+  .points-box { font-size: 48px; color: #ffd369; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  .points-label { font-size: 14px; opacity: 0.8; }
+
+  /* فرم‌ها */
+  input, select, button { width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 12px; border: none; font-size: 15px; }
+  input, select { background: #1e1e2d; color: #fff; border: 1px solid #333; }
+  input:focus { outline: none; border-color: #e94560; }
+  button { background: #e94560; color: #fff; font-weight: bold; cursor: pointer; transition: 0.2s; }
+  button:active { transform: scale(0.98); }
+  .btn-secondary { background: #2a2a3e; border: 1px solid #444; }
+
+  /* لیست جوایز */
+  .reward-item { display: flex; justify-content: space-between; align-items: center; background: #1e1e2d; padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #2a2a3e; }
+  .reward-item span { font-size: 14px; }
+  .reward-cost { color: #ffd369; font-size: 12px; font-weight: bold; background: rgba(255,211,105,0.1); padding: 4px 8px; border-radius: 6px; }
+
+  /* منوی پایین */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1a1a2e; border-top: 1px solid #2a2a3e; display: flex; justify-content: space-around; padding: 10px 0 20px 0; z-index: 100; }
+  .nav-item { text-align: center; color: #666; cursor: pointer; font-size: 11px; transition: 0.2s; width: 33%; }
+  .nav-item .icon { font-size: 22px; display: block; margin-bottom: 4px; }
+  .nav-item.active { color: #e94560; }
+
+  /* پنل ادمین */
+  #adminPanel { display: none; background: #1e1e2d; border-radius: 15px; padding: 20px; border: 1px solid #e94560; margin-top: 20px; }
+  .appointment-item { background: #2a2a3e; padding: 12px; margin-bottom: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-  <div class="lang-bar">
-    <select id="langSelect" onchange="changeLang(this.value)">
-      <option value="fa">🇮🇷 فارسی</option>
-      <option value="en">🇬🇧 English</option>
-      <option value="ar">🇸🇦 العربية</option>
-      <option value="tr">🇹🇷 Türkçe</option>
-      <option value="fr">🇫🇷 Français</option>
-      <option value="de">🇩🇪 Deutsch</option>
-      <option value="es">🇪🇸 Español</option>
-      <option value="ru">🇷🇺 Русский</option>
-      <option value="zh">🇨🇳 中文</option>
-      <option value="hi">🇮🇳 हिन्दी</option>
-    </select>
-  </div>
+<!-- هدر -->
+<div class="header">
+  <h1>✂️ Barbersobihz</h1>
+  <p>باشگاه مشتریان وفادار</p>
+</div>
 
-  <div class="card">
-    <h1 id="title">💳 کارت مشتری وفادار</h1>
-    <div id="form">
-      <input id="name" data-key="name" placeholder="نام">
-      <input id="family" data-key="family" placeholder="نام خانوادگی">
-      <input id="phone" data-key="phone" placeholder="شماره موبایل" type="tel">
-      <button onclick="register()" data-key="btn">ساخت کارت</button>
+<!-- محتوای اصلی -->
+<div class="content">
+
+  <!-- تب ۱: خانه (داشبورد) -->
+  <div id="tab-home" class="tab-content active">
+    
+    <!-- اگه کارت نساخته باشه این رو میبینه -->
+    <div id="registerSection">
+      <div class="main-card">
+        <h2>به باشگاه خوش آمدی! 👋</h2>
+        <p style="font-size: 13px; margin-bottom: 20px; opacity: 0.8;">با ساخت کارت، ۵۰ امتیاز هدیه بگیر!</p>
+        <input id="regName" placeholder="نام">
+        <input id="regFamily" placeholder="نام خانوادگی">
+        <input id="regPhone" placeholder="شماره موبایل" type="tel">
+        <button onclick="createCard()">ساخت کارت من</button>
+      </div>
     </div>
 
-    <div id="cardView" class="card-view">
-      <p id="welcome"></p>
-      <p data-key="yourPoints">امتیاز شما:</p>
-      <div class="points" id="pts">0</div>
-      <p style="font-size:13px; opacity:.7" data-key="contact">برای شارژ با پشتیبانی تماس بگیرید</p>
+    <!-- اگه کارت ساخته باشه این رو میبینه -->
+    <div id="dashboardSection" class="hidden">
+      <div class="main-card">
+        <p class="points-label">امتیاز فعلی شما</p>
+        <div class="points-box" id="userPoints">0</div>
+        <p style="font-size: 12px; margin-top: 10px; opacity: 0.7;">با هر بار مراجعه، امتیاز بگیر!</p>
+      </div>
+
+      <h3 style="font-size: 16px; margin-bottom: 15px; color: #ccc;">🎁 جوایز شما</h3>
+      <div class="reward-item">
+        <span>اصلاح رایگان</span>
+        <span class="reward-cost">۱۰۰ امتیاز</span>
+      </div>
+      <div class="reward-item">
+        <span>۵۰٪ تخفیف روی شامپو</span>
+        <span class="reward-cost">۵۰ امتیاز</span>
+      </div>
+      <div class="reward-item">
+        <span>ماساژ سر رایگان</span>
+        <span class="reward-cost">۲۰۰ امتیاز</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- تب ۲: نوبت‌دهی -->
+  <div id="tab-booking" class="tab-content">
+    <h2 style="margin-bottom: 20px; font-size: 18px;">📅 رزرو نوبت</h2>
+    <div class="main-card" style="background: linear-gradient(135deg, #16213e, #0f3460);">
+      <input id="bookName" placeholder="نام و نام خانوادگی">
+      <input id="bookPhone" placeholder="شماره موبایل" type="tel">
+      <input id="bookDate" type="datetime-local">
+      <button onclick="bookAppointment()" style="background: #0f3460; border: 1px solid #e94560;">ثبت نوبت</button>
+    </div>
+  </div>
+
+  <!-- تب ۳: پروفایل و ادمین -->
+  <div id="tab-profile" class="tab-content">
+    <h2 style="margin-bottom: 20px; font-size: 18px;">👤 پروفایل من</h2>
+    <div class="main-card" style="background: #1e1e2d;">
+      <p id="profileName" style="font-size: 16px; margin-bottom: 5px;">کاربر مهمان</p>
+      <p id="profilePhone" style="font-size: 13px; color: #888;">شماره ثبت نشده</p>
+      <button onclick="clearData()" class="btn-secondary" style="margin-top: 15px; font-size: 13px;">خروج از حساب (پاک کردن کارت)</button>
     </div>
 
-    <div class="brand">Sobhanhz © 2026</div>
+    <div style="text-align: center; margin-top: 30px;">
+      <p style="font-size: 12px; color: #666; cursor: pointer;" onclick="toggleAdmin()">🔐 ورود مدیریت</p>
+    </div>
+
+    <!-- پنل ادمین مخفی -->
+    <div id="adminPanel">
+      <h3 style="margin-bottom: 15px; color: #e94560;">پنل مدیریت</h3>
+      <div id="adminLoginForm">
+        <input id="adminPass" type="password" placeholder="رمز عبور را وارد کنید">
+        <button onclick="loginAdmin()">ورود</button>
+      </div>
+      <div id="adminContent" class="hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <span style="font-size: 14px;">لیست نوبت‌ها:</span>
+          <button onclick="loadAppointments()" style="width: auto; padding: 5px 10px; font-size: 12px; background: #333; margin: 0;">🔄 بروزرسانی</button>
+        </div>
+        <div id="appointmentsList"></div>
+        <button onclick="logoutAdmin()" class="btn-secondary" style="margin-top: 15px; font-size: 12px;">خروج از پنل</button>
+      </div>
+    </div>
   </div>
+
+</div>
+
+<!-- منوی پایین -->
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="switchTab('home', this)">
+    <span class="icon">🏠</span>خانه
+  </div>
+  <div class="nav-item" onclick="switchTab('booking', this)">
+    <span class="icon">📅</span>نوبت‌دهی
+  </div>
+  <div class="nav-item" onclick="switchTab('profile', this)">
+    <span class="icon">👤</span>پروفایل
+  </div>
+</div>
 
 <script>
-const translations = {
-  fa: { title: "💳 کارت مشتری وفادار", name: "نام", family: "نام خانوادگی", phone: "شماره موبایل", btn: "ساخت کارت", yourPoints: "امتیاز شما:", contact: "برای شارژ با پشتیبانی تماس بگیرید", welcome: "خوش آمدی" },
-  en: { title: "💳 Loyalty Card", name: "Name", family: "Family", phone: "Phone number", btn: "Create Card", yourPoints: "Your points:", contact: "Contact support to recharge", welcome: "Welcome" },
-  ar: { title: "💳 بطاقة الولاء", name: "الاسم", family: "اللقب", phone: "رقم الهاتف", btn: "إنشاء البطاقة", yourPoints: "نقاطك:", contact: "اتصل بالدعم للشحن", welcome: "مرحبا" },
-  tr: { title: "💳 Sadakat Kartı", name: "Ad", family: "Soyad", phone: "Telefon numarası", btn: "Kart Oluştur", yourPoints: "Puanlarınız:", contact: "Yükleme için destekle iletişime geçin", welcome: "Hoş geldin" },
-  fr: { title: "💳 Carte de fidélité", name: "Prénom", family: "Nom", phone: "Numéro de téléphone", btn: "Créer la carte", yourPoints: "Vos points:", contact: "Contactez le support pour recharger", welcome: "Bienvenue" },
-  de: { title: "💳 Kundenkarte", name: "Vorname", family: "Nachname", phone: "Telefonnummer", btn: "Karte erstellen", yourPoints: "Ihre Punkte:", contact: "Kontaktieren Sie den Support zum Aufladen", welcome: "Willkommen" },
-  es: { title: "💳 Tarjeta de fidelidad", name: "Nombre", family: "Apellido", phone: "Número de teléfono", btn: "Crear tarjeta", yourPoints: "Tus puntos:", contact: "Contacta con soporte para recargar", welcome: "Bienvenido" },
-  ru: { title: "💳 Карта лояльности", name: "Имя", family: "Фамилия", phone: "Номер телефона", btn: "Создать карту", yourPoints: "Ваши баллы:", contact: "Свяжитесь с поддержкой для пополнения", welcome: "Добро пожаловать" },
-  zh: { title: "💳 会员卡", name: "名字", family: "姓氏", phone: "电话号码", btn: "创建卡", yourPoints: "您的积分：", contact: "联系客服充值", welcome: "欢迎" },
-  hi: { title: "💳 लॉयल्टी कार्ड", name: "नाम", family: "उपनाम", phone: "फ़ोन नंबर", btn: "कार्ड बनाएं", yourPoints: "आपके अंक:", contact: "रिचार्ज के लिए सहायता से संपर्क करें", welcome: "स्वागत है" }
-};
+// ==========================================
+// تنظیمات (کلید و آیدی شما اینجا قرار گرفت)
+// ==========================================
+const _k = "$2a$10$bX8Uzn16zcHL6DIkg0kS9Oo3.wr3ANqKRYbEGsNO1cY3SP6/cjAXy";
+const _b = "6b0f8b3975de94618d3c6929";
+const ADMIN_PASSWORD = "362946";
+const API_URL = "https://api.jsonbin.io/v3/b/" + _b;
 
-function changeLang(lang) {
-  const t = translations[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
-  document.getElementById('title').innerText = t.title;
-  document.querySelectorAll('[data-key]').forEach(el => {
-    const key = el.getAttribute('data-key');
-    if (el.tagName === 'INPUT') el.placeholder = t[key];
-    else el.innerText = t[key];
-  });
-  localStorage.setItem('lang', lang);
-  showCard();
+// ==========================================
+// مدیریت تب‌ها (منوی پایین)
+// ==========================================
+function switchTab(tabId, element) {
+  document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+  
+  document.getElementById('tab-' + tabId).classList.add('active');
+  if(element) element.classList.add('active');
 }
 
-function register() {
-  const n = document.getElementById('name').value;
-  const f = document.getElementById('family').value;
-  const p = document.getElementById('phone').value;
-  if (!n || !f || !p) { alert('همه فیلدها را پر کنید'); return; }
+// ==========================================
+// کارت مشتری
+// ==========================================
+function createCard() {
+  const n = document.getElementById('regName').value;
+  const f = document.getElementById('regFamily').value;
+  const p = document.getElementById('regPhone').value;
+
+  if (!n || !f || !p) { alert('لطفاً همه فیلدها را پر کنید'); return; }
+
   localStorage.setItem('customer', JSON.stringify({n, f, p, points: 50}));
-  showCard();
+  loadUserData();
 }
 
-function showCard() {
+function loadUserData() {
   const c = JSON.parse(localStorage.getItem('customer'));
-  if (!c) return;
-  const lang = document.getElementById('langSelect').value;
-  const t = translations[lang];
-  document.getElementById('form').style.display = 'none';
-  document.getElementById('cardView').style.display = 'block';
-  document.getElementById('welcome').innerText = `${t.welcome} ${c.n} ${c.f}`;
-  document.getElementById('pts').innerText = c.points;
+  
+  if (c) {
+    // اگر کارت ساخته شده باشه
+    document.getElementById('registerSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.remove('hidden');
+    
+    document.getElementById('userPoints').innerText = c.points;
+    document.getElementById('profileName').innerText = c.n + " " + c.f;
+    document.getElementById('profilePhone').innerText = c.p;
+  } else {
+    // اگر کارت ساخته نشده باشه
+    document.getElementById('registerSection').classList.remove('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
+    
+    document.getElementById('profileName').innerText = "کاربر مهمان";
+    document.getElementById('profilePhone').innerText = "شماره ثبت نشده";
+  }
 }
 
+function clearData() {
+  if(confirm('آیا از پاک کردن اطلاعات کارت خود مطمئن هستید؟')) {
+    localStorage.removeItem('customer');
+    loadUserData();
+  }
+}
+
+// ==========================================
+// دیتابیس و نوبت‌دهی
+// ==========================================
+async function getDatabase() {
+    try {
+        const response = await fetch(API_URL + "/latest", {
+            headers: { "X-Master-Key": _k }
+        });
+        const data = await response.json();
+        return data.record;
+    } catch (error) {
+        console.error("خطا در خواندن دیتابیس:", error);
+        return null;
+    }
+}
+
+async function updateDatabase(newData) {
+    try {
+        await fetch(API_URL, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Master-Key": _k
+            },
+            body: JSON.stringify(newData)
+        });
+    } catch (error) {
+        console.error("خطا در ذخیره دیتابیس:", error);
+    }
+}
+
+async function bookAppointment() {
+    const name = document.getElementById('bookName').value;
+    const phone = document.getElementById('bookPhone').value;
+    const date = document.getElementById('bookDate').value;
+
+    if (!name || !phone || !date) { alert('لطفاً همه فیلدها را پر کنید'); return; }
+
+    const btn = event.target;
+    btn.innerText = "در حال ثبت...";
+    btn.disabled = true;
+
+    const db = await getDatabase();
+    if (db) {
+        db.appointments.push({ name, phone, date, id: Date.now() });
+        await updateDatabase(db);
+        alert('نوبت شما با موفقیت ثبت شد! ✅');
+        document.getElementById('bookName').value = '';
+        document.getElementById('bookPhone').value = '';
+        document.getElementById('bookDate').value = '';
+    } else {
+        alert('خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.');
+    }
+
+    btn.innerText = "ثبت نوبت";
+    btn.disabled = false;
+}
+
+// ==========================================
+// پنل ادمین
+// ==========================================
+function toggleAdmin() {
+    const panel = document.getElementById('adminPanel');
+    panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+}
+
+function loginAdmin() {
+    const pass = document.getElementById('adminPass').value;
+    if (pass === ADMIN_PASSWORD) {
+        document.getElementById('adminLoginForm').classList.add('hidden');
+        document.getElementById('adminContent').classList.remove('hidden');
+        loadAppointments();
+    } else {
+        alert('رمز عبور اشتباه است!');
+    }
+}
+
+function logoutAdmin() {
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('adminLoginForm').classList.remove('hidden');
+    document.getElementById('adminContent').classList.add('hidden');
+    document.getElementById('adminPass').value = '';
+}
+
+async function loadAppointments() {
+    const list = document.getElementById('appointmentsList');
+    list.innerHTML = '<p style="font-size:13px; color:#888;">در حال بارگذاری...</p>';
+    
+    const db = await getDatabase();
+    if (db && db.appointments) {
+        if (db.appointments.length === 0) {
+            list.innerHTML = '<p style="font-size:13px; color:#888;">هیچ نوبتی ثبت نشده است.</p>';
+            return;
+        }
+        
+        list.innerHTML = '';
+        db.appointments.sort((a,b) => b.id - a.id).forEach(app => {
+            const div = document.createElement('div');
+            div.className = 'appointment-item';
+            div.innerHTML = `
+                <div>
+                    <strong>${app.name}</strong><br>
+                    <small>${app.phone}</small><br>
+                    <small style="color:#e94560;">${new Date(app.date).toLocaleString('fa-IR')}</small>
+                </div>
+                <button onclick="deleteAppointment(${app.id})" style="width:auto; padding: 6px 10px; background: #e94560; margin:0; font-size:11px;">حذف</button>
+            `;
+            list.appendChild(div);
+        });
+    } else {
+        list.innerHTML = '<p style="font-size:13px; color:#e94560;">خطا در دریافت اطلاعات.</p>';
+    }
+}
+
+async function deleteAppointment(id) {
+    if(!confirm('آیا از حذف این نوبت مطمئن هستید؟')) return;
+    const db = await getDatabase();
+    if (db && db.appointments) {
+        db.appointments = db.appointments.filter(a => a.id !== id);
+        await updateDatabase(db);
+        loadAppointments();
+    }
+}
+
+// ==========================================
+// راه اندازی اولیه
+// ==========================================
 window.onload = () => {
-  const saved = localStorage.getItem('lang') || 'fa';
-  document.getElementById('langSelect').value = saved;
-  changeLang(saved);
-  showCard();
+  loadUserData();
 };
 </script>
 </body>
