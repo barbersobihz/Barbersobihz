@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>باشگاه مشتریان وفادار | Sobhanhz</title>
+<style>
+  body { font-family: Tahoma, sans-serif; background: #1a1a2e; color: #fff; margin: 0; padding: 20px; }
+  .lang-bar { text-align: center; margin-bottom: 15px; }
+  .lang-bar select { padding: 8px 12px; border-radius: 8px; border: none; font-size: 14px; }
+  .card { background: linear-gradient(135deg, #e94560, #533483); border-radius: 20px; padding: 25px; max-width: 400px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  h1 { text-align: center; font-size: 20px; }
+  input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px; border: none; box-sizing: border-box; }
+  button { width: 100%; padding: 14px; background: #e94560; color: #fff; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+  .card-view { display: none; background: #16213e; border-radius: 15px; padding: 20px; margin-top: 20px; text-align: center; }
+  .points { font-size: 40px; color: #ffd369; font-weight: bold; }
+  .brand { text-align: center; font-size: 12px; opacity: .6; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+  <div class="lang-bar">
+    <select id="langSelect" onchange="changeLang(this.value)">
+      <option value="fa">🇮🇷 فارسی</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ar">🇸🇦 العربية</option>
+      <option value="tr">🇹🇷 Türkçe</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h1 id="title">💳 کارت مشتری وفادار</h1>
+    <div id="form">
+      <input id="name" data-key="name" placeholder="نام">
+      <input id="family" data-key="family" placeholder="نام خانوادگی">
+      <input id="phone" data-key="phone" placeholder="شماره موبایل" type="tel">
+      <button onclick="register()" data-key="btn">ساخت کارت</button>
+    </div>
+
+    <div id="cardView" class="card-view">
+      <p id="welcome"></p>
+      <p data-key="yourPoints">امتیاز شما:</p>
+      <div class="points" id="pts">0</div>
+      <p style="font-size:13px; opacity:.7" data-key="contact">برای شارژ با پشتیبانی تماس بگیرید</p>
+    </div>
+
+    <div class="brand">Sobhanhz © 2026</div>
+  </div>
+
+<script>
+const translations = {
+  fa: { title: "💳 کارت مشتری وفادار", name: "نام", family: "نام خانوادگی", phone: "شماره موبایل", btn: "ساخت کارت", yourPoints: "امتیاز شما:", contact: "برای شارژ با پشتیبانی تماس بگیرید", welcome: "خوش آمدی" },
+  en: { title: "💳 Loyalty Card", name: "Name", family: "Family", phone: "Phone number", btn: "Create Card", yourPoints: "Your points:", contact: "Contact support to recharge", welcome: "Welcome" },
+  ar: { title: "💳 بطاقة الولاء", name: "الاسم", family: "اللقب", phone: "رقم الهاتف", btn: "إنشاء البطاقة", yourPoints: "نقاطك:", contact: "اتصل بالدعم للشحن", welcome: "مرحبا" },
+  tr: { title: "💳 Sadakat Kartı", name: "Ad", family: "Soyad", phone: "Telefon numarası", btn: "Kart Oluştur", yourPoints: "Puanlarınız:", contact: "Yükleme için destekle iletişime geçin", welcome: "Hoş geldin" },
+  fr: { title: "💳 Carte de fidélité", name: "Prénom", family: "Nom", phone: "Numéro de téléphone", btn: "Créer la carte", yourPoints: "Vos points:", contact: "Contactez le support pour recharger", welcome: "Bienvenue" },
+  de: { title: "💳 Kundenkarte", name: "Vorname", family: "Nachname", phone: "Telefonnummer", btn: "Karte erstellen", yourPoints: "Ihre Punkte:", contact: "Kontaktieren Sie den Support zum Aufladen", welcome: "Willkommen" },
+  es: { title: "💳 Tarjeta de fidelidad", name: "Nombre", family: "Apellido", phone: "Número de teléfono", btn: "Crear tarjeta", yourPoints: "Tus puntos:", contact: "Contacta con soporte para recargar", welcome: "Bienvenido" },
+  ru: { title: "💳 Карта лояльности", name: "Имя", family: "Фамилия", phone: "Номер телефона", btn: "Создать карту", yourPoints: "Ваши баллы:", contact: "Свяжитесь с поддержкой для пополнения", welcome: "Добро пожаловать" },
+  zh: { title: "💳 会员卡", name: "名字", family: "姓氏", phone: "电话号码", btn: "创建卡", yourPoints: "您的积分：", contact: "联系客服充值", welcome: "欢迎" },
+  hi: { title: "💳 लॉयल्टी कार्ड", name: "नाम", family: "उपनाम", phone: "फ़ोन नंबर", btn: "कार्ड बनाएं", yourPoints: "आपके अंक:", contact: "रिचार्ज के लिए सहायता से संपर्क करें", welcome: "स्वागत है" }
+};
+
+function changeLang(lang) {
+  const t = translations[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
+  document.getElementById('title').innerText = t.title;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (el.tagName === 'INPUT') el.placeholder = t[key];
+    else el.innerText = t[key];
+  });
+  localStorage.setItem('lang', lang);
+  showCard();
+}
+
+function register() {
+  const n = document.getElementById('name').value;
+  const f = document.getElementById('family').value;
+  const p = document.getElementById('phone').value;
+  if (!n || !f || !p) { alert('همه فیلدها را پر کنید'); return; }
+  localStorage.setItem('customer', JSON.stringify({n, f, p, points: 50}));
+  showCard();
+}
+
+function showCard() {
+  const c = JSON.parse(localStorage.getItem('customer'));
+  if (!c) return;
+  const lang = document.getElementById('langSelect').value;
+  const t = translations[lang];
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('cardView').style.display = 'block';
+  document.getElementById('welcome').innerText = `${t.welcome} ${c.n} ${c.f}`;
+  document.getElementById('pts').innerText = c.points;
+}
+
+window.onload = () => {
+  const saved = localStorage.getItem('lang') || 'fa';
+  document.getElementById('langSelect').value = saved;
+  changeLang(saved);
+  showCard();
+};
+</script>
+</body>
+</html>
