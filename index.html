@@ -6,51 +6,245 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>Barbersobihz Club</title>
 
 <style>
 
-:root{--gold:#d6ad55;--bg:#101114;--box:#1c1e24}
+:root{
+
+ --gold:#d6ad55;
+
+ --bg:#101114;
+
+ --box:#1c1e24;
+
+ --txt:#fff;
+
+ --muted:#aaa;
+
+}
 
 *{box-sizing:border-box}
 
-body{margin:0;padding:14px;background:var(--bg);color:white;font-family:tahoma}
+body{
 
-header{text-align:center;padding:22px}
+ margin:0;padding:14px 14px 85px;
 
-h1,h2{color:var(--gold)}
+ background:var(--bg);color:var(--txt);
 
-.card{background:var(--box);padding:16px;border:1px solid #383838;border-radius:15px;margin:12px 0}
+ font-family:Tahoma,Arial,sans-serif;
 
-input,textarea,select,button{width:100%;padding:12px;margin:6px 0;border-radius:9px;font:inherit}
+}
 
-input,textarea,select{background:#101114;color:white;border:1px solid #444}
+header{text-align:center;padding:25px 5px 15px}
 
-button{background:var(--gold);color:#171717;border:0;font-weight:bold}
+header h1{color:var(--gold);letter-spacing:1px}
 
-.secondary{background:#383838;color:white}
+header p{color:var(--muted);font-size:13px}
 
-.danger{background:#923838;color:white}
+h2,h3{color:var(--gold)}
+
+p{line-height:1.8}
+
+.card{
+
+ background:linear-gradient(145deg,#24262d,#191b20);
+
+ border:1px solid #393b42;border-radius:17px;
+
+ padding:17px;margin:13px 0;
+
+ box-shadow:0 7px 22px #0004;
+
+}
+
+input,textarea,select,button{
+
+ width:100%;padding:13px;margin:6px 0;
+
+ border-radius:10px;font:inherit;
+
+}
+
+input,textarea,select{
+
+ background:#111318;color:white;border:1px solid #41434b;
+
+}
+
+input:focus,textarea:focus,select:focus{
+
+ outline:none;border-color:var(--gold);
+
+}
+
+button{
+
+ background:var(--gold);color:#171717;
+
+ border:0;font-weight:bold;cursor:pointer;
+
+ transition:.2s;
+
+}
+
+button:active{transform:scale(.97)}
+
+.secondary{background:#393b42;color:white}
+
+.danger{background:#963d3d;color:white}
 
 .hidden{display:none!important}
 
-.points{text-align:center;font-size:38px;color:var(--gold)}
+.small{font-size:12px;color:var(--muted)}
 
-.item{background:#292b31;padding:12px;border-radius:10px;margin:8px 0}
+.points{
 
-.small{color:#aaa;font-size:12px}
+ text-align:center;font-size:42px;
 
-nav{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+ font-weight:bold;color:var(--gold);
 
-nav button{min-width:max-content}
+ padding:8px;
 
-hr{border:0;border-top:1px solid #444;margin:15px 0}
+}
 
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{
 
-.gallery img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+ background:#292c33;padding:13px;
+
+ border-radius:12px;margin:9px 0;
+
+ border:1px solid #393b42;
+
+}
+
+.row{display:flex;gap:8px}
+
+.row>*{flex:1;min-width:0}
+
+hr{border:0;border-top:1px solid #41434b;margin:17px 0}
+
+nav{
+
+ display:flex;gap:7px;overflow-x:auto;
+
+ padding-bottom:5px;margin:10px 0;
+
+}
+
+nav button{min-width:max-content;padding:11px}
+
+.gallery{
+
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+
+ gap:9px;
+
+}
+
+.gallery img{
+
+ width:100%;height:145px;object-fit:cover;
+
+ border-radius:12px;cursor:pointer;
+
+ border:1px solid #555;
+
+}
+
+.floating-menu{
+
+ position:fixed;top:13px;right:13px;
+
+ z-index:9998;width:45px;height:45px;
+
+ border-radius:50%;font-size:25px;padding:0;
+
+}
+
+.admin-popup{
+
+ position:fixed;top:65px;right:13px;
+
+ z-index:9997;width:270px;max-width:85vw;
+
+ background:#22252c;border:1px solid var(--gold);
+
+ border-radius:15px;padding:15px;
+
+ box-shadow:0 10px 35px #000b;
+
+}
+
+.telegram-button{
+
+ position:fixed;bottom:17px;left:15px;
+
+ z-index:999;width:auto;
+
+ padding:13px 17px;border-radius:30px;
+
+ background:#229ed9;color:white;
+
+ text-decoration:none;font-weight:bold;
+
+ box-shadow:0 5px 20px #0008;
+
+}
+
+.viewer{
+
+ position:fixed;inset:0;background:#000e;
+
+ z-index:10000;display:flex;
+
+ align-items:center;justify-content:center;
+
+ padding:18px;
+
+}
+
+.viewer img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
+
+.viewer button{
+
+ position:absolute;top:18px;right:18px;
+
+ width:45px;height:45px;padding:0;
+
+}
+
+.member-card{
+
+ background:linear-gradient(135deg,#252a32,#101318);
+
+ border:1px solid var(--gold);
+
+ border-radius:17px;padding:18px;
+
+}
+
+.member-card h3{margin-top:0}
+
+.status{color:var(--gold);font-weight:bold}
+
+.wheel{
+
+ width:150px;height:150px;margin:15px auto;
+
+ border-radius:50%;border:7px solid var(--gold);
+
+ background:conic-gradient(#d6ad55 0 60deg,#333 60deg 120deg,#d6ad55 120deg 180deg,#333 180deg 240deg,#d6ad55 240deg 300deg,#333 300deg);
+
+ display:flex;align-items:center;justify-content:center;
+
+ color:white;font-size:24px;
+
+}
+
+footer{text-align:center;color:#777;font-size:11px;padding:20px}
 
 </style>
 
@@ -58,79 +252,115 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 <body>
 
+<button class="floating-menu" onclick="toggleAdminMenu()">⋮</button>
+
+<div id="adminPopup" class="admin-popup hidden">
+
+<h3>🔐 مدیریت باشگاه</h3>
+
+<input id="adminPass" type="password" placeholder="رمز مدیریت">
+
+<button onclick="loginAdmin()">ورود مدیر</button>
+
+<button class="secondary" onclick="toggleAdminMenu()">بستن منو</button>
+
+</div>
+
 <header>
 
 <h1 id="brand">BARBERSOBIHZ 💈</h1>
 
 <p id="slogan">باشگاه اختصاصی مشتریان</p>
 
+<p class="small">مشتریان خاص، امتیازهای خاص</p>
+
 </header>
 
-<!-- ثبت نام -->
+<!-- ثبت نام و ورود -->
 
-<section class="card" id="register">
+<section id="register" class="card">
 
-<h3>💈 ساخت کارت عضویت</h3>
+<h3>💈 عضویت در باشگاه</h3>
+
+<p class="small">با عضویت در باشگاه، از تخفیف‌ها و جوایز ویژه بهره‌مند شو.</p>
 
 <input id="first" placeholder="نام">
 
 <input id="last" placeholder="نام خانوادگی">
 
-<input id="phone" placeholder="موبایل (اختیاری)" type="tel">
+<input id="phone" type="tel" placeholder="شماره موبایل (اختیاری)">
 
 <button onclick="registerUser()">ساخت کارت عضویت</button>
 
 <hr>
 
-<h3>ورود مشتریان قبلی</h3>
+<h3>ورود اعضای قبلی</h3>
 
 <input id="loginCode" placeholder="کد عضویت">
 
-<button onclick="customerLogin()">ورود به حساب</button>
+<button onclick="customerLogin()">ورود به حساب کاربری</button>
 
 </section>
 
-<!-- داشبورد -->
+<!-- داشبورد مشتری -->
 
 <section id="dashboard" class="hidden">
 
-<div class="card">
+<div class="card member-card">
+
+<p class="small">BARBERSOBIHZ MEMBER CARD</p>
 
 <h3>سلام <span id="customerName"></span> 👋</h3>
 
 <div class="points" id="myPoints">0</div>
 
-<p style="text-align:center">امتیاز شما</p>
+<p style="text-align:center">امتیاز قابل استفاده</p>
 
 <hr>
 
 <p>کد عضویت: <b id="myId"></b></p>
 
-<p>سطح: <b id="myLevel"></b></p>
+<p>سطح عضویت: <b class="status" id="myLevel"></b></p>
 
-<button class="secondary" onclick="showPage('profile')">پروفایل من</button>
+<p class="small">کارت اختصاصی باشگاه مشتریان</p>
+
+</div>
+
+<div class="card">
+
+<h3>🎁 پاداش ورود روزانه</h3>
+
+<p>هر روز که وارد حساب خودت بشی، ۱۰ امتیاز هدیه می‌گیری.</p>
+
+<p id="dailyStatus" class="status"></p>
 
 </div>
 
 <nav>
 
-<button onclick="showPage('booking')">نوبت</button>
+<button onclick="showPage('profile')">👤 پروفایل</button>
 
-<button onclick="showPage('rewards')">جوایز</button>
+<button onclick="showPage('booking')">📅 نوبت‌دهی</button>
 
-<button onclick="showPage('history')">تاریخچه</button>
+<button onclick="showPage('rewards')">🎁 جوایز</button>
 
-<button onclick="showPage('news')">اخبار</button>
+<button onclick="showPage('history')">📊 تاریخچه</button>
 
-<button onclick="showPage('reviews')">نظرات</button>
+<button onclick="showPage('news')">📢 اخبار</button>
 
-<button onclick="showPage('messages')">پیام‌ها</button>
+<button onclick="showPage('reviews')">⭐ نظرات</button>
+
+<button onclick="showPage('messages')">💬 پیام‌ها</button>
+
+<button onclick="showPage('myGallery')">🖼️ گالری</button>
 
 </nav>
 
+<!-- پروفایل -->
+
 <div id="profile" class="card page">
 
-<h3>👤 پروفایل</h3>
+<h3>👤 پروفایل من</h3>
 
 <p id="profileInfo"></p>
 
@@ -138,43 +368,67 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 <input id="editLast" placeholder="نام خانوادگی">
 
-<input id="editPhone" placeholder="موبایل (اختیاری)">
+<input id="editPhone" placeholder="شماره موبایل (اختیاری)">
 
-<button onclick="updateProfile()">ذخیره پروفایل</button>
+<button onclick="updateProfile()">ذخیره تغییرات</button>
 
 </div>
+
+<!-- نوبت دهی -->
 
 <div id="booking" class="card page hidden">
 
 <h3>📅 رزرو نوبت</h3>
 
-<p id="workingHours"></p>
+<p class="small">ساعات کاری: <span id="workingHours"></span></p>
+
+<label>انتخاب خدمت</label>
 
 <select id="bookingService"></select>
 
+<label>تاریخ</label>
+
 <input id="bookingDate" type="date">
+
+<label>ساعت پیشنهادی</label>
 
 <input id="bookingTime" type="time">
 
-<textarea id="bookingNote" placeholder="توضیحات"></textarea>
+<textarea id="bookingNote" placeholder="توضیحات (اختیاری)"></textarea>
 
-<button onclick="book()">ثبت درخواست</button>
+<button onclick="book()">ثبت درخواست نوبت</button>
 
 <hr>
 
-<h4>نوبت‌های من</h4>
+<h3>نوبت‌های من</h3>
 
 <div id="myBookings"></div>
 
 </div>
 
+<!-- جوایز و گردونه -->
+
 <div id="rewards" class="card page hidden">
 
-<h3>🎁 جوایز</h3>
+<h3>🎁 فروشگاه جوایز</h3>
 
 <div id="rewardList"></div>
 
+<hr>
+
+<h3>🎡 گردونه شانس</h3>
+
+<div class="wheel">🎁</div>
+
+<p class="small">هر روز یک بار شانس خودت رو امتحان کن.</p>
+
+<button onclick="spin()">چرخاندن گردونه</button>
+
+<p id="spinResult" class="status"></p>
+
 </div>
+
+<!-- تاریخچه -->
 
 <div id="history" class="card page hidden">
 
@@ -184,45 +438,53 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 </div>
 
+<!-- اخبار -->
+
 <div id="news" class="card page hidden">
 
-<h3>📢 اخبار</h3>
+<h3>📢 اخبار و اطلاعیه‌ها</h3>
 
 <div id="newsList"></div>
 
 </div>
 
+<!-- نظرات -->
+
 <div id="reviews" class="card page hidden">
 
 <h3>⭐ ثبت نظر</h3>
 
-<textarea id="reviewText" placeholder="نظر خود را بنویسید"></textarea>
+<textarea id="reviewText" placeholder="نظر خودت رو درباره آرایشگاه بنویس"></textarea>
 
 <select id="reviewRate">
 
-<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="5">⭐⭐⭐⭐⭐ عالی</option>
 
-<option value="4">⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐ خوب</option>
 
-<option value="3">⭐⭐⭐</option>
+<option value="3">⭐⭐⭐ متوسط</option>
 
-<option value="2">⭐⭐</option>
+<option value="2">⭐⭐ ضعیف</option>
 
-<option value="1">⭐</option>
+<option value="1">⭐ خیلی ضعیف</option>
 
 </select>
 
 <button onclick="sendReview()">ارسال نظر</button>
 
+<hr>
+
 <div id="reviewList"></div>
 
 </div>
 
+<!-- پیام ها -->
+
 <div id="messages" class="card page hidden">
 
-<h3>💬 پیام به مدیریت</h3>
+<h3>💬 ارتباط با مدیریت</h3>
 
-<textarea id="messageText" placeholder="پیام شما"></textarea>
+<textarea id="messageText" placeholder="پیام خودت رو بنویس"></textarea>
 
 <button onclick="sendMessage()">ارسال پیام</button>
 
@@ -230,9 +492,21 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 </div>
 
+<!-- گالری مشتری -->
+
+<div id="myGallery" class="card page hidden">
+
+<h3>🖼️ گالری نمونه‌کارها</h3>
+
+<p class="small">برای مشاهده بزرگ‌تر، روی هر عکس بزن.</p>
+
+<div id="customerGallery" class="gallery"></div>
+
+</div>
+
 <div class="card">
 
-<h3>🏆 رتبه‌بندی مشتریان</h3>
+<h3>🏆 تالار افتخارات</h3>
 
 <div id="leaderboard"></div>
 
@@ -242,7 +516,7 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 </section>
 
-<!-- امکانات عمومی -->
+<!-- خدمات عمومی -->
 
 <section class="card">
 
@@ -252,9 +526,13 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 </section>
 
+<!-- گالری عمومی -->
+
 <section class="card">
 
-<h3>🖼️ گالری نمونه‌کار</h3>
+<h3>🖼️ نمونه‌کارهای ما</h3>
+
+<p class="small">برای دیدن تصاویر روی آن‌ها لمس کن.</p>
 
 <div id="gallery" class="gallery"></div>
 
@@ -268,23 +546,35 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 </section>
 
-<!-- مدیریت -->
+<!-- تلگرام -->
 
-<section class="card">
+<a id="telegramLink" class="telegram-button"
 
-<h3>🔐 ورود مدیریت</h3>
+href="https://t.me/YOUR_TELEGRAM_USERNAME"
 
-<input id="adminPass" type="password" placeholder="رمز مدیریت">
+target="_blank" rel="noopener">
 
-<button onclick="loginAdmin()">ورود به پنل مدیریت</button>
+✈️ ارتباط با تلگرام
 
-</section>
+</a>
+
+<!-- نمایش تمام صفحه عکس -->
+
+<div id="imageViewer" class="viewer hidden" onclick="closeGallery()">
+
+<button onclick="closeGallery()">✕</button>
+
+<img id="largeImage" src="" alt="نمونه کار" onclick="event.stopPropagation()">
+
+</div>
+
+<!-- پنل مدیریت -->
 
 <section id="admin" class="hidden">
 
 <div class="card">
 
-<h2>⚙️ پنل مدیریت</h2>
+<h2>⚙️ پنل مدیریت Barbersobihz</h2>
 
 <nav>
 
@@ -312,7 +602,7 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 <div id="aCustomers" class="card adminPage">
 
-<h3>👥 مشتریان</h3>
+<h3>👥 مدیریت مشتریان</h3>
 
 <input id="search" placeholder="جستجوی مشتری" oninput="showCustomers()">
 
@@ -322,7 +612,7 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 <h3>افزایش امتیاز</h3>
 
-<input id="targetId" placeholder="کد عضویت">
+<input id="targetId" placeholder="کد عضویت مشتری">
 
 <input id="amount" type="number" placeholder="تعداد امتیاز">
 
@@ -386,9 +676,11 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 <h3>🖼️ مدیریت گالری</h3>
 
-<input id="imageUrl" placeholder="لینک مستقیم عکس">
+<p class="small">لینک مستقیم تصویر را وارد کن.</p>
 
-<button onclick="addImage()">افزودن عکس</button>
+<input id="imageUrl" placeholder="https://example.com/image.jpg">
+
+<button onclick="addImage()">افزودن تصویر</button>
 
 <div id="adminGallery"></div>
 
@@ -412,11 +704,13 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 <div id="aSettings" class="card adminPage hidden">
 
-<h3>🎨 شخصی‌سازی</h3>
+<h3>🎨 شخصی‌سازی سایت</h3>
 
 <input id="newBrand" placeholder="نام برند">
 
-<input id="newSlogan" placeholder="شعار">
+<input id="newSlogan" placeholder="شعار سایت">
+
+<label>رنگ اصلی سایت</label>
 
 <input id="newColor" type="color" value="#d6ad55">
 
@@ -434,23 +728,41 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 <h3>🎁 امتیاز ثبت‌نام</h3>
 
-<input id="signupPoints" type="number" placeholder="امتیاز عضویت">
+<input id="signupPoints" type="number" placeholder="امتیاز ثبت‌نام">
 
 <button onclick="saveSignupPoints()">ذخیره امتیاز</button>
 
 <hr>
 
-<button onclick="exportData()">دانلود پشتیبان</button>
+<h3>✈️ آیدی تلگرام</h3>
+
+<input id="telegramUsername" placeholder="آیدی تلگرام بدون @">
+
+<button onclick="saveTelegram()">ذخیره تلگرام</button>
+
+<hr>
+
+<h3>🔐 تغییر رمز مدیریت</h3>
+
+<input id="newAdminPassword" type="password" placeholder="رمز جدید">
+
+<button onclick="changeAdminPassword()">تغییر رمز</button>
+
+<hr>
+
+<button onclick="exportData()">دانلود نسخه پشتیبان</button>
 
 <input type="file" id="backupFile" accept=".json">
 
-<button onclick="importData()">بازیابی پشتیبان</button>
+<button onclick="importData()">بازیابی اطلاعات</button>
 
 </div>
 
-<button class="secondary" onclick="logoutAdmin()">خروج مدیریت</button>
+<button class="secondary" onclick="logoutAdmin()">خروج از مدیریت</button>
 
 </section>
+
+<footer>Barbersobihz • Customer Club</footer>
 
 <script>
 
@@ -458,23 +770,35 @@ hr{border:0;border-top:1px solid #444;margin:15px 0}
 
 const $=id=>document.getElementById(id);
 
-const ADMIN_PASSWORD="362946";
+const DEFAULT_ADMIN_PASSWORD="362946";
+
+let adminPassword=localStorage.getItem("bs_adminPassword")||DEFAULT_ADMIN_PASSWORD;
 
 function load(key,def){
 
-try{
+ try{
 
-let v=localStorage.getItem("bs_"+key);
+  let v=localStorage.getItem("bs_"+key);
 
-return v===null?def:JSON.parse(v);
+  return v===null?def:JSON.parse(v);
 
-}catch(e){return def}
+ }catch(e){return def}
 
 }
 
 function save(key,value){
 
-localStorage.setItem("bs_"+key,JSON.stringify(value));
+ localStorage.setItem("bs_"+key,JSON.stringify(value));
+
+}
+
+function safe(value){
+
+ return String(value??"").replace(/[&<>"']/g,c=>({
+
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+ }[c]));
 
 }
 
@@ -484,21 +808,21 @@ let bookings=load("bookings",[]);
 
 let rewards=load("rewards",[
 
-{name:"تخفیف ویژه",cost:100},
+ {name:"تخفیف ویژه",cost:100},
 
-{name:"اصلاح رایگان",cost:200},
+ {name:"اصلاح رایگان",cost:200},
 
-{name:"جایزه ویژه",cost:500}
+ {name:"جایزه ویژه",cost:500}
 
 ]);
 
 let services=load("services",[
 
-{name:"اصلاح مو",price:"۱۵۰ هزار تومان"},
+ {name:"اصلاح مو",price:"۱۵۰ هزار تومان"},
 
-{name:"اصلاح و فید",price:"۲۰۰ هزار تومان"},
+ {name:"اصلاح و فید",price:"۲۰۰ هزار تومان"},
 
-{name:"اصلاح مو و ریش",price:"۲۵۰ هزار تومان"}
+ {name:"اصلاح مو و ریش",price:"۲۵۰ هزار تومان"}
 
 ]);
 
@@ -518,813 +842,1013 @@ let signupPoints=load("signupPoints",50);
 
 let design=load("design",{});
 
+let telegram=load("telegram","YOUR_TELEGRAM_USERNAME");
+
 let current=localStorage.getItem("bs_current")||"";
 
 function saveAll(){
 
-save("users",users);
+ save("users",users);
 
-save("bookings",bookings);
+ save("bookings",bookings);
 
-save("rewards",rewards);
+ save("rewards",rewards);
 
-save("services",services);
+ save("services",services);
 
-save("news",news);
+ save("news",news);
 
-save("gallery",gallery);
+ save("gallery",gallery);
 
-save("reviews",reviews);
+ save("reviews",reviews);
 
-save("messages",messages);
+ save("messages",messages);
 
-save("history",history);
+ save("history",history);
+
+}
+
+function todayKey(){
+
+ let d=new Date();
+
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+
+}
+
+function dailyBonus(id){
+
+ let key="bs_daily_"+id;
+
+ let today=todayKey();
+
+ if(localStorage.getItem(key)===today){
+
+  $("dailyStatus").textContent="امتیاز امروزت رو دریافت کردی ✅";
+
+  return false;
+
+ }
+
+ let u=users.find(x=>x.id===id);
+
+ if(!u)return false;
+
+ u.points+=10;
+
+ history.push({
+
+  id:id,text:"پاداش ورود روزانه",points:10,
+
+  date:new Date().toLocaleDateString("fa-IR")
+
+ });
+
+ localStorage.setItem(key,today);
+
+ saveAll();
+
+ $("dailyStatus").textContent="۱۰ امتیاز هدیه امروز دریافت شد 🎉";
+
+ return true;
 
 }
 
 function registerUser(){
 
-try{
+ try{
 
-let first=$("first").value.trim();
+  let f=$("first").value.trim();
 
-let last=$("last").value.trim();
+  let l=$("last").value.trim();
 
-let phone=$("phone").value.trim();
+  let p=$("phone").value.trim();
 
-if(!first||!last){
+  if(!f||!l)return alert("نام و نام خانوادگی الزامی است");
 
-alert("نام و نام خانوادگی را وارد کن");
+  let u={
 
-return;
+   id:"BS"+Date.now().toString().slice(-8),
 
-}
+   first:f,last:l,phone:p,points:signupPoints
 
-let u={
+  };
 
-id:"BS"+Date.now().toString().slice(-8),
+  users.push(u);
 
-first:first,last:last,phone:phone,points:signupPoints
+  history.push({
 
-};
+   id:u.id,text:"هدیه عضویت",points:signupPoints,
 
-users.push(u);
+   date:new Date().toLocaleDateString("fa-IR")
 
-history.push({
+  });
 
-id:u.id,text:"هدیه عضویت",points:signupPoints,
+  saveAll();
 
-date:new Date().toLocaleDateString("fa-IR")
+  openUser(u.id);
 
-});
+  alert("کارت عضویت ساخته شد 🎉");
 
-saveAll();
-
-openUser(u.id);
-
-alert("کارت عضویت ساخته شد");
-
-}catch(e){alert("خطا در ساخت کارت: "+e.message)}
+ }catch(e){alert("خطا در ساخت کارت: "+e.message)}
 
 }
 
 function customerLogin(){
 
-let id=$("loginCode").value.trim();
+ let id=$("loginCode").value.trim();
 
-let u=users.find(x=>x.id.toLowerCase()===id.toLowerCase());
+ let u=users.find(x=>x.id.toLowerCase()===id.toLowerCase());
 
-if(!u){alert("کد عضویت پیدا نشد");return}
+ if(!u)return alert("کد عضویت پیدا نشد");
 
-openUser(u.id);
+ openUser(u.id);
 
 }
 
 function openUser(id){
 
-let u=users.find(x=>x.id===id);
+ let u=users.find(x=>x.id===id);
 
-if(!u)return;
+ if(!u)return;
 
-current=id;
+ current=id;
 
-localStorage.setItem("bs_current",id);
+ localStorage.setItem("bs_current",id);
 
-$("register").classList.add("hidden");
+ dailyBonus(id);
 
-$("dashboard").classList.remove("hidden");
+ $("register").classList.add("hidden");
 
-$("customerName").textContent=u.first+" "+u.last;
+ $("dashboard").classList.remove("hidden");
 
-$("myPoints").textContent=u.points;
+ $("customerName").textContent=u.first+" "+u.last;
 
-$("myId").textContent=u.id;
+ $("myPoints").textContent=u.points;
 
-$("myLevel").textContent=u.points>=500?"طلایی":u.points>=200?"نقره‌ای":"برنزی";
+ $("myId").textContent=u.id;
 
-$("profileInfo").textContent=u.first+" "+u.last+" | "+(u.phone||"بدون شماره موبایل");
+ $("myLevel").textContent=u.points>=500?"طلایی":u.points>=200?"نقره‌ای":"برنزی";
 
-$("editFirst").value=u.first;
+ $("profileInfo").textContent=u.first+" "+u.last+" | "+(u.phone||"بدون شماره موبایل");
 
-$("editLast").value=u.last;
+ $("editFirst").value=u.first;
 
-$("editPhone").value=u.phone||"";
+ $("editLast").value=u.last;
 
-renderCustomer();
+ $("editPhone").value=u.phone||"";
+
+ renderCustomer();
+
+ showPage("profile");
 
 }
 
 function logout(){
 
-current="";
+ current="";
 
-localStorage.removeItem("bs_current");
+ localStorage.removeItem("bs_current");
 
-$("dashboard").classList.add("hidden");
+ $("dashboard").classList.add("hidden");
 
-$("register").classList.remove("hidden");
+ $("register").classList.remove("hidden");
 
 }
 
 function updateProfile(){
 
-let u=users.find(x=>x.id===current);
+ let u=users.find(x=>x.id===current);
 
-if(!u)return;
+ if(!u)return;
 
-u.first=$("editFirst").value.trim()||u.first;
+ let f=$("editFirst").value.trim();
 
-u.last=$("editLast").value.trim()||u.last;
+ let l=$("editLast").value.trim();
 
-u.phone=$("editPhone").value.trim();
+ if(!f||!l)return alert("نام و نام خانوادگی نمی‌توانند خالی باشند");
 
-saveAll();
+ u.first=f;
 
-openUser(current);
+ u.last=l;
 
-alert("پروفایل ذخیره شد");
+ u.phone=$("editPhone").value.trim();
+
+ saveAll();
+
+ openUser(current);
+
+ alert("پروفایل ذخیره شد");
 
 }
 
 function showPage(id){
 
-document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+ document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
 
-$(id).classList.remove("hidden");
+ let el=$(id);
+
+ if(el){
+
+  el.classList.remove("hidden");
+
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+
+ }
 
 }
 
 function renderCustomer(){
 
-$("myHistory").innerHTML=history.filter(h=>h.id===current).map(h=>
+ let u=users.find(x=>x.id===current);
 
-`<div class="item">${h.text}<br>${h.points>0?"+":""}${h.points} امتیاز | ${h.date}</div>`
+ if(!u)return;
 
-).join("")||"تاریخچه‌ای وجود ندارد";
+ $("myPoints").textContent=u.points;
 
-$("rewardList").innerHTML=rewards.map((r,i)=>
+ $("myLevel").textContent=u.points>=500?"طلایی":u.points>=200?"نقره‌ای":"برنزی";
 
-`<div class="item"><b>${r.name}</b><p>${r.cost} امتیاز</p><button onclick="redeem(${i})">دریافت جایزه</button></div>`
+ $("myHistory").innerHTML=history.filter(h=>h.id===current).slice().reverse().map(h=>
 
-).join("");
+  `<div class="item">${safe(h.text)}<br><b>${h.points>0?"+":""}${h.points} امتیاز</b><p class="small">${safe(h.date)}</p></div>`
 
-$("newsList").innerHTML=news.map(n=>
+ ).join("")||"تاریخچه‌ای وجود ندارد";
 
-`<div class="item"><b>${n.title}</b><p>${n.text}</p></div>`
+ $("rewardList").innerHTML=rewards.map((r,i)=>
 
-).join("")||"خبری وجود ندارد";
+  `<div class="item"><b>${safe(r.name)}</b><p>${r.cost} امتیاز</p><button onclick="redeem(${i})">دریافت جایزه</button></div>`
 
-$("myBookings").innerHTML=bookings.filter(b=>b.user===current).map(b=>
+ ).join("")||"جایزه‌ای ثبت نشده";
 
-`<div class="item">${b.service}<br>${b.date} - ${b.time}<br>وضعیت: ${b.status}</div>`
+ $("newsList").innerHTML=news.map(n=>
 
-).join("")||"نوبتی ثبت نکردی";
+  `<div class="item"><b>${safe(n.title)}</b><p>${safe(n.text)}</p></div>`
 
-$("reviewList").innerHTML=reviews.filter(r=>r.approved).map(r=>
+ ).join("")||"خبری منتشر نشده";
 
-`<div class="item">${"⭐".repeat(r.rate)}<p>${r.text}</p><small>${r.name}</small></div>`
+ $("myBookings").innerHTML=bookings.filter(b=>b.user===current).slice().reverse().map(b=>
 
-).join("");
+  `<div class="item"><b>${safe(b.service)}</b><p>${safe(b.date)} - ${safe(b.time)}</p><p>وضعیت: ${safe(b.status)}</p></div>`
 
-$("myMessages").innerHTML=messages.filter(m=>m.user===current).map(m=>
+ ).join("")||"هنوز نوبتی ثبت نکردی";
 
-`<div class="item">پیام: ${m.text}<p>پاسخ: ${m.reply||"در انتظار پاسخ"}</p></div>`
+ $("reviewList").innerHTML=reviews.filter(r=>r.approved).map(r=>
 
-).join("");
+  `<div class="item">${"⭐".repeat(r.rate)}<p>${safe(r.text)}</p><small>${safe(r.name)}</small></div>`
 
-$("leaderboard").innerHTML=[...users].sort((a,b)=>b.points-a.points).slice(0,10).map((u,i)=>
+ ).join("");
 
-`<div class="item">${i+1}. ${u.first} ${u.last} — ${u.points} امتیاز</div>`
+ $("myMessages").innerHTML=messages.filter(m=>m.user===current).slice().reverse().map(m=>
 
-).join("");
+  `<div class="item">پیام: ${safe(m.text)}<p>پاسخ مدیریت: ${safe(m.reply||"در انتظار پاسخ")}</p></div>`
+
+ ).join("");
+
+ $("leaderboard").innerHTML=[...users].sort((a,b)=>b.points-a.points).slice(0,10).map((u,i)=>
+
+  `<div class="item">${i+1}. ${safe(u.first)} ${safe(u.last)} — ${u.points} امتیاز</div>`
+
+ ).join("");
+
+ $("customerGallery").innerHTML=gallery.map(g=>
+
+  `<img src="${safe(g)}" alt="نمونه کار" onclick="openGallery(this.src)" onerror="this.style.display='none'">`
+
+ ).join("")||"هنوز نمونه‌کاری ثبت نشده";
 
 }
 
 function book(){
 
-let service=services[Number($("bookingService").value)];
+ let s=services[Number($("bookingService").value)];
 
-let date=$("bookingDate").value;
+ let date=$("bookingDate").value;
 
-let time=$("bookingTime").value;
+ let time=$("bookingTime").value;
 
-if(!service||!date||!time)return alert("خدمت، تاریخ و ساعت را انتخاب کن");
+ if(!s||!date||!time)return alert("خدمت، تاریخ و ساعت را انتخاب کن");
 
-bookings.push({
+ if(date<new Date().toISOString().slice(0,10))return alert("تاریخ گذشته قابل انتخاب نیست");
 
-id:Date.now(),user:current,service:service.name,
+ bookings.push({
 
-date,time,note:$("bookingNote").value,status:"در انتظار تأیید"
+  id:Date.now(),user:current,service:s.name,
 
-});
+  date,time,note:$("bookingNote").value,
 
-saveAll();
+  status:"در انتظار تأیید"
 
-renderCustomer();
+ });
 
-adminRender();
+ saveAll();
 
-alert("درخواست نوبت ثبت شد");
+ $("bookingNote").value="";
+
+ renderCustomer();
+
+ adminRender();
+
+ alert("درخواست نوبت ثبت شد");
 
 }
 
 function redeem(i){
 
-let r=rewards[i],u=users.find(x=>x.id===current);
+ let r=rewards[i],u=users.find(x=>x.id===current);
 
-if(!r||!u)return;
+ if(!r||!u)return;
 
-if(u.points<r.cost)return alert("امتیاز کافی نداری");
+ if(u.points<r.cost)return alert("امتیاز کافی نداری");
 
-if(!confirm("برای دریافت جایزه امتیاز کسر شود؟"))return;
+ if(!confirm("برای دریافت "+r.name+" امتیاز کسر شود؟"))return;
 
-u.points-=r.cost;
+ u.points-=r.cost;
 
-history.push({
+ history.push({
 
-id:current,text:"دریافت جایزه: "+r.name,
+  id:current,text:"دریافت جایزه: "+r.name,
 
-points:-r.cost,date:new Date().toLocaleDateString("fa-IR")
+  points:-r.cost,date:new Date().toLocaleDateString("fa-IR")
 
-});
+ });
 
-saveAll();
+ saveAll();
 
-openUser(current);
+ openUser(current);
 
-alert("درخواست جایزه ثبت شد؛ برای دریافت با مدیریت هماهنگ کن");
-
-}
-
-function sendReview(){
-
-let t=$("reviewText").value.trim();
-
-if(!t)return alert("نظر را بنویس");
-
-let u=users.find(x=>x.id===current);
-
-reviews.push({
-
-id:Date.now(),user:current,name:u.first+" "+u.last,
-
-text:t,rate:Number($("reviewRate").value),approved:false
-
-});
-
-saveAll();
-
-$("reviewText").value="";
-
-alert("نظر برای تأیید ارسال شد");
-
-}
-
-function sendMessage(){
-
-let t=$("messageText").value.trim();
-
-if(!t)return alert("پیام خالی است");
-
-messages.push({id:Date.now(),user:current,text:t,reply:""});
-
-saveAll();
-
-$("messageText").value="";
-
-renderCustomer();
-
-alert("پیام ارسال شد");
-
-}
-
-function loginAdmin(){
-
-if($("adminPass").value!==ADMIN_PASSWORD){
-
-alert("رمز مدیریت اشتباه است");
-
-return;
-
-}
-
-$("admin").classList.remove("hidden");
-
-adminRender();
-
-alert("ورود مدیریت موفق بود");
-
-}
-
-function logoutAdmin(){
-
-$("admin").classList.add("hidden");
-
-}
-
-function adminPage(id){
-
-document.querySelectorAll(".adminPage").forEach(x=>x.classList.add("hidden"));
-
-$(id).classList.remove("hidden");
-
-adminRender();
-
-}
-
-function showCustomers(){
-
-let q=$("search").value.toLowerCase();
-
-$("customers").innerHTML=users.filter(u=>
-
-(u.first+" "+u.last+" "+u.phone+" "+u.id).toLowerCase().includes(q)
-
-).map(u=>`
-
-<div class="item">
-
-<b>${u.first} ${u.last}</b>
-
-<p>کد: ${u.id} | امتیاز: ${u.points}</p>
-
-<p>موبایل: ${u.phone||"ثبت نشده"}</p>
-
-<button onclick="selectCustomer('${u.id}')">انتخاب مشتری</button>
-
-<button class="danger" onclick="deleteCustomer('${u.id}')">حذف مشتری</button>
-
-</div>`).join("")||"مشتری‌ای پیدا نشد";
-
-}
-
-function selectCustomer(id){
-
-$("targetId").value=id;
-
-}
-
-function deleteCustomer(id){
-
-if(!confirm("مشتری حذف شود؟"))return;
-
-users=users.filter(u=>u.id!==id);
-
-saveAll();
-
-showCustomers();
-
-}
-
-function addPoints(){
-
-let id=$("targetId").value.trim();
-
-let n=Number($("amount").value);
-
-let u=users.find(x=>x.id===id);
-
-if(!u||!Number.isInteger(n)||n<=0)return alert("کد یا امتیاز نامعتبر است");
-
-u.points+=n;
-
-history.push({
-
-id,text:$("pointReason").value.trim()||"افزایش امتیاز توسط مدیریت",
-
-points:n,date:new Date().toLocaleDateString("fa-IR")
-
-});
-
-saveAll();
-
-adminRender();
-
-if(current===id)openUser(id);
-
-alert("امتیاز اضافه شد");
-
-}
-
-function adminRender(){
-
-showCustomers();
-
-$("allBookings").innerHTML=bookings.map(b=>`
-
-<div class="item">
-
-<b>${b.service}</b>
-
-<p>مشتری: ${userName(b.user)}<br>${b.date} - ${b.time}<br>${b.note||""}<br>وضعیت: ${b.status}</p>
-
-<button onclick="bookingStatus(${b.id},'تأیید شده')">تأیید</button>
-
-<button class="secondary" onclick="bookingStatus(${b.id},'انجام شده')">انجام شد</button>
-
-<button class="danger" onclick="bookingStatus(${b.id},'لغو شده')">لغو</button>
-
-</div>`).join("")||"نوبتی وجود ندارد";
-
-$("adminRewards").innerHTML=rewards.map((r,i)=>
-
-`<div class="item">${r.name} — ${r.cost} امتیاز <button class="danger" onclick="removeItem('rewards',${i})">حذف</button></div>`
-
-).join("");
-
-$("adminServices").innerHTML=services.map((s,i)=>
-
-`<div class="item">${s.name} — ${s.price} <button class="danger" onclick="removeItem('services',${i})">حذف</button></div>`
-
-).join("");
-
-$("adminNews").innerHTML=news.map((n,i)=>
-
-`<div class="item">${n.title}<button class="danger" onclick="removeItem('news',${i})">حذف</button></div>`
-
-).join("");
-
-$("adminGallery").innerHTML=gallery.map((g,i)=>
-
-`<div class="item">${g}<button class="danger" onclick="removeItem('gallery',${i})">حذف</button></div>`
-
-).join("");
-
-$("adminReviews").innerHTML=reviews.map((r,i)=>
-
-`<div class="item">${r.name}: ${r.text}<p>${"⭐".repeat(r.rate)}</p>
-
-<button onclick="approveReview(${i})">تأیید نظر</button>
-
-<button class="danger" onclick="removeItem('reviews',${i})">حذف</button></div>`
-
-).join("");
-
-$("adminMessages").innerHTML=messages.map((m,i)=>
-
-`<div class="item"><b>${userName(m.user)}</b><p>${m.text}</p><p>پاسخ: ${m.reply||"ندارد"}</p><button onclick="replyMessage(${i})">پاسخ</button></div>`
-
-).join("");
-
-}
-
-function userName(id){
-
-let u=users.find(x=>x.id===id);
-
-return u?u.first+" "+u.last:"مشتری حذف‌شده";
-
-}
-
-function bookingStatus(id,status){
-
-let b=bookings.find(x=>x.id===id);
-
-if(b)b.status=status;
-
-saveAll();
-
-adminRender();
-
-if(current)renderCustomer();
-
-}
-
-function removeItem(type,i){
-
-if(!confirm("حذف شود؟"))return;
-
-let data={rewards,services,news,gallery,reviews};
-
-data[type].splice(i,1);
-
-({rewards,services,news,gallery,reviews}[type]=data[type]);
-
-saveAll();
-
-adminRender();
-
-renderPublic();
-
-if(current)renderCustomer();
-
-}
-
-function approveReview(i){
-
-reviews[i].approved=true;
-
-saveAll();
-
-adminRender();
-
-if(current)renderCustomer();
-
-}
-
-function replyMessage(i){
-
-let t=prompt("پاسخ مدیریت:");
-
-if(t===null)return;
-
-messages[i].reply=t;
-
-saveAll();
-
-adminRender();
-
-if(current)renderCustomer();
-
-}
-
-function addReward(){
-
-let n=$("rewardName").value.trim();
-
-let c=Number($("rewardCost").value);
-
-if(!n||c<=0)return alert("نام و امتیاز را وارد کن");
-
-rewards.push({name:n,cost:c});
-
-saveAll();adminRender();
-
-$("rewardName").value="";
-
-$("rewardCost").value="";
-
-}
-
-function addService(){
-
-let n=$("serviceName").value.trim();
-
-let p=$("servicePrice").value.trim();
-
-if(!n||!p)return alert("نام و قیمت را وارد کن");
-
-services.push({name:n,price:p});
-
-saveAll();adminRender();renderPublic();
-
-}
-
-function addNews(){
-
-let t=$("newsTitle").value.trim();
-
-let b=$("newsBody").value.trim();
-
-if(!t||!b)return alert("عنوان و متن را وارد کن");
-
-news.unshift({title:t,text:b});
-
-saveAll();adminRender();renderCustomer();
-
-$("newsTitle").value="";
-
-$("newsBody").value="";
-
-}
-
-function addImage(){
-
-let u=$("imageUrl").value.trim();
-
-if(!u)return alert("لینک عکس را وارد کن");
-
-gallery.push(u);
-
-saveAll();adminRender();renderPublic();
-
-$("imageUrl").value="";
-
-}
-
-function saveDesign(){
-
-design={
-
-brand:$("newBrand").value.trim(),
-
-slogan:$("newSlogan").value.trim(),
-
-color:$("newColor").value
-
-};
-
-save("design",design);
-
-applyDesign();
-
-alert("ظاهر سایت ذخیره شد");
-
-}
-
-function applyDesign(){
-
-if(design.brand)$("brand").textContent=design.brand;
-
-if(design.slogan)$("slogan").textContent=design.slogan;
-
-if(design.color)document.documentElement.style.setProperty("--gold",design.color);
-
-}
-
-function saveHours(){
-
-hours=$("hoursInput").value.trim();
-
-save("hours",hours);
-
-renderPublic();
-
-alert("ساعات کاری ذخیره شد");
-
-}
-
-function saveSignupPoints(){
-
-let n=Number($("signupPoints").value);
-
-if(!Number.isInteger(n)||n<0)return alert("عدد معتبر وارد کن");
-
-signupPoints=n;
-
-save("signupPoints",n);
-
-alert("امتیاز عضویت ذخیره شد");
-
-}
-
-function renderPublic(){
-
-$("serviceList").innerHTML=services.map(s=>
-
-`<div class="item"><b>${s.name}</b><p>${s.price}</p></div>`
-
-).join("");
-
-$("bookingService").innerHTML=services.map((s,i)=>
-
-`<option value="${i}">${s.name} - ${s.price}</option>`
-
-).join("");
-
-$("gallery").innerHTML=gallery.map(g=>
-
-`<img src="${g}" alt="نمونه کار" onerror="this.style.display='none'">`
-
-).join("");
-
-$("publicHours").textContent=hours;
-
-$("workingHours").textContent="ساعات کاری: "+hours;
-
-}
-
-function exportData(){
-
-let data={users,bookings,rewards,services,news,gallery,reviews,messages,history,hours,signupPoints,design};
-
-let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-
-let url=URL.createObjectURL(blob);
-
-let a=document.createElement("a");
-
-a.href=url;
-
-a.download="barbersobihz-backup.json";
-
-document.body.appendChild(a);
-
-a.click();
-
-a.remove();
-
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-
-}
-
-function importData(){
-
-let f=$("backupFile").files[0];
-
-if(!f)return alert("فایل پشتیبان را انتخاب کن");
-
-let reader=new FileReader();
-
-reader.onload=function(){
-
-try{
-
-let d=JSON.parse(reader.result);
-
-let keys=["users","bookings","rewards","services","news","gallery","reviews","messages","history","hours","signupPoints","design"];
-
-keys.forEach(k=>{if(d[k]!==undefined)save(k,d[k])});
-
-alert("بازیابی انجام شد");
-
-location.reload();
-
-}catch(e){alert("فایل پشتیبان معتبر نیست")}
-
-};
-
-reader.readAsText(f);
+ alert("درخواست جایزه ثبت شد؛ برای دریافت با مدیریت هماهنگ کن");
 
 }
 
 function spin(){
 
-if(!current)return alert("ابتدا وارد حساب شو");
+ if(!current)return alert("ابتدا وارد حساب شو");
 
-let key="bs_spin_"+current+"_"+new Date().toDateString();
+ let key="bs_spin_"+current;
 
-if(localStorage.getItem(key))return alert("امروز گردونه را چرخانده‌ای");
+ if(localStorage.getItem(key)===todayKey())return alert("امروز گردونه را چرخانده‌ای");
 
-let prize=[5,10,15,20,30,50][Math.floor(Math.random()*6)];
+ let prizes=[5,10,15,20,30,50];
 
-let u=users.find(x=>x.id===current);
+ let prize=prizes[Math.floor(Math.random()*prizes.length)];
 
-if(!u)return;
+ let u=users.find(x=>x.id===current);
 
-u.points+=prize;
+ if(!u)return;
 
-history.push({
+ u.points+=prize;
 
-id:current,text:"جایزه گردونه",points:prize,
+ history.push({
 
-date:new Date().toLocaleDateString("fa-IR")
+  id:current,text:"جایزه گردونه شانس",
 
-});
+  points:prize,date:new Date().toLocaleDateString("fa-IR")
 
-localStorage.setItem(key,"1");
+ });
 
-saveAll();
+ localStorage.setItem(key,todayKey());
 
-openUser(current);
+ saveAll();
 
-alert("تبریک! "+prize+" امتیاز برنده شدی 🎉");
+ openUser(current);
 
-}
-
-// گردونه در بخش جوایز
-
-function addSpinButton(){
-
-let box=$("rewards");
-
-if(!$("spinButton")){
-
-let b=document.createElement("button");
-
-b.id="spinButton";
-
-b.textContent="🎡 چرخاندن گردونه شانس";
-
-b.onclick=spin;
-
-box.insertBefore(b,box.firstChild.nextSibling);
+ $("spinResult").textContent="تبریک! "+prize+" امتیاز برنده شدی 🎉";
 
 }
 
+function sendReview(){
+
+ let t=$("reviewText").value.trim();
+
+ if(!t)return alert("نظر خودت را بنویس");
+
+ let u=users.find(x=>x.id===current);
+
+ reviews.push({
+
+  id:Date.now(),user:current,name:u.first+" "+u.last,
+
+  text:t,rate:Number($("reviewRate").value),approved:false
+
+ });
+
+ saveAll();
+
+ $("reviewText").value="";
+
+ alert("نظر برای تأیید مدیریت ارسال شد");
+
 }
 
-applyDesign();
+function sendMessage(){
 
-renderPublic();
+ let t=$("messageText").value.trim();
 
-addSpinButton();
+ if(!t)return alert("پیام خالی است");
 
-if(current&&users.some(u=>u.id===current)){
+ messages.push({id:Date.now(),user:current,text:t,reply:""});
 
-openUser(current);
+ saveAll();
+
+ $("messageText").value="";
+
+ renderCustomer();
+
+ alert("پیام ارسال شد");
 
 }
+
+/* مدیریت */
+
+function toggleAdminMenu(){
+
+ $("adminPopup").classList.toggle("hidden");
+
+}
+
+function loginAdmin(){
+
+ if($("adminPass").value!==adminPassword){
+
+  alert("رمز مدیریت اشتباه است");
+
+  return;
+
+ }
+
+ $("admin").classList.remove("hidden");
+
+ $("adminPopup").classList.add("hidden");
+
+ adminRender();
+
+ $("admin").scrollIntoView({behavior:"smooth"});
+
+ alert("ورود مدیریت موفق بود");
+
+}
+
+function logoutAdmin(){
+
+ $("admin").classList.add("hidden");
+
+}
+
+function adminPage(id){
+
+ document.querySelectorAll(".adminPage").forEach(x=>x.classList.add("hidden"));
+
+ $(id).classList.remove("hidden");
+
+ adminRender();
+
+}
+
+function showCustomers(){
+
+ let q=$("search").value.toLowerCase();
+
+ $("customers").innerHTML=users.filter(u=>
+
+  (u.first+" "+u.last+" "+u.phone+" "+u.id).toLowerCase().includes(q)
+
+ ).map(u=>`
+
+  <div class="item">
+
+   <b>${safe(u.first)} ${safe(u.last)}</b>
+
+   <p>کد: ${safe(u.id)} | امتیاز: ${u.points}</p>
+
+   <p>موبایل: ${safe(u.phone||"ثبت نشده")}</p>
+
+   <button onclick="selectCustomer('${safe(u.id)}')">انتخاب مشتری</button>
+
+   <button class="danger" onclick="deleteCustomer('${safe(u.id)}')">حذف مشتری</button>
+
+  </div>
+
+ `).join("")||"مشتری‌ای پیدا نشد";
+
+}
+
+function selectCustomer(id){
+
+ $("targetId").value=id;
+
+}
+
+function deleteCustomer(id){
+
+ if(!confirm("این مشتری حذف شود؟"))return;
+
+ users=users.filter(u=>u.id!==id);
+
+ saveAll();
+
+ showCustomers();
+
+}
+
+function addPoints(){
+
+ let id=$("targetId").value.trim();
+
+ let n=Number($("amount").value);
+
+ let u=users.find(x=>x.id===id);
+
+ if(!u||!Number.isInteger(n)||n<=0)return alert("کد یا امتیاز نامعتبر است");
+
+ u.points+=n;
+
+ history.push({
+
+  id:id,
+
+  text:$("pointReason").value.trim()||"افزایش امتیاز توسط مدیریت",
+
+  points:n,date:new Date().toLocaleDateString("fa-IR")
+
+ });
+
+ saveAll();
+
+ adminRender();
+
+ if(current===id)openUser(id);
+
+ alert("امتیاز ثبت شد");
+
+}
+
+function adminRender(){
+
+ showCustomers();
+
+ $("allBookings").innerHTML=bookings.slice().reverse().map(b=>`
+
+  <div class="item">
+
+   <b>${safe(b.service)}</b>
+
+   <p>مشتری: ${safe(userName(b.user))}</p>
+
+   <p>${safe(b.date)} - ${safe(b.time)}</p>
+
+   <p>${safe(b.note||"بدون توضیحات")}</p>
+
+   <p>وضعیت: ${safe(b.status)}</p>
+
+   <button onclick="bookingStatus(${b.id},'تأیید شده')">تأیید نوبت</button>
+
+   <button class="secondary" onclick="bookingStatus(${b.id},'انجام شده')">انجام شد</button>
+
+   <button class="danger" onclick="bookingStatus(${b.id},'لغو شده')">لغو نوبت</button>
+
+  </div>
+
+ `).join("")||"نوبتی وجود ندارد";
+
+ $("adminRewards").innerHTML=rewards.map((r,i)=>
+
+  `<div class="item">${safe(r.name)} — ${r.cost} امتیاز <button class="danger" onclick="removeItem('rewards',${i})">حذف</button></div>`
+
+ ).join("");
+
+ $("adminServices").innerHTML=services.map((s,i)=>
+
+  `<div class="item">${safe(s.name)} — ${safe(s.price)} <button class="danger" onclick="removeItem('services',${i})">حذف</button></div>`
+
+ ).join("");
+
+ $("adminNews").innerHTML=news.map((n,i)=>
+
+  `<div class="item">${safe(n.title)}<button class="danger" onclick="removeItem('news',${i})">حذف خبر</button></div>`
+
+ ).join("");
+
+ $("adminGallery").innerHTML=gallery.map((g,i)=>
+
+  `<div class="item"><img src="${safe(g)}" style="width:100%;max-height:120px;object-fit:cover"><button class="danger" onclick="removeItem('gallery',${i})">حذف عکس</button></div>`
+
+ ).join("");
+
+ $("adminReviews").innerHTML=reviews.map((r,i)=>
+
+  `<div class="item"><b>${safe(r.name)}</b><p>${safe(r.text)}</p><p>${"⭐".repeat(r.rate)}</p>
+
+   <p>${r.approved?"تأیید شده":"در انتظار تأیید"}</p>
+
+   <button onclick="approveReview(${i})">تأیید نظر</button>
+
+   <button class="danger" onclick="removeItem('reviews',${i})">حذف</button></div>`
+
+ ).join("");
+
+ $("adminMessages").innerHTML=messages.map((m,i)=>
+
+  `<div class="item"><b>${safe(userName(m.user))}</b>
+
+   <p>${safe(m.text)}</p><p>پاسخ: ${safe(m.reply||"ندارد")}</p>
+
+   <button onclick="replyMessage(${i})">پاسخ به مشتری</button></div>`
+
+ ).join("");
+
+}
+
+function userName(id){
+
+ let u=users.find(x=>x.id===id);
+
+ return u?u.first+" "+u.last:"مشتری حذف‌شده";
+
+}
+
+function bookingStatus(id,status){
+
+ let b=bookings.find(x=>x.id===id);
+
+ if(b)b.status=status;
+
+ saveAll();adminRender();
+
+ if(current)renderCustomer();
+
+}
+
+function removeItem(type,i){
+
+ if(!confirm("حذف شود؟"))return;
+
+ const lists={
+
+  rewards:rewards,
+
+  services:services,
+
+  news:news,
+
+  gallery:gallery,
+
+  reviews:reviews
+
+ };
+
+ if(!lists[type])return;
+
+ lists[type].splice(i,1);
+
+ saveAll();
+
+ adminRender();
+
+ renderPublic();
+
+ if(current)renderCustomer();
+
+}
+
+function approveReview(i){
+
+ if(!reviews[i])return;
+
+ reviews[i].approved=true;
+
+ saveAll();adminRender();
+
+ if(current)renderCustomer();
+
+}
+
+function replyMessage(i){
+
+ let t=prompt("پاسخ مدیریت را بنویس:");
+
+ if(t===null)return;
+
+ messages[i].reply=t;
+
+ saveAll();adminRender();
+
+ if(current)renderCustomer();
+
+}
+
+function addReward(){
+
+ let n=$("rewardName").value.trim();
+
+ let c=Number($("rewardCost").value);
+
+ if(!n||!Number.isInteger(c)||c<=0)return alert("نام و امتیاز معتبر وارد کن");
+
+ rewards.push({name:n,cost:c});
+
+ saveAll();adminRender();
+
+ $("rewardName").value="";
+
+ $("rewardCost").value="";
+
+}
+
+function addService(){
+
+ let n=$("serviceName").value.trim();
+
+ let p=$("servicePrice").value.trim();
+
+ if(!n||!p)return alert("نام و قیمت را وارد کن");
+
+ services.push({name:n,price:p});
+
+ saveAll();adminRender();renderPublic();
+
+ $("serviceName").value="";
+
+ $("servicePrice").value="";
+
+}
+
+function addNews(){
+
+ let t=$("newsTitle").value.trim();
+
+ let b=$("newsBody").value.trim();
+
+ if(!t||!b)return alert("عنوان و متن خبر را وارد کن");
+
+ news.unshift({title:t,text:b});
+
+ saveAll();adminRender();renderCustomer();
+
+ $("newsTitle").value="";
+
+ $("newsBody").value="";
+
+}
+
+function addImage(){
+
+ let u=$("imageUrl").value.trim();
+
+ if(!u)return alert("لینک عکس را وارد کن");
+
+ if(!/^https?:\/\//i.test(u))return alert("لینک تصویر باید با http یا https شروع شود");
+
+ gallery.push(u);
+
+ saveAll();adminRender();renderPublic();
+
+ $("imageUrl").value="";
+
+}
+
+function openGallery(url){
+
+ $("largeImage").src=url;
+
+ $("imageViewer").classList.remove("hidden");
+
+}
+
+function closeGallery(){
+
+ $("imageViewer").classList.add("hidden");
+
+ $("largeImage").src="";
+
+}
+
+function saveDesign(){
+
+ design={
+
+  brand:$("newBrand").value.trim(),
+
+  slogan:$("newSlogan").value.trim(),
+
+  color:$("newColor").value
+
+ };
+
+ save("design",design);
+
+ applyDesign();
+
+ alert("ظاهر سایت ذخیره شد");
+
+}
+
+function applyDesign(){
+
+ if(design.brand)$("brand").textContent=design.brand;
+
+ if(design.slogan)$("slogan").textContent=design.slogan;
+
+ if(design.color)document.documentElement.style.setProperty("--gold",design.color);
+
+}
+
+function saveHours(){
+
+ hours=$("hoursInput").value.trim();
+
+ if(!hours)return alert("ساعات کاری را وارد کن");
+
+ save("hours",hours);
+
+ renderPublic();
+
+ alert("ساعات کاری ذخیره شد");
+
+}
+
+function saveSignupPoints(){
+
+ let n=Number($("signupPoints").value);
+
+ if(!Number.isInteger(n)||n<0)return alert("عدد معتبر وارد کن");
+
+ signupPoints=n;
+
+ save("signupPoints",n);
+
+ alert("امتیاز ثبت‌نام ذخیره شد");
+
+}
+
+function saveTelegram(){
+
+ let t=$("telegramUsername").value.trim().replace(/^@/,"");
+
+ if(!t)return alert("آیدی تلگرام را وارد کن");
+
+ telegram=t;
+
+ save("telegram",telegram);
+
+ applyTelegram();
+
+ alert("آیدی تلگرام ذخیره شد");
+
+}
+
+function applyTelegram(){
+
+ let link=$("telegramLink");
+
+ link.href="https://t.me/"+telegram;
+
+ link.classList.toggle("hidden",!telegram||telegram==="YOUR_TELEGRAM_USERNAME");
+
+}
+
+function changeAdminPassword(){
+
+ let p=$("newAdminPassword").value.trim();
+
+ if(p.length<4)return alert("رمز جدید باید حداقل ۴ حرف یا عدد داشته باشد");
+
+ adminPassword=p;
+
+ localStorage.setItem("bs_adminPassword",p);
+
+ $("newAdminPassword").value="";
+
+ alert("رمز مدیریت تغییر کرد");
+
+}
+
+function renderPublic(){
+
+ $("serviceList").innerHTML=services.map(s=>
+
+  `<div class="item"><b>${safe(s.name)}</b><p>${safe(s.price)}</p></div>`
+
+ ).join("")||"خدمتی ثبت نشده";
+
+ $("bookingService").innerHTML=services.map((s,i)=>
+
+  `<option value="${i}">${safe(s.name)} - ${safe(s.price)}</option>`
+
+ ).join("");
+
+ let galleryHTML=gallery.map(g=>
+
+  `<img src="${safe(g)}" alt="نمونه کار" onclick="openGallery(this.src)" onerror="this.style.display='none'">`
+
+ ).join("")||"<p>هنوز نمونه‌کاری اضافه نشده است.</p>";
+
+ $("gallery").innerHTML=galleryHTML;
+
+ $("customerGallery").innerHTML=galleryHTML;
+
+ $("publicHours").textContent=hours;
+
+ $("workingHours").textContent=hours;
+
+ applyTelegram();
+
+}
+
+function exportData(){
+
+ let data={
+
+  users,bookings,rewards,services,news,gallery,
+
+  reviews,messages,history,hours,signupPoints,design,telegram
+
+ };
+
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+
+ let url=URL.createObjectURL(blob);
+
+ let a=document.createElement("a");
+
+ a.href=url;
+
+ a.download="barbersobihz-backup.json";
+
+ document.body.appendChild(a);
+
+ a.click();
+
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+
+}
+
+function importData(){
+
+ let f=$("backupFile").files[0];
+
+ if(!f)return alert("فایل پشتیبان را انتخاب کن");
+
+ let reader=new FileReader();
+
+ reader.onload=function(){
+
+  try{
+
+   let d=JSON.parse(reader.result);
+
+   let keys=[
+
+    "users","bookings","rewards","services","news","gallery",
+
+    "reviews","messages","history","hours","signupPoints","design","telegram"
+
+   ];
+
+   keys.forEach(k=>{if(d[k]!==undefined)save(k,d[k])});
+
+   alert("بازیابی انجام شد");
+
+   location.reload();
+
+  }catch(e){alert("فایل پشتیبان معتبر نیست")}
+
+ };
+
+ reader.readAsText(f);
+
+}
+
+/* راه‌اندازی اولیه */
+
+function initialize(){
+
+ applyDesign();
+
+ $("hoursInput").value=hours;
+
+ $("signupPoints").value=signupPoints;
+
+ $("telegramUsername").value=telegram==="YOUR_TELEGRAM_USERNAME"?"":telegram;
+
+ $("newBrand").value=design.brand||"";
+
+ $("newSlogan").value=design.slogan||"";
+
+ $("newColor").value=design.color||"#d6ad55";
+
+ renderPublic();
+
+ if(current&&users.some(u=>u.id===current)){
+
+  openUser(current);
+
+ }
+
+}
+
+initialize();
 
 </script>
 
