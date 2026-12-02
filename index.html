@@ -302,6 +302,9 @@ async function loadUserData() {
             }
         }
     }
+  } else {
+    document.getElementById('registerSection').classList.remove('hidden');
+    document.getElementById('dashboardSection').classList.add('hidden');
   }
 }
 
@@ -522,4 +525,8 @@ async function loadAdminData() {
 }
 
 async function changePoints(id, amount) { const db = await getDatabase(); if(db) { const c = db.customers.find(x => x.id === id); if(c) { c.points += amount; await updateDatabase(db); loadAdminData(); } } }
-async
+async function addVisit(id) { const db = await getDatabase(); if(db) { const c = db.customers.find(x => x.id === id); if(c) { c.visits = (c.visits || 1) + 1; c.points += 20; await updateDatabase(db); loadAdminData(); alert('حضور ثبت شد و ۲۰ امتیاز اضافه شد.'); } } }
+
+async function addReward() { const name = document.getElementById('newRewardName').value; const cost = parseInt(document.getElementById('newRewardCost').value); if(!name || !cost) return; const db = await getDatabase(); if(db) { db.rewards.push({id: Date.now(), name, cost}); await updateDatabase(db); loadAdminData(); document.getElementById('newRewardName').value=''; document.getElementById('newRewardCost').value=''; } }
+async function deleteReward(id) { if(!confirm('حذف؟')) return; const db = await getDatabase(); if(db) { db.rewards = db.rewards.filter(r => r.id !== id); await updateDatabase(db); loadAdminData(); } }
+async function editReward(id, oldName, oldCost) { const name = prompt('نام جدید جایزه:', oldName); if(name === null) return; const cost = prompt('امتیاز جدید:', oldCost); if(cost === null)
