@@ -69,23 +69,19 @@
 
   <!-- تب ۱: خانه -->
   <div id="tab-home" class="tab-content active">
+    
+    <!-- ثبت نام ساده (بدون کد تایید) -->
     <div id="registerSection">
       <div class="digital-card">
-        <h2>ثبت نام</h2>
+        <h2>ثبت نام در باشگاه</h2>
         <input id="regName" placeholder="نام">
         <input id="regFamily" placeholder="نام خانوادگی">
         <input id="regPhone" placeholder="شماره موبایل" type="tel">
-        <button onclick="requestOTP()" class="btn-secondary">دریافت کد تایید</button>
-        <div id="otpSection" class="hidden" style="margin-top:15px;">
-          <p style="font-size:12px; color:#ffd369;">کد پیامک شد (تست: 1234)</p>
-          <input id="otpCode" placeholder="کد ۴ رقمی">
-          <button onclick="verifyOTP()" class="btn-secondary">تایید</button>
-        </div>
+        <button onclick="registerUser()" class="btn-secondary">ساخت کارت و ورود</button>
       </div>
     </div>
 
     <div id="dashboardSection" class="hidden">
-      <!-- استوری ها -->
       <div class="story-gallery" id="storyGallery"></div>
 
       <div class="digital-card" style="margin-top: 10px;">
@@ -95,19 +91,16 @@
         <div class="balance" id="userPoints">0</div>
       </div>
 
-      <!-- گردونه شانس -->
       <div class="wheel-container">
         <h3 style="color: #ffd369; margin-bottom: 10px;">🎡 گردونه شانس</h3>
         <div class="wheel" id="wheel"></div>
         <button class="wheel-btn" id="spinBtn" onclick="spinWheel()">بچرخون!</button>
       </div>
 
-      <!-- اخبار -->
-      <h3 style="margin: 20px 0 10px 0; color: #ccc;">📰 اخبار و اطلاعیه‌ها</h3>
+      <h3 style="margin: 20px 0 10px 0; color: #ccc;">📰 اخبار</h3>
       <div id="newsList"></div>
       
-      <!-- جوایز -->
-      <h3 style="margin: 20px 0 10px 0; color: #ccc;">🎁 فروشگاه جوایز (خرید با امتیاز)</h3>
+      <h3 style="margin: 20px 0 10px 0; color: #ccc;">🎁 فروشگاه جوایز</h3>
       <div id="rewardsList"></div>
     </div>
   </div>
@@ -116,10 +109,13 @@
   <div id="tab-booking" class="tab-content">
     <div class="digital-card" style="background: linear-gradient(135deg, #16213e, #0f3460);">
       <h2>رزرو نوبت</h2>
-      <input id="bookName" placeholder="نام و نام خانوادگی">
-      <input id="bookPhone" placeholder="شماره موبایل" type="tel">
-      <select id="bookTime"><option value="">در حال دریافت...</option></select>
-      <button onclick="bookAppointment()" style="background: #0f3460; border: 1px solid #e94560;">ثبت نوبت</button>
+      <p id="bookingWarning" style="font-size:12px; color:#ffd369; margin-bottom:10px; display:none;">⚠️ برای رزرو نوبت ابتدا باید در تب خانه ثبت‌نام کنید.</p>
+      <div id="bookingForm">
+        <input id="bookName" placeholder="نام و نام خانوادگی">
+        <input id="bookPhone" placeholder="شماره موبایل" type="tel">
+        <select id="bookTime"><option value="">در حال دریافت...</option></select>
+        <button onclick="bookAppointment()" style="background: #0f3460; border: 1px solid #e94560;">ثبت نوبت</button>
+      </div>
     </div>
   </div>
 
@@ -133,12 +129,10 @@
   <div id="tab-comments" class="tab-content">
     <h2>💬 پیام به مدیر</h2>
     <div class="digital-card" style="background: #1e1e2d;">
-      <p style="font-size:12px; color:#888; margin-bottom:10px;">پیام شما به صورت ناشناس برای مدیر ارسال می‌شود.</p>
-      <input id="commentName" placeholder="نام شما (برای نمایش عمومی)">
+      <input id="commentName" placeholder="نام شما">
       <textarea id="commentText" rows="3" placeholder="پیام شما..."></textarea>
       <button onclick="submitComment()" class="btn-secondary">ارسال پیام</button>
     </div>
-    <h3 style="margin: 20px 0 10px 0; color: #ccc;">نظرات عمومی</h3>
     <div id="commentsList"></div>
   </div>
 
@@ -164,12 +158,12 @@
       
       <div id="adminContent" class="hidden">
         <div class="admin-section">
-          <h4>👥 مشتریان (شارژ/حضور)</h4>
+          <h4>👥 مشتریان</h4>
           <div id="customersList"></div>
         </div>
 
         <div class="admin-section">
-          <h4>🎁 مدیریت جوایز</h4>
+          <h4>🎁 جوایز</h4>
           <div style="display:flex; gap:5px;">
             <input id="newRewardName" placeholder="جایزه">
             <input id="newRewardCost" placeholder="امتیاز" type="number" style="width:80px;">
@@ -179,7 +173,7 @@
         </div>
 
         <div class="admin-section">
-          <h4>💈 مدیریت خدمات</h4>
+          <h4>💈 خدمات</h4>
           <div style="display:flex; gap:5px;">
             <input id="newServiceName" placeholder="خدمت">
             <input id="newServicePrice" placeholder="قیمت">
@@ -189,9 +183,9 @@
         </div>
 
         <div class="admin-section">
-          <h4>⏰ مدیریت ساعت‌ها</h4>
+          <h4>⏰ ساعت‌ها</h4>
           <div style="display:flex; gap:5px;">
-            <input id="newTime" placeholder="ساعت (مثلاً 14:00)">
+            <input id="newTime" placeholder="ساعت (14:00)">
             <button onclick="addTime()" class="btn-secondary" style="width:auto;">افزودن</button>
           </div>
           <div id="timesAdminList"></div>
@@ -201,25 +195,21 @@
         <div class="admin-section">
           <h4>📰 اخبار</h4>
           <input id="newNews" placeholder="متن خبر...">
-          <button onclick="addNews()" class="btn-secondary" style="font-size:12px;">افزودن خبر</button>
+          <button onclick="addNews()" class="btn-secondary" style="font-size:12px;">افزودن</button>
           <div id="newsAdminList"></div>
         </div>
 
         <div class="admin-section">
-          <h4>📸 کلکسیون (استوری)</h4>
-          <input id="newGalleryUrl" placeholder="لینک عکس یا فیلم">
-          <button onclick="addGallery()" class="btn-secondary" style="font-size:12px;">افزودن استوری</button>
-          <div id="galleryAdminList" style="font-size:11px; margin-top:5px;"></div>
+          <h4>📸 کلکسیون</h4>
+          <input id="newGalleryUrl" placeholder="لینک عکس/فیلم">
+          <select id="newGalleryType"><option value="image">عکس</option><option value="video">فیلم</option></select>
+          <button onclick="addGallery()" class="btn-secondary" style="font-size:12px;">افزودن</button>
         </div>
 
-        <div class="admin-section">
-          <h4>📅 نوبت‌ها</h4>
-          <div id="appointmentsList"></div>
-        </div>
-        
         <div class="admin-section" style="border:none;">
-          <h4>💬 پیام‌های مشتریان</h4>
-          <div id="commentsAdminList"></div>
+          <h4>📅 نوبت‌ها و پیام‌ها</h4>
+          <div id="appointmentsList"></div>
+          <div id="commentsAdminList" style="margin-top:10px;"></div>
         </div>
 
         <button onclick="logoutAdmin()" class="btn-secondary" style="font-size: 12px;">خروج</button>
@@ -229,7 +219,6 @@
 
 </div>
 
-<!-- منوی پایین -->
 <div class="bottom-nav">
   <div class="nav-item active" onclick="switchTab('home', this)"><span class="icon">🏠</span>خانه</div>
   <div class="nav-item" onclick="switchTab('booking', this)"><span class="icon">📅</span>نوبت</div>
@@ -243,18 +232,14 @@ const _k = "$2a$10$bX8Uzn16zcHL6DIkg0kS9Oo3.wr3ANqKRYbEGsNO1cY3SP6/cjAXy";
 const _b = "6b0f8b3975de94618d3c6929";
 const ADMIN_PASSWORD = "362946";
 const API_URL = "https://api.jsonbin.io/v3/b/" + _b;
-let globalDB = {};
 
-// ==== دیتابیس ====
 async function getDatabase() {
     try {
         const res = await fetch(API_URL + "/latest", { headers: { "X-Master-Key": _k } });
         const data = await res.json();
         if(data.record) {
-            // مقدار دهی اولیه
             const def = { appointments: [], customers: [], services: [], times: [], rewards: [], comments: [], news: [], gallery: [], isHoliday: false };
             for(let key in def) { if(!data.record[key]) data.record[key] = def[key]; }
-            globalDB = data.record;
             return data.record;
         }
     } catch (e) { console.error(e); }
@@ -267,7 +252,6 @@ async function updateDatabase(newData) {
     } catch (e) { console.error(e); }
 }
 
-// ==== تب‌ها ====
 function switchTab(tabId, el) {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -275,24 +259,21 @@ function switchTab(tabId, el) {
   if(el) el.classList.add('active');
   
   if(tabId === 'home') { loadUserData(); loadNews(); loadRewards(); loadGallery(); }
-  if(tabId === 'booking') loadTimes();
+  if(tabId === 'booking') checkBookingAccess();
   if(tabId === 'leaderboard') loadLeaderboard();
   if(tabId === 'comments') loadComments();
 }
 
 // ==== ثبت نام ====
-function requestOTP() {
-    if (!document.getElementById('regName').value || !document.getElementById('regPhone').value) { alert('فیلدها را پر کنید'); return; }
-    alert('کد پیامک شد (تست: 1234)');
-    document.getElementById('otpSection').classList.remove('hidden');
-}
-async function verifyOTP() {
-    if (document.getElementById('otpCode').value !== '1234') { alert('کد اشتباه'); return; }
+async function registerUser() {
     const n = document.getElementById('regName').value;
     const f = document.getElementById('regFamily').value;
     const p = document.getElementById('regPhone').value;
+    if (!n || !f || !p) { alert('همه فیلدها را پر کنید'); return; }
+
     const customer = { id: Date.now(), n, f, p, points: 50, visits: 1, lastLogin: new Date().toDateString(), lastSpin: "" };
     localStorage.setItem('customer', JSON.stringify(customer));
+
     const db = await getDatabase();
     if (db) { db.customers.push(customer); await updateDatabase(db); }
     loadUserData();
@@ -316,67 +297,29 @@ async function loadUserData() {
             localStorage.setItem('customer', JSON.stringify(c));
             if (findC.lastSpin === new Date().toDateString()) {
                 document.getElementById('spinBtn').disabled = true;
-                document.getElementById('spinBtn').innerText = "فردا دوباره بیا!";
+                document.getElementById('spinBtn').innerText = "فردا بیا!";
                 document.getElementById('spinBtn').style.background = "#555";
             }
         }
     }
-  } else {
-    document.getElementById('registerSection').classList.remove('hidden');
-    document.getElementById('dashboardSection').classList.add('hidden');
   }
 }
 
 function clearData() { if(confirm('خروج؟')) { localStorage.removeItem('customer'); loadUserData(); } }
 
-// ==== گردونه شانس ====
-let currentRotation = 0;
-async function spinWheel() {
+// ==== رزرو (با شرط ثبت نام) ====
+async function checkBookingAccess() {
     const c = JSON.parse(localStorage.getItem('customer'));
-    if(!c) { alert('اول ثبت نام کن'); return; }
-    if(c.lastSpin === new Date().toDateString()) { alert('فقط روزی یکبار!'); return; }
-
-    const btn = document.getElementById('spinBtn');
-    btn.disabled = true; btn.innerText = "در حال چرخش...";
-
-    // تولید عدد تصادفی بین 0 تا 100
-    const rand = Math.random() * 100;
-    let prizeText = "پوچ!";
-    let prizePoints = 0;
-
-    if (rand < 2) { prizeText = "🎉 اصلاح رایگان!"; prizePoints = 500; } 
-    else if (rand < 7) { prizeText = "🎉 حالت (ماسک) رایگان!"; prizePoints = 200; }
-    else if (rand < 8) { prizeText = "🎉 کراتین رایگان!"; prizePoints = 1000; }
-    else if (rand < 18) { prizeText = "🎁 ۲۰ امتیاز هدیه!"; prizePoints = 20; }
-    else if (rand < 28) { prizeText = "🎁 ۱۰ امتیاز هدیه!"; prizePoints = 10; }
-
-    // چرخش انیمیشنی
-    const targetDeg = 360 * 5 + Math.floor(Math.random() * 360);
-    currentRotation += targetDeg;
-    const wheel = document.getElementById('wheel');
-    wheel.style.transform = `rotate(${currentRotation}deg)`;
-
-    setTimeout(async () => {
-        alert('نتیجه: ' + prizeText);
-        c.lastSpin = new Date().toDateString();
-        localStorage.setItem('customer', JSON.stringify(c));
-
-        const db = await getDatabase();
-        if (db) {
-            const findC = db.customers.find(x => x.id === c.id);
-            if (findC) {
-                findC.lastSpin = c.lastSpin;
-                findC.points += prizePoints;
-                await updateDatabase(db);
-            }
-        }
-        btn.innerText = "فردا دوباره بیا!";
-        btn.style.background = "#555";
-        loadUserData();
-    }, 4000);
+    if(!c) {
+        document.getElementById('bookingWarning').style.display = 'block';
+        document.getElementById('bookingForm').style.display = 'none';
+    } else {
+        document.getElementById('bookingWarning').style.display = 'none';
+        document.getElementById('bookingForm').style.display = 'block';
+        loadTimes();
+    }
 }
 
-// ==== رزرو ====
 async function loadTimes() {
     const sel = document.getElementById('bookTime');
     sel.innerHTML = '<option value="">در حال دریافت...</option>';
@@ -391,6 +334,9 @@ async function loadTimes() {
 }
 
 async function bookAppointment() {
+    const c = JSON.parse(localStorage.getItem('customer'));
+    if(!c) { alert('ابتدا باید ثبت‌نام کنید'); return; }
+    
     const name = document.getElementById('bookName').value;
     const phone = document.getElementById('bookPhone').value;
     const time = document.getElementById('bookTime').value;
@@ -407,7 +353,44 @@ async function bookAppointment() {
     }
 }
 
-// ==== لود بخش‌های صفحه ====
+// ==== گردونه ====
+let currentRotation = 0;
+async function spinWheel() {
+    const c = JSON.parse(localStorage.getItem('customer'));
+    if(!c) { alert('اول ثبت نام کن'); return; }
+    if(c.lastSpin === new Date().toDateString()) { alert('فقط روزی یکبار!'); return; }
+
+    const btn = document.getElementById('spinBtn');
+    btn.disabled = true; btn.innerText = "در حال چرخش...";
+
+    const rand = Math.random() * 100;
+    let prizeText = "پوچ!", prizePoints = 0;
+
+    if (rand < 2) { prizeText = "🎉 اصلاح رایگان!"; prizePoints = 500; } 
+    else if (rand < 7) { prizeText = "🎉 ماسک رایگان!"; prizePoints = 200; }
+    else if (rand < 8) { prizeText = "🎉 کراتین رایگان!"; prizePoints = 1000; }
+    else if (rand < 18) { prizeText = "🎁 ۲۰ امتیاز هدیه!"; prizePoints = 20; }
+    else if (rand < 28) { prizeText = "🎁 ۱۰ امتیاز هدیه!"; prizePoints = 10; }
+
+    const targetDeg = 360 * 5 + Math.floor(Math.random() * 360);
+    currentRotation += targetDeg;
+    document.getElementById('wheel').style.transform = `rotate(${currentRotation}deg)`;
+
+    setTimeout(async () => {
+        alert('نتیجه: ' + prizeText);
+        c.lastSpin = new Date().toDateString();
+        localStorage.setItem('customer', JSON.stringify(c));
+        const db = await getDatabase();
+        if (db) {
+            const findC = db.customers.find(x => x.id === c.id);
+            if (findC) { findC.lastSpin = c.lastSpin; findC.points += prizePoints; await updateDatabase(db); }
+        }
+        btn.innerText = "فردا بیا!"; btn.style.background = "#555";
+        loadUserData();
+    }, 4000);
+}
+
+// ==== لود بخش‌ها ====
 async function loadRewards() {
     const list = document.getElementById('rewardsList');
     const db = await getDatabase();
@@ -415,11 +398,7 @@ async function loadRewards() {
         if(db.rewards.length === 0) { list.innerHTML = '<p style="font-size:12px; color:#888;">جایزه‌ای نیست.</p>'; return; }
         list.innerHTML = '';
         db.rewards.forEach(r => {
-            list.innerHTML += `
-            <div class="reward-item">
-                <div><strong>${r.name}</strong><br><small style="color:#ffd369">${r.cost} امتیاز</small></div>
-                <button class="btn-secondary" style="width:auto; padding:6px 10px; font-size:12px;" onclick="buyReward('${r.name}', ${r.cost})">خرید</button>
-            </div>`;
+            list.innerHTML += `<div class="reward-item"><div><strong>${r.name}</strong><br><small style="color:#ffd369">${r.cost} امتیاز</small></div><button class="btn-secondary" style="width:auto; padding:6px 10px; font-size:12px;" onclick="buyReward('${r.name}', ${r.cost})">خرید</button></div>`;
         });
     }
 }
@@ -429,16 +408,13 @@ async function buyReward(name, cost) {
     if(!c) { alert('اول ثبت نام کن'); return; }
     if(c.points < cost) { alert('امتیاز کافی نداری!'); return; }
     if(!confirm(`آیا ${cost} امتیاز برای ${name} خرج می‌کنی؟`)) return;
-
     const db = await getDatabase();
     if(db) {
         const findC = db.customers.find(x => x.id === c.id);
         if(findC && findC.points >= cost) {
-            findC.points -= cost;
-            await updateDatabase(db);
-            alert('خرید موفق! ✅ برای دریافت جایزه به آرایشگاه مراجعه کنید.');
-            loadUserData();
-        } else { alert('خطا در امتیاز.'); }
+            findC.points -= cost; await updateDatabase(db);
+            alert('خرید موفق! ✅'); loadUserData();
+        }
     }
 }
 
@@ -448,9 +424,7 @@ async function loadNews() {
     if(db && db.news) {
         if(db.news.length === 0) { list.innerHTML = '<p style="font-size:12px; color:#888;">خبری نیست.</p>'; return; }
         list.innerHTML = '';
-        db.news.sort((a,b)=>b.id-a.id).forEach(n => {
-            list.innerHTML += `<div class="news-item">${n.text}</div>`;
-        });
+        db.news.sort((a,b)=>b.id-a.id).forEach(n => { list.innerHTML += `<div class="news-item">${n.text}</div>`; });
     }
 }
 
@@ -458,11 +432,11 @@ async function loadGallery() {
     const list = document.getElementById('storyGallery');
     const db = await getDatabase();
     if(db && db.gallery) {
-        if(db.gallery.length === 0) { list.innerHTML = '<p style="font-size:12px; color:#888; margin:auto;">استوری نداریم.</p>'; return; }
+        if(db.gallery.length === 0) { list.innerHTML = '<p style="font-size:12px; color:#888;">استوری نداریم.</p>'; return; }
         list.innerHTML = '';
         db.gallery.forEach(g => {
             if(g.type === 'video') list.innerHTML += `<video src="${g.url}" controls></video>`;
-            else list.innerHTML += `<img src="${g.url}" alt="Story">`;
+            else list.innerHTML += `<img src="${g.url}">`;
         });
     }
 }
@@ -475,11 +449,7 @@ async function loadLeaderboard() {
         list.innerHTML = '';
         sorted.forEach((c, idx) => {
             let medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '🏅';
-            list.innerHTML += `
-                <div class="customer-item">
-                    <div style="font-size:16px;">${medal} ${c.n} ${c.f}</div>
-                    <div style="color:#ffd369; font-weight:bold;">${c.points}</div>
-                </div>`;
+            list.innerHTML += `<div class="customer-item"><div style="font-size:16px;">${medal} ${c.n} ${c.f}</div><div style="color:#ffd369; font-weight:bold;">${c.points}</div></div>`;
         });
     }
 }
@@ -489,14 +459,7 @@ async function submitComment() {
     const text = document.getElementById('commentText').value;
     if(!name || !text) { alert('پر کنید'); return; }
     const db = await getDatabase();
-    if(db) {
-        db.comments.push({ name, text, id: Date.now(), isPrivate: false }); // فعلاً همه عمومی
-        await updateDatabase(db);
-        alert('ثبت شد!');
-        document.getElementById('commentName').value = '';
-        document.getElementById('commentText').value = '';
-        loadComments();
-    }
+    if(db) { db.comments.push({ name, text, id: Date.now() }); await updateDatabase(db); alert('ثبت شد!'); document.getElementById('commentName').value=''; document.getElementById('commentText').value=''; loadComments(); }
 }
 
 async function loadComments() {
@@ -505,9 +468,7 @@ async function loadComments() {
     if(db && db.comments) {
         if(db.comments.length === 0) { list.innerHTML = '<p style="font-size:12px; color:#888;">نظری نیست.</p>'; return; }
         list.innerHTML = '';
-        db.comments.sort((a,b)=>b.id-a.id).forEach(c => {
-            list.innerHTML += `<div class="digital-card" style="background:#1e1e2d; padding:15px; margin-bottom:10px;"><p style="color:#e94560; font-size:14px;">${c.name}</p><p style="font-size:13px;">${c.text}</p></div>`;
-        });
+        db.comments.sort((a,b)=>b.id-a.id).forEach(c => { list.innerHTML += `<div class="digital-card" style="background:#1e1e2d; padding:15px; margin-bottom:10px;"><p style="color:#e94560;">${c.name}</p><p style="font-size:13px;">${c.text}</p></div>`; });
     }
 }
 
@@ -526,38 +487,39 @@ async function loadAdminData() {
     const db = await getDatabase();
     if(!db) return;
 
-    // مشتری‌ها
     const clist = document.getElementById('customersList');
     clist.innerHTML = '';
     db.customers.forEach(c => {
-        clist.innerHTML += `
-            <div class="customer-item">
-                <div>${c.n} ${c.f}<br><small style="color:#ffd369">${c.points} امتیاز | ${c.visits || 1} مراجعه</small></div>
-                <div>
-                    <button class="btn-edit" onclick="changePoints(${c.id}, 50)">+۵۰</button>
-                    <button class="btn-edit" style="background:#007bff; color:#fff;" onclick="addVisit(${c.id})">حضور</button>
-                </div>
-            </div>`;
+        clist.innerHTML += `<div class="customer-item"><div>${c.n} ${c.f}<br><small style="color:#ffd369">${c.points} امتیاز | ${c.visits || 1} مراجعه</small></div><div><button class="btn-edit" onclick="changePoints(${c.id}, 50)">+۵۰</button><button class="btn-edit" style="background:#007bff; color:#fff;" onclick="addVisit(${c.id})">حضور</button></div></div>`;
     });
 
-    // جوایز (با ویرایش)
     const rlist = document.getElementById('rewardsAdminList');
     rlist.innerHTML = '';
     db.rewards.forEach(r => {
-        rlist.innerHTML += `
-            <div class="reward-admin-item">
-                <span>${r.name} (${r.cost})</span>
-                <div>
-                    <button class="btn-edit" onclick="editReward(${r.id}, '${r.name}', ${r.cost})">✏️</button>
-                    <button class="btn-delete" onclick="deleteReward(${r.id})">🗑️</button>
-                </div>
-            </div>`;
+        rlist.innerHTML += `<div class="reward-admin-item"><span>${r.name} (${r.cost})</span><div><button class="btn-edit" onclick="editReward(${r.id}, '${r.name}', ${r.cost})">✏️</button><button class="btn-delete" onclick="deleteReward(${r.id})">🗑️</button></div></div>`;
     });
 
-    // خدمات (با ویرایش)
     const slist = document.getElementById('servicesAdminList');
-    if(slist) { slist.innerHTML = ''; db.services.forEach(s => { slist.innerHTML += `<div class="reward-admin-item"><span>${s.name} (${s.price})</span><button class="btn-delete" onclick="deleteService(${s.id})">🗑️</button></div>`; }); }
+    if(slist) { slist.innerHTML = ''; db.services.forEach(s => { slist.innerHTML += `<div class="reward-admin-item"><span>${s.name} (${s.price})</span><div><button class="btn-edit" onclick="editService(${s.id}, '${s.name}', '${s.price}')">✏️</button><button class="btn-delete" onclick="deleteService(${s.id})">🗑️</button></div></div>`; }); }
 
-    // ساعت‌ها (با ویرایش)
     const tlist = document.getElementById('timesAdminList');
-    if(tlist) { tlist.innerHTML = ''; db.times.forEach(t => { tlist.innerHTML += `<div class="reward-admin-item"><span>${t}</span
+    if(tlist) { tlist.innerHTML = ''; db.times.forEach(t => { tlist.innerHTML += `<div class="reward-admin-item"><span>${t}</span><button class="btn-delete" onclick="deleteTime('${t}')">🗑️</button></div>`; }); }
+
+    const nlist = document.getElementById('newsAdminList');
+    if(nlist) { nlist.innerHTML = ''; db.news.forEach(n => { nlist.innerHTML += `<div class="reward-admin-item"><span>${n.text}</span><button class="btn-delete" onclick="deleteNews(${n.id})">🗑️</button></div>`; }); }
+
+    const alist = document.getElementById('appointmentsList');
+    alist.innerHTML = '';
+    db.appointments.forEach(a => { alist.innerHTML += `<div class="appointment-item"><div>${a.name} - ساعت: ${a.time}</div><button class="btn-delete" onclick="deleteAppointment(${a.id})">🗑️</button></div>`; });
+
+    const comList = document.getElementById('commentsAdminList');
+    comList.innerHTML = '';
+    db.comments.forEach(c => { comList.innerHTML += `<div class="comment-item"><div><strong>${c.name}:</strong> ${c.text}</div><button class="btn-delete" onclick="deleteComment(${c.id})">🗑️</button></div>`; });
+
+    const hBtn = document.getElementById('holidayBtn');
+    hBtn.innerText = db.isHoliday ? "تعطیلی فعال (لغو)" : "اعلام تعطیلی";
+    hBtn.style.background = db.isHoliday ? "#dc3545" : "#444";
+}
+
+async function changePoints(id, amount) { const db = await getDatabase(); if(db) { const c = db.customers.find(x => x.id === id); if(c) { c.points += amount; await updateDatabase(db); loadAdminData(); } } }
+async
