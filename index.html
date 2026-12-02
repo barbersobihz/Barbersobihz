@@ -16,7 +16,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .ghost{background:#343743;color:#fff}
 .danger{background:#8c3d48;color:#fff}
 .good{background:#236e57;color:white}
-.purple{background:var(--purple);color:#fff}
 .wrap{max-width:1050px;margin:auto;padding:14px}
 .top{padding:27px 16px 16px;text-align:center}
 .logo{font-size:27px;font-weight:900;color:var(--gold);letter-spacing:1px}
@@ -48,22 +47,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .member .pts{font-size:42px;font-weight:900;color:var(--gold);text-align:center;margin:10px}
 .member .code{text-align:left;direction:ltr;font-size:12px;color:#ddd}
 .vipcard{background:linear-gradient(135deg,#c9a44a 0%,#8b6b1f 50%,#f2d28a 100%);color:#1a1a1a;border-radius:20px;padding:20px;position:relative;overflow:hidden;box-shadow:0 15px 40px #0006}
-.vipcard:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,#0001 10px,#0001 20px);pointer-events:none}
 .vipcard .viphead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;letter-spacing:2px}
 .vipcard .vipnum{font-size:14px;margin-top:20px;font-family:monospace;direction:ltr;text-align:left}
 .vipcard .vipname{font-size:20px;font-weight:900;margin-top:8px}
-.vipcard .vipsince{font-size:11px;margin-top:6px;opacity:.7}
 .vipcard button{background:#1a1a1a;color:var(--gold2);margin-top:14px}
 .avatarBox{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#2a2632,#181a21);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
 .avatarBox svg{width:90px;height:90px;flex-shrink:0;background:radial-gradient(circle at 50% 30%,#3a3542,#1a1a22);border-radius:50%;border:2px solid var(--gold)}
-.avatarBox .avatarInfo{flex:1;min-width:0}
 .avatarBox .aname{font-weight:900;color:var(--gold);font-size:15px}
 .avatarBox .alevel{font-size:11px;color:var(--muted);margin-top:3px}
 .avatarBox .aprog{background:#111319;border-radius:8px;height:8px;overflow:hidden;margin-top:8px}
 .avatarBox .aprog>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
 .shopGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.shopItem{background:linear-gradient(145deg,#26232e,#16171d);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;transition:transform .15s,border-color .15s}
-.shopItem:hover{transform:translateY(-2px);border-color:var(--gold)}
+.shopItem{background:linear-gradient(145deg,#26232e,#16171d);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
 .shopItem.owned{border-color:var(--green);opacity:.7}
 .shopItem.equipped{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
 .shopItem .icon{font-size:32px;margin-bottom:6px}
@@ -71,25 +66,22 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .shopItem .sprice{color:var(--gold);font-size:12px;margin:5px 0 8px}
 .shopItem button{padding:8px 10px;font-size:12px;width:100%}
 .mission{background:#111319;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.mission.done{border-color:var(--green);background:linear-gradient(90deg,#1a2e26,#111319)}
-.mission.pending{border-color:#8b6b1f;background:linear-gradient(90deg,#2e261a,#111319)}
-.mission .mtext{flex:1;min-width:0}
+.mission.done{border-color:var(--green);background:#1a2e26}
+.mission.pending{border-color:#8b6b1f;background:#2e261a}
+.mission .mtext{flex:1}
 .mission .mtext b{display:block;font-size:13px}
 .mission .mtext small{color:var(--muted);font-size:11px}
-.mission .mreward{color:var(--gold);font-weight:900;white-space:nowrap}
-.mission button{padding:8px 10px;font-size:12px}
+.mission .mreward{color:var(--gold);font-weight:900}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .media{position:relative;background:#090a0d;border-radius:13px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;cursor:pointer}
 .media img,.media video{width:100%;height:100%;object-fit:cover}
 .media .tag{position:absolute;bottom:7px;right:7px;background:#000b;padding:5px 8px;border-radius:8px;font-size:10px}
-.wheelbox{text-align:center;padding:8px}
 .wheel{width:min(76vw,270px);height:min(76vw,270px);border-radius:50%;margin:16px auto;position:relative;border:8px solid #f1d58f;box-shadow:0 0 0 5px #725c32,0 12px 30px #0008;background:conic-gradient(#9b7131 0 45deg,#282b35 45deg 90deg,#bd9345 90deg 135deg,#282b35 135deg 180deg,#9b7131 180deg 225deg,#282b35 225deg 270deg,#bd9345 270deg 315deg,#282b35 315deg 360deg);transition:transform 4s cubic-bezier(.12,.75,.12,1)}
 .wheel:after{content:'BARBER';position:absolute;inset:36%;border-radius:50%;background:#f2d28a;color:#181818;display:grid;place-items:center;font-size:11px;font-weight:bold;border:4px solid #fff}
 .pointer{font-size:28px;color:var(--gold);line-height:1}
 .wheelLabels{display:flex;justify-content:space-around;flex-wrap:wrap;font-size:11px;color:#ddd;gap:7px}
 .notice{border-right:3px solid var(--gold);background:#29251d;padding:10px;border-radius:9px;font-size:12px;line-height:1.8}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.bar h2{margin:0}
 .adminHead{background:linear-gradient(110deg,#352b20,#191a20);border:1px solid #715a35;border-radius:18px;padding:17px;margin:13px 0}
 .viewer{position:fixed;inset:0;background:#000f;z-index:99;display:flex;align-items:center;justify-content:center;padding:15px}
 .viewer .close{position:absolute;top:15px;right:15px}
@@ -97,14 +89,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:120;background:#f1d28c;color:#171717;padding:12px 18px;border-radius:30px;box-shadow:0 8px 25px #0008;font-size:13px;max-width:90%;text-align:center}
 .bottomnote{text-align:center;color:#777;font-size:11px;padding:25px 10px}
 .banner{background:linear-gradient(120deg,#3a2e1f,#1a1b22);border:1px solid #8e713d;border-radius:15px;padding:14px;margin:12px 0;text-align:center}
-.banner a{color:var(--gold);text-decoration:none;font-weight:700}
 .chatmsg{background:#111319;border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}
 .chatmsg .who{font-size:11px;color:var(--gold);margin-bottom:5px}
-.chatmsg.me{border-right:3px solid var(--gold)}
 .homeHero{background:linear-gradient(135deg,#2b2533,#15161c);border:1px solid #6c5935;border-radius:20px;padding:18px;margin-bottom:13px;display:flex;gap:14px;align-items:center}
-.homeHero svg{width:110px;height:110px;flex-shrink:0;background:radial-gradient(circle at 50% 30%,#3a3542,#1a1a22);border-radius:50%;border:3px solid var(--gold)}
-.homeHero .hhinfo{flex:1}
-.homeHero h2{margin:0 0 6px;color:var(--gold);font-size:18px}
+.homeHero svg{width:110px;height:110px;flex-shrink:0;border:3px solid var(--gold);border-radius:50%}
 .homeHero .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .homeHero .quick button{flex:1;min-width:80px;font-size:12px;padding:8px 6px}
 .loyaltyBadge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;margin-right:5px}
@@ -113,7 +101,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .lb-risk{background:linear-gradient(90deg,#e47777,#8c3d48);color:#fff}
 .lb-active{background:#343743;color:#fff}
 .lb-new{background:#8b6fd4;color:#fff}
-.clipboard{background:#111319;border:1px dashed var(--gold);border-radius:11px;padding:10px;text-align:center;font-family:monospace;direction:ltr;font-size:12px;margin-top:8px}
+.clipboard{background:#111319;border:1px dashed var(--gold);border-radius:11px;padding:10px;text-align:center;font-family:monospace;font-size:12px;margin-top:8px}
 @media(min-width:700px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head><body>
@@ -188,6 +176,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
     <button data-tab="c-wheel">گردونه 🎡</button>
     <button data-tab="c-rewards">جوایز</button>
     <button data-tab="c-gallery">گالری</button>
+    <button data-tab="c-faq">سوالات متداول ❓</button>
     <button data-tab="c-messages">چت مدیریت</button>
     <button data-tab="c-history">تاریخچه</button>
     <button data-tab="c-news">اخبار</button>
@@ -281,6 +270,15 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
   <section id="c-gallery" class="section">
     <div class="card"><h3>نمونه‌کارها 📸</h3><p class="muted">عکس‌ها و ویدیوهای نمونه‌کار را ببین.</p><div class="gallery" id="customerGallery"></div></div>
   </section>
+  
+  <!-- FAQ -->
+  <section id="c-faq" class="section">
+    <div class="card">
+      <h3>سوالات متداول و مدل موها ❓</h3>
+      <p class="muted">مدل موهای محبوب و پاسخ به سوالات پرتکرار شما.</p>
+      <div id="customerFaqs"></div>
+    </div>
+  </section>
 
   <!-- MESSAGES -->
   <section id="c-messages" class="section">
@@ -329,6 +327,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
     <button data-tab="a-rewards">جوایز</button>
     <button data-tab="a-services">خدمات</button>
     <button data-tab="a-news">اخبار</button>
+    <button data-tab="a-faq">سوالات متداول ❓</button>
     <button data-tab="a-ads">تبلیغات</button>
     <button data-tab="a-settings">تنظیمات</button>
   </div>
@@ -357,7 +356,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 
   <!-- SEGMENTS -->
   <section id="a-segments" class="section">
-    <div class="card"><h3>مشتریان وارد‌شده (امروز/اخیر) 🟢</h3><div id="segRecent"></div></div>
+    <div class="card"><h3>مشتریان وارد‌شده (اخیر) 🟢</h3><div id="segRecent"></div></div>
     <div class="card"><h3>مشتریان وفادار 💎</h3><div id="segLoyal"></div></div>
     <div class="card"><h3>مشتریان در خطر (خیانتکار) ⚠️</h3><div id="segRisk"></div></div>
     <div class="card"><h3>VIPها 👑</h3><div id="segVip"></div></div>
@@ -386,7 +385,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
   <section id="a-missions" class="section">
     <div class="card">
       <h3>ماموریت‌های مشتریان</h3>
-      <p class="muted">ماموریت‌های در انتظار تأیید رو اینجا ببین.</p>
+      <p class="muted">تأیید یا رد ماموریت‌های در انتظار.</p>
       <div id="adminMissions"></div>
     </div>
   </section>
@@ -395,8 +394,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
   <section id="a-gallery" class="section">
     <div class="card">
       <h3>آپلود عکس و ویدیو</h3>
-      <p class="muted">فایل‌ها از گوشی (iPhone/Android) انتخاب می‌شن. حداکثر ۱۸ مگابایت.</p>
-      <div class="field"><label>انتخاب عکس یا ویدیو (چند فایل)</label><input id="mediaFiles" type="file" accept="image/*,video/*" multiple></div>
+      <p class="muted">فایل‌ها از گوشی انتخاب می‌شن. حداکثر ۱۸ مگابایت.</p>
+      <div class="field"><label>انتخاب فایل</label><input id="mediaFiles" type="file" accept="image/*,video/*" multiple></div>
       <div class="field"><label>توضیح (اختیاری)</label><input id="mediaCaption" placeholder="مثلاً فید و اصلاح کلاسیک"></div>
       <button onclick="uploadMedia()">افزودن به گالری</button>
       <p id="uploadStatus" class="muted"></p>
@@ -408,7 +407,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 
   <!-- MESSAGES -->
   <section id="a-messages" class="section">
-    <div class="card"><h3>صندوق پیام‌های مشتریان</h3><p class="muted">می‌تونی پاسخ بدی یا پیام رو حذف کنی.</p><div id="adminMessages"></div></div>
+    <div class="card"><h3>صندوق پیام‌های مشتریان</h3><div id="adminMessages"></div></div>
   </section>
 
   <!-- REWARDS -->
@@ -431,7 +430,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
       <div id="adminServices"></div>
       <div class="grid">
         <input id="serviceTitle" placeholder="نام خدمت">
-        <input id="servicePrice" placeholder="قیمت">
+        <input id="servicePrice" placeholder="قیمت (مثلاً ۶۰۰ هزار تومان)">
       </div>
       <button onclick="addService()">افزودن خدمت</button>
     </div>
@@ -448,14 +447,27 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section id="a-faq" class="section">
+    <div class="card">
+      <h3>مدیریت سوالات متداول و مدل موها ❓</h3>
+      <p class="muted">می‌تونی عکس مدل مو آپلود کنی و پاسخ بدی.</p>
+      <div id="adminFaqs"></div>
+      <hr style="border-color:var(--line)">
+      <div class="field"><label>عنوان سوال / نام مدل</label><input id="faqQ" placeholder="مثلاً مدل فید کلاسیک"></div>
+      <div class="field"><label>پاسخ / توضیحات</label><textarea id="faqA" placeholder="توضیحات..."></textarea></div>
+      <div class="field"><label>عکس مدل مو (اختیاری)</label><input id="faqImg" type="file" accept="image/*"></div>
+      <button onclick="addFaq()">افزودن</button>
+    </div>
+  </section>
+
   <!-- ADS -->
   <section id="a-ads" class="section">
     <div class="card">
       <h3>مدیریت تبلیغات 🎯</h3>
-      <p class="muted">بنر کوچک بالای صفحه خانه مشتری نمایش داده می‌شه.</p>
       <div id="adminAds"></div>
-      <div class="field"><label>عنوان بنر</label><input id="adTitle" placeholder="مثلاً تخفیف ویژه نوروز"></div>
-      <div class="field"><label>متن</label><input id="adBody" placeholder="مثلاً ۲۰٪ تخفیف روی همه خدمات"></div>
+      <div class="field"><label>عنوان بنر</label><input id="adTitle" placeholder="مثلاً تخفیف ویژه"></div>
+      <div class="field"><label>متن</label><input id="adBody" placeholder="مثلاً ۲۰٪ تخفیف"></div>
       <div class="field"><label>لینک (اختیاری)</label><input id="adLink" placeholder="https://..."></div>
       <button onclick="addAd()">افزودن بنر</button>
     </div>
@@ -470,23 +482,19 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
       <div class="field"><label>رنگ اصلی</label><input id="settingColor" type="color"></div>
       <button onclick="saveSettings()">ذخیره ظاهر</button>
       <hr style="border-color:var(--line)">
-      <h3>ساعات کاری</h3>
-      <input id="settingHours" placeholder="مثلاً شنبه تا پنجشنبه ۱۰ تا ۲۲">
-      <button onclick="saveHours()">ذخیره ساعات</button>
-      <hr style="border-color:var(--line)">
       <h3>تغییر رمز مدیریت</h3>
       <input id="newPassword" type="password" placeholder="رمز جدید حداقل ۶ کاراکتر">
       <button onclick="changePassword()">تغییر رمز</button>
       <hr style="border-color:var(--line)">
-      <h3>پشتیبان‌گیری و بازیابی</h3>
-      <button class="ghost" onclick="backup()">دانلود نسخه پشتیبان</button>
+      <h3>پشتیبان‌گیری</h3>
+      <button class="ghost" onclick="backup()">دانلود پشتیبان</button>
       <input id="restoreFile" type="file" accept="application/json">
-      <button class="ghost" onclick="restoreBackup()">بازیابی اطلاعات</button>
+      <button class="ghost" onclick="restoreBackup()">بازیابی</button>
     </div>
   </section>
 </div>
 
-<!-- VIEWER -->
+<!-- VIEWER & TOAST -->
 <div id="viewer" class="viewer hidden" onclick="closeViewer()">
   <button class="close" onclick="event.stopPropagation();closeViewer()">بستن ✕</button>
   <div id="viewerContent" onclick="event.stopPropagation()"></div>
@@ -501,6 +509,7 @@ const defaults={
  brand:'BARBERSOBIHZ 💈',slogan:'باشگاه اختصاصی مشتریان',color:'#d8b15e',
  adminPass:'362946',hours:'شنبه تا پنجشنبه ۱۰ تا ۲۲',
  users:[],bookings:[],messages:[],history:[],news:[],media:[],ads:[],
+ faqs:[],
  rewards:[{name:'تخفیف ویژه',cost:100},{name:'اصلاح رایگان',cost:200},{name:'جایزه ویژه',cost:500}],
  services:[{name:'اصلاح مو',price:'۱۵۰ هزار تومان'},{name:'اصلاح و فید',price:'۲۰۰ هزار تومان'},{name:'اصلاح مو و ریش',price:'۲۵۰ هزار تومان'}],
  missions:[
@@ -523,12 +532,13 @@ const defaults={
   {id:'s10',cat:'acc',name:'تاج VIP',price:600,icon:'👑'}
  ]
 };
+
 function readData(){
  try{
   const raw=localStorage.getItem('bsclub_data');const p=raw?JSON.parse(raw):{};
   return {...defaults,...p,
    users:p.users||[],bookings:p.bookings||[],messages:p.messages||[],history:p.history||[],
-   news:p.news||[],media:p.media||[],ads:p.ads||[],
+   news:p.news||[],media:p.media||[],ads:p.ads||[],faqs:p.faqs||[],
    rewards:p.rewards||JSON.parse(JSON.stringify(defaults.rewards)),
    services:p.services||JSON.parse(JSON.stringify(defaults.services)),
    missions:p.missions||JSON.parse(JSON.stringify(defaults.missions)),
@@ -536,8 +546,20 @@ function readData(){
   };
  }catch(e){return JSON.parse(JSON.stringify(defaults))}
 }
+
 let data=readData(),current=localStorage.getItem('bsclub_current')||'',wheelRotation=0,wheelBusy=false;
-function save(){try{localStorage.setItem('bsclub_data',JSON.stringify(data))}catch(e){toast('حافظه پر شد!')}}
+
+// 🌟 اصلاح باگ ذخیره قیمت‌ها
+function syncDefaults(){
+ defaults.services = data.services;
+ defaults.rewards = data.rewards;
+ defaults.news = data.news;
+ defaults.ads = data.ads;
+ defaults.faqs = data.faqs;
+ defaults.missions = data.missions;
+ defaults.shop = data.shop;
+}
+function save(){try{syncDefaults();localStorage.setItem('bsclub_data',JSON.stringify(data))}catch(e){toast('حافظه پر شد!')}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(t){let x=$('toast');x.textContent=t;x.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>x.classList.add('hidden'),2800)}
 function today(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -602,7 +624,6 @@ function segmentOf(u){
  return {label:'جدید',cls:'lb-new'};
 }
 
-/* ============ AVATAR SVG ============ */
 function avatarSVG(u,size){
  size=size||90;
  let eq=u.equipped||{};
@@ -631,7 +652,6 @@ function avatarSVG(u,size){
  </svg>`;
 }
 
-/* ============ RENDER CUSTOMER ============ */
 function renderCustomer(){
  let u=user();if(!u)return;
  $('hello').textContent=u.first+' '+u.last;
@@ -656,7 +676,6 @@ function renderCustomer(){
 
  $('editFirst').value=u.first;$('editLast').value=u.last;$('editPhone').value=u.phone||'';
 
- /* VIP card */
  if(u.points>=500||seg.label==='VIP'){
   $('vipCardHolder').classList.remove('hidden');
   $('vipCardHolder').innerHTML=`<div class="vipcard">
@@ -669,45 +688,41 @@ function renderCustomer(){
   </div>`;
  }else{$('vipCardHolder').classList.add('hidden')}
 
- /* banners */
  let activeAds=data.ads.filter(a=>a.active);
  $('customerBanners').innerHTML=activeAds.map(a=>`<div class="banner"><b>${esc(a.title)}</b><br><span class="muted">${esc(a.body)}</span>${a.link?`<br><a href="${esc(a.link)}" target="_blank">مشاهده</a>`:''}</div>`).join('');
 
- /* services */
  $('customerServices').innerHTML=data.services.map(s=>`<div class="listitem"><b>${esc(s.name)}</b><p class="muted">${esc(s.price)}</p></div>`).join('')||'<p class="muted">خدمتی ثبت نشده.</p>';
  $('bookService').innerHTML=data.services.map((s,i)=>`<option value="${i}">${esc(s.name)} — ${esc(s.price)}</option>`).join('');
 
- /* bookings */
  $('myBookings').innerHTML=data.bookings.filter(b=>b.user===current).slice().reverse().map(b=>`<div class="listitem"><b>${esc(b.service)}</b><p class="muted">${esc(b.date)} • ${esc(b.time)}<br>وضعیت: <b>${esc(b.status)}</b></p></div>`).join('')||'<p class="muted">هنوز نوبتی ثبت نکردی.</p>';
 
- /* shop */
  renderShop(u);
-
- /* missions */
  renderMissions(u);
 
- /* rewards */
  $('rewardsList').innerHTML=data.rewards.map((r,i)=>`<div class="listitem"><b>${esc(r.name)}</b><p class="muted">${r.cost} امتیاز</p><button onclick="redeem(${i})">درخواست جایزه</button></div>`).join('')||'<p class="muted">جایزه‌ای ثبت نشده.</p>';
 
- /* gallery */
  $('customerGallery').innerHTML=data.media.length?data.media.map((m,i)=>mediaCard(m,i,false)).join(''):'<p class="muted">هنوز نمونه‌کاری ثبت نشده.</p>';
+ 
+ let faqHtml = data.faqs.map(f=>`
+  <div class="listitem" style="text-align:center">
+   <b>${esc(f.q)}</b>
+   ${f.img ? `<img src="${f.img}" style="max-width:100%; border-radius:10px; margin:10px 0;">` : ''}
+   <p class="muted">${esc(f.a)}</p>
+  </div>
+ `).join('');
+ $('customerFaqs').innerHTML = faqHtml || '<p class="muted">سوالی ثبت نشده است.</p>';
 
- /* messages */
  $('myMessages').innerHTML=data.messages.filter(m=>m.user===current).map(m=>{
   if(!m.readByUser&&m.reply)m.readByUser=true;
   return `<div class="chatmsg me"><div class="who">شما</div><div>${esc(m.text)}</div>${m.reply?`<div class="notice" style="margin-top:8px">پاسخ مدیریت: ${esc(m.reply)}</div>`:'<p class="muted">در انتظار پاسخ</p>'}</div>`;
  }).join('')||'<p class="muted">هنوز پیامی ارسال نکردی.</p>';
 
- /* history */
  $('myHistory').innerHTML=data.history.filter(h=>h.id===current).slice().reverse().map(h=>`<div class="listitem">${esc(h.text)}<p class="muted">${h.points>0?'+':''}${h.points} امتیاز • ${esc(h.date)}</p></div>`).join('')||'<p class="muted">تاریخچه خالی است.</p>';
 
- /* news */
  $('customerNews').innerHTML=data.news.map(n=>`<div class="listitem"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><span class="muted">${esc(n.date)}</span></div>`).join('')||'<p class="muted">اطلاعیه‌ای وجود ندارد.</p>';
 
- /* leaderboard */
  $('leaderboard').innerHTML=[...data.users].sort((a,b)=>b.points-a.points).slice(0,10).map((x,i)=>`<div class="listitem">${i+1}. ${esc(x.first)} ${esc(x.last)} — ${x.points} امتیاز</div>`).join('')||'<p class="muted">هنوز عضوی ثبت نشده.</p>';
 
- /* wheel */
  let spinBtn=$('spinBtn');
  if(spinBtn){
   let used=u.spin===today();
@@ -721,7 +736,6 @@ function copyVIP(){
  navigator.clipboard?.writeText(u.id).then(()=>toast('کپی شد! 📋')).catch(()=>toast('کپی نشد'));
 }
 
-/* ============ SHOP ============ */
 function renderShop(u){
  u.owned=u.owned||[];u.equipped=u.equipped||{hair:'',cloth:'',acc:''};
  $('shopGrid').innerHTML=data.shop.map(it=>{
@@ -751,7 +765,6 @@ function updateProfile(){
  u.first=f;u.last=l;u.phone=$('editPhone').value.trim();
  save();renderCustomer();toast('پروفایل ذخیره شد');
 }
-/* ============ MISSIONS ============ */
 function renderMissions(u){
  u.missions=u.missions||{};
  $('missionList').innerHTML=data.missions.map(m=>{
@@ -772,7 +785,6 @@ function startMission(id){
  save();renderCustomer();toast('ماموریت ثبت شد، منتظر تأیید ادمین باش');
 }
 
-/* ============ BOOKING (customer) ============ */
 function createBooking(){
  let s=data.services[Number($('bookService').value)],date=$('bookDate').value,time=$('bookTime').value;
  if(!s||!date||!time)return toast('خدمت، تاریخ و ساعت را انتخاب کن');
@@ -781,7 +793,6 @@ function createBooking(){
  save();$('bookNote').value='';renderCustomer();toast('درخواست نوبت ثبت شد');
 }
 
-/* ============ WHEEL ============ */
 function pickWheelPrize(){
  const r=Math.random()*100;
  if(r<1)return {type:'free',amount:0,label:'اصلاح رایگان 🎁'};
@@ -812,7 +823,6 @@ function spinWheel(){
  },4100);
 }
 
-/* ============ MESSAGES (customer) ============ */
 function sendMessage(){
  let t=$('messageText').value.trim();if(!t)return toast('اول پیامت رو بنویس');
  data.messages.push({id:Date.now(),user:current,text:t,reply:'',readByUser:true,readByAdmin:false});
@@ -826,7 +836,6 @@ function redeem(i){
  save();renderCustomer();toast('درخواست ارسال شد');
 }
 
-/* ============ GALLERY ============ */
 function mediaCard(m,i,admin){
  let preview=m.type.startsWith('video')?`<video src="${m.url}" muted playsinline preload="metadata"></video>`:`<img src="${m.url}" alt="${esc(m.caption||'')}" loading="lazy">`;
  let adminBtn=admin?`<button class="danger" style="position:absolute;top:5px;left:5px;padding:5px 8px;z-index:2" onclick="event.stopPropagation();deleteMedia(${i})">حذف</button>`:'';
@@ -855,7 +864,6 @@ function uploadMedia(){
  next();
 }
 
-/* ============ ADMIN ============ */
 function openAdmin(){
  let p=prompt('رمز مدیریت:');if(p===null)return;
  if(p!==data.adminPass)return toast('رمز اشتباه');
@@ -873,9 +881,11 @@ function renderAdmin(){
  $('statMessages').textContent=data.messages.filter(m=>!m.readByAdmin).length;
  let pendM=0;data.users.forEach(u=>{Object.values(u.missions||{}).forEach(m=>{if(m.status==='در انتظار')pendM++})});
  $('statMissions').textContent=pendM;
- renderAdminCustomers();renderAdminBookings();renderAdminMissions();renderAdminMessages();
- renderAdminRewards();renderAdminServices();renderAdminNews();renderAdminAds();
- renderSegments();
+ 
+ renderAdminCustomers(); renderAdminBookings(); renderAdminMissions(); renderAdminMessages();
+ renderAdminRewards(); renderAdminServices(); renderAdminNews(); renderAdminAds();
+ renderAdminFaqs(); renderSegments();
+ 
  $('settingBrand').value=data.brand;$('settingSlogan').value=data.slogan;
  $('settingColor').value=data.color;$('settingHours').value=data.hours;
  $('adminGallery').innerHTML=data.media.map((m,i)=>mediaCard(m,i,true)).join('')||'<p class="muted">فایلی نیست</p>';
@@ -984,6 +994,33 @@ function addNews(){
 }
 function removeNews(i){data.news.splice(i,1);save();renderAdmin()}
 
+// 🌟 بخش سوالات متداول (FAQ) ادمین
+function renderAdminFaqs(){
+ $('adminFaqs').innerHTML=data.faqs.map((f,i)=>`
+  <div class="listitem" style="display:flex; justify-content:space-between; align-items:center;">
+   <div><b>${esc(f.q)}</b></div>
+   <button class="danger" onclick="removeFaq(${i})">حذف</button>
+  </div>
+ `).join('')||'<p class="muted">سوالی ثبت نشده</p>';
+}
+function addFaq(){
+ let q=$('faqQ').value.trim(), a=$('faqA').value.trim(), fileInput=$('faqImg');
+ if(!q||!a) return toast('عنوان و توضیحات را پر کن');
+ 
+ if(fileInput.files.length > 0){
+  let reader=new FileReader();
+  reader.onload=()=>{
+   data.faqs.push({q:q, a:a, img:reader.result});save();renderAdmin();
+   $('faqQ').value='';$('faqA').value='';fileInput.value='';toast('سوال اضافه شد');
+  };
+  reader.readAsDataURL(fileInput.files[0]);
+ } else {
+  data.faqs.push({q:q, a:a, img:''});save();renderAdmin();
+  $('faqQ').value='';$('faqA').value='';fileInput.value='';toast('سوال اضافه شد');
+ }
+}
+function removeFaq(i){data.faqs.splice(i,1);save();renderAdmin()}
+
 function renderAdminAds(){
  $('adminAds').innerHTML=data.ads.map((a,i)=>`<div class="listitem"><b>${esc(a.title)}</b>${a.active?' ✅ فعال':' ⏸ غیرفعال'}<p class="muted">${esc(a.body)}</p><div class="actions"><button class="ghost" onclick="toggleAd(${i})">${a.active?'غیرفعال':'فعال'}</button><button class="danger" onclick="removeAd(${i})">حذف</button></div></div>`).join('')||'<p class="muted">بنری نیست</p>';
 }
@@ -996,7 +1033,6 @@ function addAd(){
 function toggleAd(i){data.ads[i].active=!data.ads[i].active;save();renderAdmin()}
 function removeAd(i){data.ads.splice(i,1);save();renderAdmin()}
 
-/* ============ SEGMENTS ============ */
 function renderSegments(){
  let recent=data.users.filter(u=>{let d=Math.floor((Date.now()-(u.lastLogin||0))/86400000);return d<=7}).sort((a,b)=>(b.lastLogin||0)-(a.lastLogin||0));
  $('segRecent').innerHTML=recent.map(u=>`<div class="listitem"><b>${esc(u.first)} ${esc(u.last)}</b><p class="muted">${esc(u.id)} • آخرین ورود: ${u.lastLogin?new Date(u.lastLogin).toLocaleDateString('fa-IR'):'—'}</p></div>`).join('')||'<p class="muted">کسی اخیراً وارد نشده</p>';
@@ -1011,7 +1047,6 @@ function renderSegments(){
  $('segVip').innerHTML=vip.map(u=>`<div class="listitem"><b>👑 ${esc(u.first)} ${esc(u.last)}</b><p class="muted">${u.points} امتیاز • ${esc(u.id)}</p></div>`).join('')||'<p class="muted">هنوز VIP نداری</p>';
 }
 
-/* ============ SETTINGS ============ */
 function saveSettings(){
  data.brand=$('settingBrand').value.trim()||defaults.brand;
  data.slogan=$('settingSlogan').value.trim();
@@ -1038,7 +1073,6 @@ function restoreBackup(){
  r.readAsText(f);
 }
 
-/* ============ INIT ============ */
 function init(){
  document.documentElement.style.setProperty('--gold',data.color||defaults.color);
  $('brand').textContent=data.brand;$('slogan').textContent=data.slogan;
