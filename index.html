@@ -39,15 +39,48 @@ input,textarea,select{min-width:0;max-width:100%}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.loyalty-side{grid-template-columns:1fr}.logo{font-size:19px}}
 @media print{body{background:#101116!important}.tabs,button{display:none!important}.member{break-inside:avoid}}
 
+
+
+/* SOBI BARBER PREMIUM V2 */
+.wrap{max-width:920px;padding:clamp(12px,3vw,24px)}
+.card{padding:clamp(17px,3vw,24px);margin:18px 0;border-radius:22px;box-shadow:0 16px 38px #0005}
+.member{padding:22px;min-height:250px;border-radius:24px;background:radial-gradient(ellipse at 82% 0%,#d7ad5b42,transparent 36%),radial-gradient(ellipse at 0% 100%,#7a5a2929,transparent 40%),linear-gradient(135deg,#08090c 0%,#242019 48%,#0b0c10 100%);border:1px solid #d5ad63;box-shadow:inset 0 1px 0 #fff2,inset 0 -25px 55px #0008,0 22px 48px #0009;isolation:isolate}
+.member:before{content:'✦';font-size:38px;top:14px;left:20px;text-shadow:0 0 18px #f4d28b}
+.member:after{font-size:10px;letter-spacing:2.5px;bottom:15px;left:20px}
+.member .pts{font-size:clamp(38px,8vw,52px);text-shadow:0 0 22px #d8b15e55;margin:13px 0 4px}
+.member .code{font-weight:800;letter-spacing:1.6px}
+.loyalty-side{gap:12px;margin:16px 0}.loyalty-side .stat{padding:16px;min-height:92px;border-radius:17px;background:linear-gradient(145deg,#20222a,#111217);box-shadow:inset 0 1px 0 #ffffff0b}
+.popularity-rank{margin:12px 0;background:linear-gradient(110deg,#3b2c16,#14151a 70%);box-shadow:0 10px 24px #0005}
+.avatar-stage{position:relative;min-height:360px;overflow:hidden;perspective:900px;background:radial-gradient(ellipse at 50% 80%,#c49b4c33,transparent 38%),radial-gradient(ellipse at 50% 20%,#55505b,#171820 70%);border:1px solid #a9874c;box-shadow:inset 0 0 55px #0008,0 18px 36px #0005}
+.avatar-stage:before{content:'';position:absolute;width:190px;height:28px;bottom:24px;border-radius:50%;background:#0009;filter:blur(10px)}
+.avatar-3d{position:relative;width:170px;height:285px;transform-style:preserve-3d;animation:avatarFloat 4s ease-in-out infinite;filter:drop-shadow(12px 18px 12px #0009)}
+.avatar-3d .head{position:absolute;z-index:4;top:30px;left:49px;width:74px;height:88px;border-radius:42% 42% 46% 46%;background:linear-gradient(105deg,#7e482d,#e3ae82 38%,#bd805b 72%,#673a2b);box-shadow:inset -9px -5px 13px #49271988,inset 7px 4px 9px #ffe0bd66;transform:translateZ(18px)}
+.avatar-3d .hair{position:absolute;z-index:5;top:18px;left:45px;width:82px;height:42px;border-radius:55% 55% 28% 25%;background:linear-gradient(120deg,#090a0d,#34302c 55%,#090a0d);box-shadow:inset 0 5px 7px #ffffff22;transform:translateZ(24px)}
+.avatar-3d .eyes{position:absolute;z-index:7;top:65px;left:62px;width:48px;height:8px;border-top:3px solid #3b241d;transform:translateZ(27px)}
+.avatar-3d .beard{position:absolute;z-index:6;top:91px;left:56px;width:62px;height:34px;border-radius:10% 10% 48% 48%;background:linear-gradient(100deg,#111,#4b3930,#111);transform:translateZ(26px)}
+.avatar-3d .neck{position:absolute;z-index:3;top:111px;left:73px;width:28px;height:33px;background:linear-gradient(90deg,#804b33,#d49a70,#75432e);transform:translateZ(8px)}
+.avatar-3d .torso{position:absolute;z-index:3;top:135px;left:35px;width:102px;height:91px;border-radius:28px 28px 12px 12px;background:linear-gradient(105deg,#08090c,#34343b 45%,#08090c);box-shadow:inset 8px 0 12px #ffffff16,inset -8px 0 12px #0009;transform:translateZ(12px)}
+.avatar-3d .arm{position:absolute;z-index:2;top:143px;width:25px;height:86px;border-radius:20px;background:linear-gradient(90deg,#111,#34343b,#08090c)}
+.avatar-3d .arm.left{left:20px;transform:rotate(9deg) translateZ(2px)}.avatar-3d .arm.right{right:20px;transform:rotate(-9deg) translateZ(2px)}
+.avatar-3d .legs{position:absolute;z-index:1;top:215px;left:52px;width:68px;height:58px;border-left:27px solid #17191f;border-right:27px solid #252832;filter:drop-shadow(2px 3px 2px #000)}
+.avatar-3d .shoes{position:absolute;z-index:2;bottom:2px;left:43px;width:88px;height:18px;border-radius:50%;background:linear-gradient(#c49b4c,#4a371b);box-shadow:0 5px 8px #0009}
+.avatar-3d .glasses{position:absolute;z-index:8;top:61px;left:57px;width:58px;height:18px;border:3px solid #d7b15e;border-radius:8px;display:none;transform:translateZ(31px)}
+.avatar-3d.has-glasses .glasses{display:block}.avatar-3d.has-chain:after{content:'✦';position:absolute;z-index:9;top:145px;left:79px;color:#e5c16e;font-size:23px;text-shadow:0 0 8px #d8b15e}
+.avatar-3d .badge3d{position:absolute;z-index:10;right:5px;top:150px;color:#f4d58c;font-size:10px;text-shadow:0 2px 5px #000}
+@keyframes avatarFloat{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-9px) rotateY(7deg)}}
+.shop-item{padding:14px;border-radius:15px}.shop-item small{display:inline-block;margin-top:5px;color:#e5c47c}.mini-tag{background:#241d12}
+@media(max-width:480px){.avatar-stage{min-height:340px}.avatar-3d{transform:scale(.94);transform-origin:center}.member{padding:18px}.card{margin:14px 0}.grid{gap:11px}}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div></header>
 <div id="authView">
- <section class="card"><h2>عضویت در باشگاه 💈</h2><p class="muted">نام و نام خانوادگی برای ساخت کارت عضویت الزامی است؛ شماره موبایل اختیاری است.</p><div class="grid"><div class="field"><label>نام</label><input id="first" autocomplete="given-name" placeholder="نام"></div><div class="field"><label>نام خانوادگی</label><input id="last" autocomplete="family-name" placeholder="نام خانوادگی"></div></div><div class="field"><label>شماره موبایل (اختیاری)</label><input id="phone" inputmode="tel" placeholder="09xxxxxxxxx"></div><div class="field"><label>کد معرف (اختیاری)</label><input id="signupReferral" placeholder="مثلاً SOBI-8K24"></div><button style="width:100%" onclick="register()">ساخت کارت وفاداری</button><hr style="border-color:var(--line);margin:18px 0"><h3>ورود اعضای قبلی</h3><div class="field"><label>کد عضویت</label><input id="loginCode" placeholder="مثلاً BS12345678"></div><button class="ghost" style="width:100%" onclick="login()">ورود به حساب</button></section>
+ <section class="card"><h2>عضویت در باشگاه 💈</h2><p class="muted">نام و نام خانوادگی برای ساخت کارت عضویت الزامی است؛ شماره موبایل اختیاری است.</p><div class="grid"><div class="field"><label>نام</label><input id="first" autocomplete="given-name" placeholder="نام"></div><div class="field"><label>نام خانوادگی</label><input id="last" autocomplete="family-name" placeholder="نام خانوادگی"></div></div><div class="field"><label>شماره موبایل (اختیاری)</label><input id="phone" inputmode="tel" placeholder="09xxxxxxxxx"></div><div class="field"><label>کد معرف (اختیاری)</label><input id="signupReferral" placeholder="مثلاً SOBI-8K24"></div><div class="field"><label>ساخت رمز عبور (حداقل ۶ کاراکتر)</label><input id="signupPassword" type="password" autocomplete="new-password" placeholder="رمز دلخواه خودت"></div><div class="field"><label>تکرار رمز عبور</label><input id="signupPassword2" type="password" autocomplete="new-password" placeholder="تکرار رمز"></div><button style="width:100%" onclick="register()">ساخت کارت وفاداری</button><hr style="border-color:var(--line);margin:18px 0"><h3>ورود اعضای قبلی</h3><div class="field"><label>کد عضویت</label><input id="loginCode" autocomplete="username" placeholder="مثلاً BS12345678"></div><div class="field"><label>رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="رمز عبورت"></div><button class="ghost" style="width:100%" onclick="login()">ورود با کد عضویت و رمز</button><p class="hint">ورود پیامکی وجود ندارد. رمز را در جای امن نگه دار.</p></section>
 </div>
 <div id="customerView" class="hidden">
  <div class="bar"><div><div class="muted">خوش اومدی</div><h2 id="hello" class="gold"></h2></div><button class="ghost" onclick="logout()">خروج</button></div>
- <section class="member"><div class="muted">BARBERSOBIHZ • MEMBER CARD</div><div class="pts" id="points">0</div><div style="text-align:center">امتیاز باشگاه</div><hr style="border-color:#66583d"><div>سطح: <b class="gold" id="level">برنزی</b></div><div class="code" id="memberCode"></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:15px"><span id="memberSeal" class="loyalty-seal">✦ عضو باشگاه</span><span class="mini-tag" id="cardPopularity">شاخص محبوبیت: ۰</span></div><div id="cardStamps" class="stamp-grid"></div></section> <div class="grid"><div class="stat"><span class="muted">امتیاز ورود امروز</span><b>+۱۰</b><span class="muted" id="dailyText">هر روز یک بار</span></div><div class="stat"><span class="muted">تعداد نوبت‌ها</span><b id="bookingCount">۰</b></div><div class="stat"><span class="muted">پیام‌های جدید</span><b id="unreadCount">۰</b></div></div>
+ <section class="member"><div class="muted">BARBERSOBIHZ • MEMBER CARD</div><div class="pts" id="points">0</div><div style="text-align:center">امتیاز باشگاه</div><hr style="border-color:#66583d"><div>سطح: <b class="gold" id="level">برنزی</b></div><div class="code" id="memberCode"></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:15px"><span id="memberSeal" class="loyalty-seal">✦ عضو باشگاه</span><span class="mini-tag" id="cardPopularity">شاخص محبوبیت: ۰</span></div><div id="cardStamps" class="stamp-grid"></div></section>
+ <div class="grid"><div class="stat"><span class="muted">امتیاز ورود امروز</span><b>+۱۰</b><span class="muted" id="dailyText">هر روز یک بار</span></div><div class="stat"><span class="muted">تعداد نوبت‌ها</span><b id="bookingCount">۰</b></div><div class="stat"><span class="muted">پیام‌های جدید</span><b id="unreadCount">۰</b></div></div>
  <div class="tabs" id="customerTabs"><button class="active" data-tab="c-home">خانه</button><button data-tab="c-profile">پروفایل</button><button data-tab="c-booking">نوبت‌دهی</button><button data-tab="c-wheel">گردونه شانس 🎡</button><button data-tab="c-rewards">جوایز</button><button data-tab="c-gallery">گالری</button><button data-tab="c-messages">پیام به مدیریت</button><button data-tab="c-history">تاریخچه</button><button data-tab="c-news">اخبار</button></div>
  <section id="c-home" class="section active"><div class="card"><h3>به باشگاه خوش اومدی ✨</h3><p class="muted">با هر مراجعه و فعالیت، امتیاز جمع کن و از جوایز باشگاه استفاده کن.</p><div class="notice">هر روز با ورود به حساب، ۱۰ امتیاز هدیه می‌گیری. گردونه شانس هم روزی یک بار قابل استفاده است.</div></div><div class="card"><h3>خدمات آرایشگاه</h3><div id="customerServices"></div></div><div class="card"><h3>تالار افتخارات 🏆</h3><div id="leaderboard"></div></div></section>
  <section id="c-profile" class="section"><div class="card"><h3>پروفایل من</h3><div class="field"><label>نام</label><input id="editFirst"></div><div class="field"><label>نام خانوادگی</label><input id="editLast"></div><div class="field"><label>موبایل (اختیاری)</label><input id="editPhone"></div><button onclick="updateProfile()">ذخیره تغییرات</button></div><div class="card"><h3>نشان مشتری وفادار ✦</h3><p class="muted">درخواستت برای بررسی به آرایشگر ارسال می‌شود. نشان وفاداری فقط پس از تأیید مدیریت روی کارتت نمایش داده خواهد شد.</p><div id="loyaltyRequestStatus" class="notice">هنوز درخواستی ثبت نکرده‌ای.</div><button id="loyaltyRequestBtn" onclick="requestLoyaltyApproval()" style="width:100%;margin-top:10px">درخواست تأیید مشتری وفادار</button></div></section>
@@ -71,7 +104,8 @@ input,textarea,select{min-width:0;max-width:100%}
  <section id="a-overview" class="section active"><div class="admin-metrics"><div class="stat">کل اعضا<b id="statUsers">0</b></div><div class="stat">مشتریان وفادار<b id="statLoyal">0</b></div><div class="stat">کم‌فعالیت<b id="statInactive">0</b></div><div class="stat">کارت منقضی<b id="statExpired">0</b></div><div class="stat">نوبت‌های در انتظار<b id="statBookings">0</b></div><div class="stat">پیام‌های بی‌پاسخ<b id="statMessages">0</b></div><div class="stat">رسانه‌های گالری<b id="statMedia">0</b></div><div class="stat">کل امتیاز اعضا<b id="statPoints">0</b></div></div><div class="card"><h3>گزارش دعوت‌ها و چک‌این</h3><div id="adminReferralReport" class="muted"></div><h3 style="margin-top:15px">راهنمای سریع</h3><p class="muted">برای افزودن نمونه‌کار وارد «آپلود گالری» شو. می‌تونی چند عکس یا ویدیو از گوشی انتخاب کنی. فایل‌ها در همین مرورگر ذخیره می‌شن.</p><div class="notice">نسخه رایگان و بدون بک‌اند است؛ اطلاعات بین گوشی‌های مختلف همگام‌سازی نمی‌شوند. برای باشگاه واقعی چنددستگاهی بعداً باید دیتابیس و فضای فایل مشترک اضافه شود.</div></div></section>
  <section id="a-customers" class="section"><div class="card"><h3>مدیریت مشتریان</h3><input id="customerSearch" placeholder="جستجوی نام یا کد عضویت" oninput="renderAdminCustomers()"><div id="adminCustomers"></div><hr><h3>افزایش / کسر امتیاز</h3><input id="pointMember" placeholder="کد عضویت"><input id="pointAmount" type="number" placeholder="مقدار امتیاز (برای کسر عدد منفی)"><input id="pointReason" placeholder="علت"><button onclick="changePoints()">ثبت امتیاز</button><hr style="border-color:var(--line);margin:18px 0"><h3>درخواست‌های نشان وفاداری</h3><div id="adminLoyaltyApprovals"></div><hr style="border-color:var(--line);margin:18px 0"><h3>مهر اختصاصی مدیریت SOBI</h3><p class="muted">برای ثبت مهر روی کارت مشتری، کد عضویت و عنوان مهر را وارد کن.</p><input id="stampMemberCode" placeholder="کد عضویت مشتری"><input id="stampCustomTitle" placeholder="عنوان مهر؛ مثلاً VIP ویژه"><button onclick="giveAdminStamp()">ثبت مهر روی کارت مشتری</button><div id="adminStampLog"></div></div></section>
  <section id="a-bookings" class="section"><div class="card"><h3>درخواست‌های نوبت</h3><div id="adminBookings"></div></div></section>
- <section id="a-gallery" class="section"><div class="card"><h3>آپلود عکس و ویدیو از گوشی 📤</h3><p class="muted">چند فایل را با هم انتخاب کن. فرمت‌های عکس و ویدیو پشتیبانی می‌شوند. برای این نسخه فایل‌ها در حافظه همین مرورگر می‌مانند.</p><input id="mediaFiles" type="file" accept="image/*,video/*" multiple><div class="field"><label>عنوان (اختیاری؛ برای همه فایل‌های انتخابی)</label><input id="mediaCaption" placeholder="مثلاً فید و استایل جدید"></div><button onclick="uploadMedia()">افزودن فایل‌های انتخاب‌شده</button><p id="uploadStatus" class="muted"></p><h3 style="margin-top:20px">فایل‌های گالری</h3><div class="gallery" id="adminGallery"></div></div></section> <section id="a-messages" class="section"><div class="card"><h3>صندوق پیام مشتریان</h3><div id="adminMessages"></div></div></section>
+ <section id="a-gallery" class="section"><div class="card"><h3>آپلود عکس و ویدیو از گوشی 📤</h3><p class="muted">چند فایل را با هم انتخاب کن. فرمت‌های عکس و ویدیو پشتیبانی می‌شوند. برای این نسخه فایل‌ها در حافظه همین مرورگر می‌مانند.</p><input id="mediaFiles" type="file" accept="image/*,video/*" multiple><div class="field"><label>عنوان (اختیاری؛ برای همه فایل‌های انتخابی)</label><input id="mediaCaption" placeholder="مثلاً فید و استایل جدید"></div><button onclick="uploadMedia()">افزودن فایل‌های انتخاب‌شده</button><p id="uploadStatus" class="muted"></p><h3 style="margin-top:20px">فایل‌های گالری</h3><div class="gallery" id="adminGallery"></div></div></section>
+ <section id="a-messages" class="section"><div class="card"><h3>صندوق پیام مشتریان</h3><div id="adminMessages"></div></div></section>
  <section id="a-rewards" class="section"><div class="card"><h3>مدیریت جوایز</h3><input id="rewardTitle" placeholder="نام جایزه"><input id="rewardPoints" type="number" placeholder="امتیاز موردنیاز"><button onclick="addReward()">افزودن جایزه</button><div id="adminRewards"></div></div></section>
  <section id="a-content" class="section"><div class="card"><h3>مدیریت خدمات</h3><input id="serviceTitle" placeholder="نام خدمت"><input id="servicePrice" placeholder="قیمت"><button onclick="addService()">افزودن خدمت</button><div id="adminServices"></div><hr><h3>انتشار اطلاعیه</h3><input id="newsTitle" placeholder="عنوان"><textarea id="newsBody" placeholder="متن اطلاعیه"></textarea><button onclick="addNews()">انتشار خبر</button><div id="adminNews"></div></div></section>
  <section id="a-settings" class="section"><div class="card"><h3>شخصی‌سازی</h3><input id="settingBrand" placeholder="نام برند"><input id="settingSlogan" placeholder="شعار سایت"><label class="muted">رنگ اصلی</label><input id="settingColor" type="color" value="#d8b15e"><button onclick="saveSettings()">ذخیره ظاهر</button><hr><h3>ساعات کاری</h3><input id="settingHours" placeholder="مثلاً شنبه تا پنجشنبه ۱۰ تا ۲۲"><button onclick="saveHours()">ذخیره ساعات</button><hr><h3>امنیت مدیریت</h3><input id="newPassword" type="password" placeholder="رمز جدید مدیر"><button onclick="changePassword()">تغییر رمز</button><hr><h3>پشتیبان‌گیری</h3><button class="ghost" onclick="backup()">خروجی پشتیبان JSON</button><input id="restoreFile" type="file" accept="application/json"><button class="ghost" onclick="restoreBackup()">بازیابی پشتیبان</button></div></section>
@@ -112,7 +146,8 @@ function spinWheel(){let u=user();if(!u||wheelBusy||u.spin===today())return;whee
 function redeem(i){let r=data.rewards[i],u=user();if(!r||u.points<r.cost)return toast('امتیاز کافی نداری');if(!confirm(`برای درخواست «${r.name}» ${r.cost} امتیاز کسر شود؟`))return;u.points-=r.cost;logPoint(current,'دریافت جایزه: '+r.name,-r.cost);data.messages.push({id:Date.now(),user:current,text:'درخواست دریافت جایزه: '+r.name,reply:'',readByUser:true,readByAdmin:false});save();renderCustomer();toast('درخواست جایزه برای مدیریت ارسال شد')}
 function sendMessage(){let t=$('messageText').value.trim();if(!t)return toast('اول پیامت رو بنویس');data.messages.push({id:Date.now(),user:current,text:t,reply:'',readByUser:true,readByAdmin:false});save();$('messageText').value='';renderCustomer();toast('پیام برای مدیریت ارسال شد')}
 function mediaCard(m,i,admin){let preview=m.type.startsWith('video')?`<video src="${m.url}" muted playsinline></video>`:`<img src="${m.url}" alt="${esc(m.caption)}">`;return `<div class="media" onclick="openMedia(${i},${admin})">${preview}<span class="tag">${m.type.startsWith('video')?'▶ ویدیو':'عکس'}</span>${admin?`<button class="danger" style="position:absolute;top:5px;left:5px;padding:5px 8px" onclick="event.stopPropagation();deleteMedia(${i})">حذف</button>`:''}</div>`}
-function uploadMedia(){let files=[...$('mediaFiles').files];if(!files.length)return toast('اول عکس یا ویدیو انتخاب کن');let status=$('uploadStatus'),caption=$('mediaCaption').value.trim();status.textContent='در حال آماده‌سازی فایل‌ها…';let added=0;const next=()=>{if(!files.length){save();status.textContent=`${added} فایل اضافه شد.`;toast(`${added} فایل به گالری اضافه شد`);$('mediaFiles').value='';$('mediaCaption').value='';renderAdmin();return}let f=files.shift();if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){next();return}if(f.size>18*1024*1024){status.textContent=`فایل ${f.name} بیشتر از ۱۸ مگابایت بود و رد شد.`;next();return}let reader=new FileReader();reader.onload=()=>{data.media.push({name:f.name,type:f.type,url:reader.result,caption,created:Date.now()});added++;next()};reader.onerror=()=>next();reader.readAsDataURL(f)};next()}function openMedia(i,admin){let m=data.media[i];if(!m)return;$('viewerContent').innerHTML=m.type.startsWith('video')?`<video src="${m.url}" controls autoplay playsinline style="max-width:100%;max-height:82vh"></video>`:`<img src="${m.url}" alt="${esc(m.caption)}">`;$('viewer').classList.remove('hidden')}
+function uploadMedia(){let files=[...$('mediaFiles').files];if(!files.length)return toast('اول عکس یا ویدیو انتخاب کن');let status=$('uploadStatus'),caption=$('mediaCaption').value.trim();status.textContent='در حال آماده‌سازی فایل‌ها…';let added=0;const next=()=>{if(!files.length){save();status.textContent=`${added} فایل اضافه شد.`;toast(`${added} فایل به گالری اضافه شد`);$('mediaFiles').value='';$('mediaCaption').value='';renderAdmin();return}let f=files.shift();if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){next();return}if(f.size>18*1024*1024){status.textContent=`فایل ${f.name} بیشتر از ۱۸ مگابایت بود و رد شد.`;next();return}let reader=new FileReader();reader.onload=()=>{data.media.push({name:f.name,type:f.type,url:reader.result,caption,created:Date.now()});added++;next()};reader.onerror=()=>next();reader.readAsDataURL(f)};next()}
+function openMedia(i,admin){let m=data.media[i];if(!m)return;$('viewerContent').innerHTML=m.type.startsWith('video')?`<video src="${m.url}" controls autoplay playsinline style="max-width:100%;max-height:82vh"></video>`:`<img src="${m.url}" alt="${esc(m.caption)}">`;$('viewer').classList.remove('hidden')}
 function closeViewer(){$('viewer').classList.add('hidden');$('viewerContent').innerHTML=''}function deleteMedia(i){if(!confirm('این فایل از گالری حذف شود؟'))return;data.media.splice(i,1);save();renderAdmin();toast('فایل حذف شد')}
 function openAdmin(){let p=prompt('رمز ورود مدیریت را وارد کن:');if(p===null)return;if(p!==data.adminPass){toast('رمز مدیریت اشتباه است');return}$('authView').classList.add('hidden');$('customerView').classList.add('hidden');$('adminView').classList.remove('hidden');renderAdmin();switchTab('adminTabs','a-overview')}
 function closeAdmin(){$('adminView').classList.add('hidden');if(current&&user())$('customerView').classList.remove('hidden');else $('authView').classList.remove('hidden')}
@@ -161,7 +196,8 @@ init();
  };
  window.claimDailyCheckin=function(){const u=user();if(!u)return;const d=today();if(u.daily===d)return toast('امروز امتیاز چک‌این را گرفته‌ای');u.points=(Number(u.points)||0)+10;u.daily=d;logPoint(u.id,'چک‌این روزانه',10);persist();renderCustomer();toast('۱۰ امتیاز چک‌این دریافت کردی!')};
  window.approveReferral=function(ownerId,inviteeId){const owner=data.users.find(x=>x.id===ownerId),invitee=data.users.find(x=>x.id===inviteeId),r=owner?.referrals?.find(x=>x.user===inviteeId);if(!owner||!invitee||!r||r.status!=='pending')return toast('دعوت قابل تأیید نیست');r.status='approved';owner.points=(Number(owner.points)||0)+50;invitee.points=(Number(invitee.points)||0)+50;logPoint(owner.id,'پاداش دعوت دوست',50);logPoint(invitee.id,'پاداش عضویت با معرف',50);persist();renderAdmin();toast('دعوت تأیید شد؛ ۵۰ امتیاز به هر دو نفر رسید')};
- window.copyReferralCode=function(){const u=user();if(!u)return;const t=u.referralCode||referral();if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('کد معرف کپی شد')).catch(()=>toast(t));else toast(t)}; window.shareReferral=function(){const u=user();if(!u)return;const msg='به باشگاه مشتریان SOBI BARBER بپیوند! کد معرف من: '+u.referralCode; if(navigator.share)navigator.share({title:'SOBI BARBER',text:msg}).catch(()=>{});else window.copyReferralCode()};
+ window.copyReferralCode=function(){const u=user();if(!u)return;const t=u.referralCode||referral();if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('کد معرف کپی شد')).catch(()=>toast(t));else toast(t)};
+ window.shareReferral=function(){const u=user();if(!u)return;const msg='به باشگاه مشتریان SOBI BARBER بپیوند! کد معرف من: '+u.referralCode; if(navigator.share)navigator.share({title:'SOBI BARBER',text:msg}).catch(()=>{});else window.copyReferralCode()};
  function expiry(u){return u.cardExpiry||''}
  function renderExtra(){const u=user();if(!u)return;u.referrals=u.referrals||[];u.owned=u.owned||[];u.avatar=u.avatar||{hair:'classic',clothes:'basic',accessory:'none'};
   $('cardHolder').textContent=u.first+' '+u.last;$('cardMemberCode').textContent=u.id;$('cardExpiry').textContent=expiry(u);$('cardQr').innerHTML='';if(window.QRCode){new QRCode($('cardQr'),{text:'SOBI-BARBER:'+u.id,width:82,height:82,colorDark:'#d8b15e',colorLight:'#111319',correctLevel:QRCode.CorrectLevel.M})}else{$('cardQr').textContent='کد: '+u.id}
@@ -198,4 +234,88 @@ init();
  const lang=localStorage.getItem('bsclub_lang')||'fa';setClubLanguage(lang);if(current&&user())renderCustomer();
 })();
 </script>
+
+<script>
+/* SOBI BARBER V2: password login + animated 3D avatar + premium wardrobe */
+(function(){
+ const $=id=>document.getElementById(id);
+ const originalRegister=window.register;
+ const originalLogin=window.login;
+ async function digestPassword(p){
+   if(!window.crypto||!crypto.subtle) throw new Error('برای ساخت رمز، سایت را با آدرس HTTPS در Safari باز کن.');
+   const bytes=new TextEncoder().encode(p+'|SOBI-BARBER-CLUB-2026');
+   const hash=await crypto.subtle.digest('SHA-256',bytes);
+   return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');
+ }
+ window.register=async function(){
+   const f=$('first').value.trim(),l=$('last').value.trim(),p=$('phone').value.trim(),ref=($('signupReferral')?.value||'').trim().toUpperCase(),pass=$('signupPassword').value,pass2=$('signupPassword2').value;
+   if(!f||!l)return toast('نام و نام خانوادگی را وارد کن');
+   if(pass.length<6)return toast('رمز عبور باید حداقل ۶ کاراکتر باشد');
+   if(pass!==pass2)return toast('تکرار رمز عبور یکسان نیست');
+   const sponsor=ref?data.users.find(x=>x.referralCode===ref):null;if(ref&&!sponsor)return toast('کد معرف معتبر نیست');
+   try{
+     const u={id:'BS'+Math.random().toString(36).slice(2,8).toUpperCase(),first:f,last:l,phone:p,passwordHash:await digestPassword(pass),points:Number(data.signup)||50,daily:'',joinedAt:new Date().toISOString(),cardExpiry:(()=>{let d=new Date();d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10)})(),referralCode:'SOBI-'+Math.random().toString(36).slice(2,6).toUpperCase(),referredBy:sponsor?sponsor.id:'',referrals:[],visits:0,avatar:{hair:'classic',beard:'trim',clothes:'black',shoes:'classic',accessory:'none'},owned:[]};
+     if(sponsor){sponsor.referrals=sponsor.referrals||[];sponsor.referrals.push({user:u.id,status:'pending',date:new Date().toISOString()})}
+     data.users.push(u);logPoint(u.id,'هدیه عضویت',u.points);save();$('signupPassword').value='';$('signupPassword2').value='';enter(u.id);
+   }catch(e){toast(e.message||'ساخت حساب انجام نشد')}
+ };
+ window.login=async function(){
+   const id=$('loginCode').value.trim().toUpperCase(),pass=$('loginPassword').value,u=data.users.find(x=>String(x.id).toUpperCase()===id);
+   if(!u)return toast('کد عضویت پیدا نشد');if(!pass)return toast('رمز عبور را وارد کن');
+   try{
+     if(!u.passwordHash){u.passwordHash=await digestPassword(pass);save();toast('رمز عبور برای حساب قدیمی تنظیم شد؛ از این به بعد با همین رمز وارد شو.')}else{const hash=await digestPassword(pass);if(hash!==u.passwordHash)return toast('رمز عبور اشتباه است')} $('loginPassword').value='';enter(u.id);
+   }catch(e){toast(e.message||'ورود انجام نشد')}
+ };
+ // Premium 3D avatar catalog; items are purchased once and remain in the wardrobe.
+ const extraItems=[
+  {id:'hair_fade',type:'hair',value:'fade',name:'مدل موی فید',cost:520,rarity:'معمولی',icon:'💈'},
+  {id:'hair_curly',type:'hair',value:'curly',name:'مدل موی فر',cost:480,rarity:'معمولی',icon:'🌀'},
+  {id:'hair_short',type:'hair',value:'short',name:'مدل موی کوتاه',cost:390,rarity:'معمولی',icon:'✂️'},
+  {id:'cloth_black',type:'clothes',value:'black',name:'لباس مشکی VIP',cost:750,rarity:'ویژه',icon:'🕴️'},
+  {id:'cloth_jacket',type:'clothes',value:'jacket',name:'کت رسمی',cost:980,rarity:'ویژه',icon:'🤵'},
+  {id:'acc_cap',type:'accessory',value:'cap',name:'کلاه استایل',cost:420,rarity:'معمولی',icon:'🧢'},
+  {id:'hair_pompadour',type:'hair',value:'pompadour',name:'مو پمپادور طلایی',cost:850,rarity:'افسانه‌ای',icon:'💈'},
+  {id:'hair_silver',type:'hair',value:'silver',name:'مدل موی نقره‌ای',cost:1250,rarity:'الماسی',icon:'⚡'},
+  {id:'beard_trim',type:'beard',value:'trim',name:'ریش مرتب',cost:280,rarity:'معمولی',icon:'🧔'},
+  {id:'beard_full',type:'beard',value:'full',name:'ریش فول VIP',cost:780,rarity:'ویژه',icon:'🧔🏻'},
+  {id:'cloth_gold',type:'clothes',value:'gold',name:'کت مشکی با جزئیات طلا',cost:1600,rarity:'الماسی',icon:'🧥'},
+  {id:'cloth_street',type:'clothes',value:'street',name:'استایل خیابانی پریمیوم',cost:950,rarity:'ویژه',icon:'🧥'},
+  {id:'shoes_classic',type:'shoes',value:'classic',name:'کفش کلاسیک',cost:350,rarity:'معمولی',icon:'👞'},
+  {id:'shoes_lux',type:'shoes',value:'lux',name:'اسنیکر لوکس',cost:1100,rarity:'الماس',icon:'👟'},
+  {id:'acc_glasses',type:'accessory',value:'glasses',name:'عینک فریم طلایی',cost:650,rarity:'ویژه',icon:'🕶️'},
+  {id:'acc_chain',type:'accessory',value:'chain',name:'زنجیر طلایی',cost:1400,rarity:'الماسی',icon:'⛓️'},
+  {id:'acc_none',type:'accessory',value:'none',name:'بدون اکسسوری',cost:0,rarity:'پایه',icon:'—'}
+ ];
+ const oldCatalog=window.__sobiCatalog||[];const catalog=[...oldCatalog];
+ extraItems.forEach(it=>{if(!catalog.some(x=>x.id===it.id))catalog.push(it)});
+ function renderAvatar(u){
+   const av=u.avatar||{};const hair=av.hair||'classic',beard=av.beard||'trim',clothes=av.clothes||'black',accessory=av.accessory||'none';
+   const stage=$('avatarFace');if(!stage)return;
+   stage.className='avatar-3d'+(accessory==='glasses'?' has-glasses':'')+(accessory==='chain'?' has-chain':'');
+   stage.innerHTML='<div class="hair"></div><div class="head"></div><div class="eyes"></div><div class="beard"></div><div class="glasses"></div><div class="neck"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div><div class="legs"></div><div class="shoes"></div><span class="badge3d">3D • SOBI</span>';
+   stage.querySelector('.hair').style.background=hair==='silver'?'linear-gradient(120deg,#777,#eee,#666)':hair==='pompadour'?'linear-gradient(120deg,#090a0d,#b38a45,#090a0d)':'linear-gradient(120deg,#090a0d,#34302c 55%,#090a0d)';
+   stage.querySelector('.beard').style.opacity=beard==='none'?'0':beard==='full'?'1':'.72';
+   stage.querySelector('.torso').style.background=clothes==='gold'?'linear-gradient(105deg,#090909,#a47a31 48%,#090909)':clothes==='street'?'linear-gradient(105deg,#171c29,#596173 48%,#11131a)':'linear-gradient(105deg,#08090c,#34343b 45%,#08090c)';
+   stage.querySelector('.shoes').style.background=av.shoes==='lux'?'linear-gradient(#eee,#777)':'linear-gradient(#c49b4c,#4a371b)';
+ }
+ function refreshAvatarAndShop(){
+   const u=typeof user==='function'?user():null;if(!u)return;
+   u.owned=u.owned||[];u.avatar=u.avatar||{hair:'classic',beard:'trim',clothes:'black',shoes:'classic',accessory:'none'};
+   renderAvatar(u);
+   const all=[...catalog,...extraItems].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i);
+   $('avatarShop').innerHTML=all.filter(it=>it.cost>0).map(it=>{const own=u.owned.includes(it.id),equipped=u.avatar[it.type]===it.value;return `<div class="shop-item"><div><b>${it.icon||'✦'} ${it.name}</b><br><small>${it.cost.toLocaleString('fa-IR')} امتیاز • ${it.rarity||'ویژه'}</small></div>${own?`<button class="${equipped?'good':'ghost'}" onclick="equipAvatar('${it.type}','${it.value}')">${equipped?'روی آواتار ✓':'استفاده'}</button>`:`<button ${u.points<it.cost?'disabled':''} onclick="buyAvatarItemV2('${it.id}')">خرید آیتم</button>`}</div>`}).join('');
+   $('avatarOwnedCount').textContent=u.owned.length+' آیتم در کمد';
+ }
+ const oldCustomerRenderV2=window.renderCustomer;window.renderCustomer=function(){oldCustomerRenderV2();refreshAvatarAndShop()};
+ window.buyAvatarItemV2=function(id){const u=user();if(!u)return;const it=extraItems.find(x=>x.id===id);if(!it)return;if(u.owned.includes(id))return toast('این آیتم در کمدت هست');if((Number(u.points)||0)<it.cost)return toast('برای خرید این آیتم امتیاز بیشتری لازم داری');u.points-=it.cost;u.owned.push(id);u.avatar=u.avatar||{};u.avatar[it.type]=it.value;logPoint(u.id,'خرید آیتم آواتار: '+it.name,-it.cost);save();renderCustomer();toast('خرید انجام شد؛ آیتم به کمدت اضافه و روی آواتار اعمال شد')};
+ const oldEquip=window.equipAvatar;window.equipAvatar=function(type,value){const u=user();if(!u)return;const it=extraItems.find(x=>x.type===type&&x.value===value);if(it&&it.cost>0&&!u.owned.includes(it.id))return toast('اول آیتم را با امتیاز بخر');if(it&&it.cost>0){u.avatar=u.avatar||{};u.avatar[type]=value;save();renderCustomer();return toast('استایل آواتار تغییر کرد')};if(oldEquip)oldEquip(type,value)};
+ if(typeof current!=='undefined'&&current&&typeof user==='function'&&user())window.renderCustomer();
+ // Existing members can set a password on their first login with their membership code.
+ const authCard=$('authView')?.querySelector('.card');if(authCard){const hint=document.createElement('p');hint.className='hint';hint.textContent='حساب‌های قدیمی که رمز عبور نداشته‌اند باید توسط مدیریت برای ورود جدید بازیابی شوند.';authCard.appendChild(hint)}
+})();
+</script>
+
 </body></html>
+
+                                       
+                                                                                                                                                            
