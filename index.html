@@ -350,7 +350,7 @@ function user(){return data.users.find(u=>u.id===current)}
 
 function logPoint(id,text,points){data.history.push({id,text,points,date:new Date().toLocaleString('fa-IR')})}
 
-function bonus(u){if(u.daily!==today()){u.points+=10;u.daily=today();logPoint(u.id,'پاداش ورود روزانه',10)});save();toast('۱۰ امتیاز هدیه روزانه گرفتی 🎉')}else $('dailyText').textContent='امتیاز امروز دریافت شده ✓'}
+function bonus(u){if(!u)return;if(u.daily!==today()){u.points+=10;u.daily=today();logPoint(u.id,'پاداش ورود روزانه',10);save();toast('۱۰ امتیاز هدیه روزانه گرفتی 🎉')}else $('dailyText').textContent='امتیاز امروز دریافت شده ✓'}
 
 function register(){let f=$('first').value.trim(),l=$('last').value.trim(),p=$('phone').value.trim();if(!f||!l)return toast('نام و نام خانوادگی را وارد کن');let u={id:'BS'+Math.random().toString(36).slice(2,8).toUpperCase(),first:f,last:l,phone:p,points:Number(data.signup)||50,daily:''};data.users.push(u);logPoint(u.id,'هدیه عضویت',u.points);save();enter(u.id)}
 
@@ -548,63 +548,7 @@ init();
 
 })();
 
-</script>r.accessory||'none';
-
-  const face=(catalog.find(x=>x.type==='accessory'&&x.value===u.avatar.accessory)?.face)||(catalog.find(x=>x.type==='clothes'&&x.value===u.avatar.clothes)?.face)||(catalog.find(x=>x.type==='hair'&&x.value===u.avatar.hair)?.face)||'🧑🏻‍🦱';$('avatarFace').textContent=face;$('avatarLook').textContent='استایل '+({classic:'کلاسیک',fade:'فید',curly:'فر',short:'کوتاه'}[u.avatar.hair]||'شخصی');$('avatarOwnedCount').textContent=u.owned.length+' آیتم خریداری‌شده';
-
-  $('avatarShop').innerHTML=catalog.map(it=>{let own=u.owned.includes(it.id),equipped=u.avatar[it.type]===it.value;return `<div class="shop-item"><div><b>${it.name}</b><br><small>${it.cost} امتیاز</small></div>${own?`<button class="${equipped?'good':'ghost'}" onclick="equipAvatar('${it.type}','${it.value}')">${equipped?'انتخاب‌شده':'استفاده'}</button>`:`<button onclick="buyAvatarItem('${it.id}')">خرید</button>`}</div>`}).join('');
-
- }
-
- window.buyAvatarItem=function(id){const u=user(),it=catalog.find(x=>x.id===id);if(!u||!it)return;if(u.owned.includes(id))return toast('این آیتم را قبلاً خریده‌ای');if(u.points<it.cost)return toast('امتیاز کافی نداری');u.points-=it.cost;u.owned.push(id);u.avatar[it.type]=it.value;logPoint(u.id,'خرید آیتم آواتار: '+it.name,-it.cost);persist();renderCustomer();toast('آیتم خریداری شد و به کمدت اضافه شد')};
-
- window.equipAvatar=function(type,value){const u=user();if(!u)return;const free={hair:['classic'],clothes:['basic'],accessory:['none']};const item=catalog.find(x=>x.type===type&&x.value===value);if(item&&!u.owned.includes(item.id))return toast('اول این آیتم را از فروشگاه بخر');if(!item&&!(free[type]||[]).includes(value))return;u.avatar=u.avatar||{};u.avatar[type]=value;persist();renderExtra()};
-
- window.renderCustomer=function(){oldRenderCustomer();const u=user();if(u){if(!u.referralCode)u.referralCode=referral();if(!u.joinedAt)u.joinedAt=new Date().toISOString();if(!u.cardExpiry){let d=new Date(u.joinedAt);d.setFullYear(d.getFullYear()+1);u.cardExpiry=d.toISOString().slice(0,10)}persist();renderExtra()}};
-
- window.renderAdmin=function(){oldRenderAdmin();if($('adminView').classList.contains('hidden'))return;const users=data.users||[],totalPts=users.reduce((a,u)=>a+(Number(u.points)||0),0),loyal=users.filter(u=>(u.visits||0)>=5).length,inactive=users.filter(u=>{let d=new Date(u.lastVisit||u.joinedAt||0);return Date.now()-d.getTime()>30*86400000}).length,expired=users.filter(u=>u.cardExpiry&&u.cardExpiry<new Date().toISOString().slice(0,10)).length;
-
-  $('statLoyal').textContent=loyal;$('statInactive').textContent=inactive;$('statExpired').textContent=expired;$('statPoints').textContent=totalPts;
-
-  const refs=users.flatMap(u=>(u.referrals||[]).map(r=>({owner:u,ref:r})));$('adminReferralReport').innerHTML=`تعداد دعوت‌های ثبت‌شده: <b>${refs.length}</b><br>در انتظار تأیید: <b>${refs.filter(x=>x.ref.status==='pending').length}</b><br>`+refs.map(x=>`<div class="listitem">دعوت‌کننده: ${esc(x.owner.first+' '+x.owner.last)} • عضو جدید: ${esc(nameOf(x.ref.user))} • وضعیت: ${esc(x.ref.status)} ${x.ref.status==='pending'?`<button onclick="approveReferral('${x.owner.id}','${x.ref.user}')">تأیید مراجعه و پرداخت پاداش</button>`:''}</div>`).join('')+'<span class="muted">با تأیید مدیریت، به هر دو نفر ۵۰ امتیاز داده می‌شود.</span>';
-
- };
-
- window.setClubLanguage=function(lang){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';localStorage.setItem('bsclub_lang',lang);if(lang==='en'){ $('slogan').textContent='Exclusive Customer Club';$('langEn').classList.add('good');$('langFa').classList.remove('good');toast('English selected — some legacy sections remain Persian in this prototype')}else{$('slogan').textContent=data.slogan||'باشگاه اختصاصی مشتریان';$('langFa').classList.add('good');$('langEn').classList.remove('good');toast('زبان فارسی انتخاب شد')}};
-
- // record completed visits when admin changes a booking to done
-
- const oldBookingStatus=window.bookingStatus;window.bookingStatus=function(id,status){const b=data.bookings.find(x=>x.id===id),was=b?.status;if(b&&status==='انجام شد'&&was!=='انجام شد'){const u=data.users.find(x=>x.id===b.user);if(u){u.visits=(u.visits||0)+1;u.lastVisit=new Date().toISOString();}}oldBookingStatus(id,status)};
-
- // Loyalty approval + admin's exclusive stamp system
-
- window.requestLoyaltyApproval=function(){const u=user();if(!u)return;if(u.loyaltyStatus==='approved')return toast('نشان مشتری وفادار قبلاً برایت فعال شده');if(u.loyaltyStatus==='pending')return toast('درخواستت در انتظار بررسی آرایشگر است');u.loyaltyStatus='pending';u.loyaltyRequestedAt=new Date().toISOString();persist();renderCustomer();toast('درخواست نشان وفاداری برای مدیریت ارسال شد')};
-
- window.approveLoyaltyMember=function(id){const u=data.users.find(x=>x.id===id);if(!u)return toast('مشتری پیدا نشد');u.loyaltyStatus='approved';u.loyaltyApprovedAt=new Date().toISOString();u.adminStamps=u.adminStamps||[];if(!u.adminStamps.some(x=>x.title==='نشان مشتری وفادار'))u.adminStamps.push({title:'نشان مشتری وفادار',date:new Date().toISOString(),by:'SOBI ADMIN'});persist();renderAdmin();if(current===id)renderCustomer();toast('نشان مشتری وفادار تأیید و روی کارت فعال شد')};
-
- window.rejectLoyaltyMember=function(id){const u=data.users.find(x=>x.id===id);if(!u)return;u.loyaltyStatus='none';u.loyaltyRejectedAt=new Date().toISOString();persist();renderAdmin();toast('درخواست رد شد')};
-
- window.giveAdminStamp=function(){const code=$('stampMemberCode').value.trim(),title=$('stampCustomTitle').value.trim()||'مهر اختصاصی SOBI';const u=data.users.find(x=>x.id===code);if(!u)return toast('کد عضویت مشتری پیدا نشد');u.adminStamps=u.adminStamps||[];u.adminStamps.push({title,date:new Date().toISOString(),by:'SOBI ADMIN'});persist();$('stampMemberCode').value='';$('stampCustomTitle').value='';renderAdmin();if(current===u.id)renderCustomer();toast('مهر اختصاصی روی کارت مشتری ثبت شد')};
-
- function popularityScore(u){const visits=Number(u.visits)||0,refs=(u.referrals||[]).filter(r=>r.status==='approved').length,done=(data.bookings||[]).filter(b=>b.user===u.id&&b.status==='انجام شد').length;const tier=({starter:0,broke:0,street:2,classic:2.5,rich:3,royal:3}[u.avatar?.persona||'starter']||0);return Math.max(0,Math.min(100,Math.round((visits*5+refs*4+done*3+(Number(u.popularityAdmin)||0)+tier)*10)/10))}
-
- const baseRenderExtra=renderExtra;
-
- renderExtra=function(){baseRenderExtra();const u=user();if(!u)return;u.adminStamps=u.adminStamps||[];const score=popularityScore(u);$('cardPopularity').textContent='محبوبیت '+score+'/100';$('popularityMetric').textContent=score+'/100';$('stampMetric').textContent=u.adminStamps.length;$('cardStamps').innerHTML=u.adminStamps.map(x=>`<span class="admin-stamp">✦ ${String(x.title).replace(/[<>]/g,'')}</span>`).join('');const seal=$('memberSeal');if(u.loyaltyStatus==='approved'){seal.className='loyalty-seal';seal.textContent='✦ مشتری وفادار تأییدشده'}else if(u.loyaltyStatus==='pending'){seal.className='loyalty-seal pending';seal.textContent='◷ درخواست وفاداری در انتظار تأیید'}else{seal.className='loyalty-seal';seal.textContent='✦ عضو باشگاه SOBI'}const status=$('loyaltyRequestStatus'),btn=$('loyaltyRequestBtn');if(status&&btn){status.textContent=u.loyaltyStatus==='approved'?'نشان مشتری وفادار فعال است و روی کارتت نمایش داده می‌شود.':u.loyaltyStatus==='pending'?'درخواستت ثبت شده و منتظر تأیید آرایشگر است.':'هنوز درخواست نشان وفاداری ثبت نکرده‌ای.';btn.disabled=u.loyaltyStatus==='pending'||u.loyaltyStatus==='approved';btn.textContent=u.loyaltyStatus==='approved'?'نشان وفاداری فعال شد ✓':u.loyaltyStatus==='pending'?'در انتظار تأیید':'درخواست تأیید مشتری وفادار'}};
-
- const baseAdminRender=window.renderAdmin;
-
- window.renderAdmin=function(){baseAdminRender();if($('adminView').classList.contains('hidden'))return;const pending=(data.users||[]).filter(u=>u.loyaltyStatus==='pending');$('adminLoyaltyApprovals').innerHTML=pending.map(u=>`<div class="listitem"><b>${esc(u.first+' '+u.last)}</b><p class="muted">${esc(u.id)} • درخواست نشان مشتری وفادار</p><div class="actions"><button class="good" onclick="approveLoyaltyMember('${u.id}')">تأیید و مهر</button><button class="danger" onclick="rejectLoyaltyMember('${u.id}')">رد درخواست</button></div></div>`).join('')||'<p class="muted">درخواست در انتظاری وجود ندارد.</p>';$('adminStampLog').innerHTML=(data.users||[]).flatMap(u=>(u.adminStamps||[]).map(st=>`<div class="listitem">${esc(u.first+' '+u.last)} • ${esc(st.title)}</div>`)).slice(-12).reverse().join('')||'<p class="muted">هنوز مهری ثبت نشده.</p>'};
-
- const oldInit=window.init; // existing init already ran; render the enhancements on current session
-
- const lang=localStorage.getItem('bsclub_lang')||'fa';setClubLanguage(lang);if(current&&user())renderCustomer();
-
-})();
-
-</script>
-
-<script>
+</script><script>
 
 /* SOBI BARBER V2: password login + animated 3D avatar + premium wardrobe */
 
@@ -1218,6 +1162,8 @@ function applyRemoteState(result){
 
  renderCustomer();
 
+ window.bonus(remoteUser);
+
  switchTab('customerTabs','c-home');
 
  toast('ورود انجام شد؛ اطلاعات عضویت از سرور دریافت شد.');
@@ -1422,6 +1368,64 @@ window.bonus=async function(u){
 
 };
 
+
+/* SOBI BARBER: repaired remote actions + restored missing controls */
+const localSpinWheel = window.spinWheel;
+const localRedeem = window.redeem;
+window.setClubLanguage=function(lang){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';localStorage.setItem('bsclub_lang',lang);
+ if(el('slogan'))el('slogan').textContent=lang==='en'?'Exclusive Customer Club':(data.slogan||'باشگاه اختصاصی مشتریان');
+ el('langEn')?.classList.toggle('good',lang==='en');el('langFa')?.classList.toggle('good',lang!=='en');
+ toast(lang==='en'?'English selected. Some older labels may remain Persian.':'زبان فارسی انتخاب شد');
+};
+window.requestLoyaltyApproval=function(){
+ const u=typeof user==='function'?user():null;if(!u)return;
+ if(u.loyaltyStatus==='approved')return toast('نشان مشتری وفادار قبلاً فعال شده است.');
+ if(u.loyaltyStatus==='pending')return toast('درخواستت در انتظار بررسی آرایشگر است.');
+ u.loyaltyStatus='pending';u.loyaltyRequestedAt=new Date().toISOString();window.save();renderCustomer();toast('درخواست نشان وفاداری برای مدیریت ثبت شد.');
+};
+window.approveLoyaltyMember=function(id){
+ const u=(data.users||[]).find(x=>x.id===id);if(!u)return toast('مشتری پیدا نشد.');
+ u.loyaltyStatus='approved';u.loyaltyApprovedAt=new Date().toISOString();u.adminStamps=Array.isArray(u.adminStamps)?u.adminStamps:[];
+ if(!u.adminStamps.some(x=>x.title==='نشان مشتری وفادار'))u.adminStamps.push({title:'نشان مشتری وفادار',date:new Date().toISOString(),by:'SOBI ADMIN'});
+ window.save();renderAdmin();if(current===id)renderCustomer();toast('نشان مشتری وفادار تأیید شد.');
+};
+window.rejectLoyaltyMember=function(id){
+ const u=(data.users||[]).find(x=>x.id===id);if(!u)return;u.loyaltyStatus='none';u.loyaltyRejectedAt=new Date().toISOString();
+ window.save();renderAdmin();toast('درخواست رد شد.');
+};
+window.giveAdminStamp=function(){
+ const code=(el('stampMemberCode')?.value||'').trim().toUpperCase(),title=(el('stampCustomTitle')?.value||'').trim()||'مهر اختصاصی SOBI';
+ const u=(data.users||[]).find(x=>String(x.id).toUpperCase()===code);if(!u)return toast('کد عضویت مشتری پیدا نشد.');
+ u.adminStamps=Array.isArray(u.adminStamps)?u.adminStamps:[];u.adminStamps.push({title,date:new Date().toISOString(),by:'SOBI ADMIN'});
+ window.save();el('stampMemberCode').value='';el('stampCustomTitle').value='';renderAdmin();if(current===u.id)renderCustomer();toast('مهر اختصاصی روی کارت مشتری ثبت شد.');
+};
+const baseBookingStatus=window.bookingStatus;
+window.bookingStatus=function(id,status){
+ const b=(data.bookings||[]).find(x=>String(x.id)===String(id));
+ if(b&&status==='انجام شد'&&b.status!=='انجام شد'){const u=(data.users||[]).find(x=>x.id===b.user);if(u){u.visits=(Number(u.visits)||0)+1;u.lastVisit=new Date().toISOString();}}
+ if(typeof baseBookingStatus==='function')baseBookingStatus(id,status);
+};
+window.spinWheel=async function(){
+ if(!remoteReady||!session?.access_token)return typeof localSpinWheel==='function'?localSpinWheel():undefined;
+ const u=typeof user==='function'?user():null;if(!u||wheelBusy)return;if(u.spin===today())return toast('امروز گردونه را چرخانده‌ای. فردا دوباره امتحان کن.');
+ wheelBusy=true;if(el('spinBtn'))el('spinBtn').disabled=true;
+ try{
+  const result=await edge('claim_spin');
+  if(result.already_claimed){u.points=Number(result.points??u.points);u.spin=today();makeLocalState();if(el('spinResult'))el('spinResult').textContent='امروز گردونه را چرخانده‌ای. فردا دوباره امتحان کن.';if(el('spinBtn'))el('spinBtn').disabled=true;wheelBusy=false;renderCustomer();return;}
+  const prize=Number(result.reward),prizes=[5,10,15,20,30,50,75,100],idx=prizes.indexOf(prize);
+  if(!result.ok||idx<0)throw new Error('پاسخ گردونه از سرور معتبر نیست.');
+  wheelRotation+=1440+(360-idx*45-22.5);if(el('wheel'))el('wheel').style.transform='rotate('+wheelRotation+'deg)';
+  setTimeout(async()=>{u.points=Number(result.points??u.points);u.spin=today();logPoint(u.id,'جایزه گردونه شانس',prize);makeLocalState();try{await edge('save',{data});}catch(e){console.error('Spin history save failed',e);}if(el('spinResult'))el('spinResult').textContent='تبریک! '+prize+' امتیاز برنده شدی 🎉';wheelBusy=false;renderCustomer();},4100);
+ }catch(e){wheelBusy=false;if(el('spinBtn'))el('spinBtn').disabled=false;toast(e.message||'گردونه فعلاً در دسترس نیست.');}
+};
+window.redeem=async function(i){
+ if(!remoteReady||!session?.access_token)return typeof localRedeem==='function'?localRedeem(i):undefined;
+ const r=data.rewards?.[i],u=typeof user==='function'?user():null;if(!r||!u)return;if(u.points<r.cost)return toast('امتیاز کافی نداری.');
+ if(!confirm('برای درخواست «'+r.name+'» '+r.cost+' امتیاز کسر شود؟'))return;
+ try{const result=await edge('debit',{amount:r.cost});u.points=Number(result.points??(u.points-r.cost));logPoint(u.id,'دریافت جایزه: '+r.name,-r.cost);data.messages=data.messages||[];data.messages.push({id:Date.now(),user:current,text:'درخواست دریافت جایزه: '+r.name,reply:'',readByUser:true,readByAdmin:false});makeLocalState();await edge('save',{data});renderCustomer();toast('امتیاز کسر شد و درخواست جایزه برای مدیریت ثبت شد.');}
+ catch(e){console.error('Reward redemption failed',e);toast(e.message||'ثبت درخواست جایزه انجام نشد.');}
+};
 async function restoreSession(){
 
  try{
