@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="fa" dir="rtl">
@@ -10,105 +8,103 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta name="theme-color" content="#101116">
+<meta name="theme-color" content="#17152b">
 
 <title>Barbersobihz | باشگاه مشتریان</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 
 <style>
 
 :root{
 
- --bg:#101116;
+ --bg:#17152b;
 
- --panel:#191a21;
+ --bg2:#211d3d;
 
- --panel2:#20212a;
+ --panel:#292447;
 
- --gold:#d8b15e;
+ --panel2:#332c53;
 
- --gold2:#f2d18a;
+ --primary:#e94560;
 
- --text:#f7f4ed;
+ --purple:#7655c9;
 
- --muted:#a5a3a0;
+ --gold:#ffd369;
 
- --line:#30313a;
+ --text:#ffffff;
 
- --green:#54c58a;
+ --muted:#aaa5c5;
 
- --red:#e46e6e;
+ --border:rgba(255,255,255,.09);
+
+ --success:#42c99a;
+
+ --danger:#ff647c;
 
  --radius:20px;
 
 }
 
-*{box-sizing:border-box}
+*{
 
-html{scroll-behavior:smooth}
-
-body{
+ box-sizing:border-box;
 
  margin:0;
 
- background:var(--bg);
+ padding:0;
+
+ -webkit-tap-highlight-color:transparent;
+
+}
+
+body{
+
+ background:
+
+ radial-gradient(ellipse at top right,rgba(118,85,201,.18),transparent 40%),
+
+ var(--bg);
 
  color:var(--text);
 
  font-family:Tahoma,Arial,sans-serif;
 
- font-size:14px;
-
  min-height:100vh;
+
+ padding-bottom:90px;
 
 }
 
-button,input,textarea,select{font:inherit}
+button,input,textarea,select{
 
-button{cursor:pointer}
+ font-family:inherit;
 
-button:disabled{opacity:.5;cursor:not-allowed}
+}
 
-a{color:inherit;text-decoration:none}
+button{
 
-.hidden{display:none!important}
+ cursor:pointer;
 
-.muted{color:var(--muted)}
+}
 
-.gold{color:var(--gold)}
-
-.small{font-size:12px}
-
-.center{text-align:center}
-
-.full{width:100%}
-
-#app{
+.app{
 
  width:100%;
 
- max-width:620px;
-
- min-height:100vh;
+ max-width:650px;
 
  margin:auto;
 
- padding-bottom:95px;
+ min-height:100vh;
 
- position:relative;
+ padding:15px;
 
 }
 
 .topbar{
-
- position:sticky;
-
- top:0;
-
- z-index:20;
 
  display:flex;
 
@@ -116,13 +112,7 @@ a{color:inherit;text-decoration:none}
 
  justify-content:space-between;
 
- padding:15px 18px;
-
- background:rgba(16,17,22,.94);
-
- backdrop-filter:blur(15px);
-
- border-bottom:1px solid var(--line);
+ padding:12px 3px 20px;
 
 }
 
@@ -132,135 +122,333 @@ a{color:inherit;text-decoration:none}
 
  align-items:center;
 
- gap:10px;
+ gap:11px;
 
 }
 
-.brand-icon{
+.brand-logo{
 
- width:42px;height:42px;
+ width:45px;
 
- border-radius:14px;
+ height:45px;
 
- display:grid;place-items:center;
+ border-radius:15px;
 
- background:linear-gradient(145deg,#f3d48f,#a8792e);
-
- color:#17130b;
-
- font-size:23px;
-
-}
-
-.brand-name{font-weight:bold;font-size:16px}
-
-.brand-sub{font-size:10px;color:var(--muted);margin-top:4px}
-
-.top-actions{display:flex;gap:8px}
-
-.icon-btn{
-
- width:38px;height:38px;
-
- border:1px solid var(--line);
-
- border-radius:12px;
-
- background:var(--panel);
-
- color:var(--gold);
-
-}
-
-.page{padding:18px}
-
-.page-title{
-
- font-size:21px;
-
- font-weight:bold;
-
- margin:8px 0 6px;
-
-}
-
-.page-subtitle{
-
- color:var(--muted);
-
- font-size:12px;
-
- line-height:1.9;
-
- margin-bottom:20px;
-
-}
-
-.card{
-
- background:linear-gradient(145deg,#20212a,#181920);
-
- border:1px solid var(--line);
-
- border-radius:var(--radius);
-
- padding:17px;
-
- margin-bottom:14px;
-
-}
-
-.card-title{
-
- font-weight:bold;
-
- margin-bottom:13px;
+ background:linear-gradient(135deg,var(--primary),var(--purple));
 
  display:flex;
 
  align-items:center;
 
- justify-content:space-between;
+ justify-content:center;
+
+ font-size:23px;
+
+ box-shadow:0 6px 20px rgba(233,69,96,.25);
 
 }
 
-.hero{
+.brand-name{
 
- padding:23px 20px;
+ font-size:17px;
 
- border-radius:24px;
+ font-weight:900;
 
- background:linear-gradient(125deg,#47351b,#211d18 60%,#17181e);
+}
 
- border:1px solid #6b542d;
+.brand-sub{
+
+ color:var(--muted);
+
+ font-size:10px;
+
+ margin-top:5px;
+
+}
+
+.icon-btn{
+
+ width:42px;
+
+ height:42px;
+
+ border:1px solid var(--border);
+
+ border-radius:14px;
+
+ background:var(--panel);
+
+ color:white;
+
+ font-size:18px;
+
+}
+
+.page{
+
+ display:none;
+
+ animation:fade .25s ease;
+
+}
+
+.page.active{
+
+ display:block;
+
+}
+
+@keyframes fade{
+
+ from{opacity:0;transform:translateY(7px)}
+
+ to{opacity:1;transform:translateY(0)}
+
+}
+
+.section-title{
+
+ font-size:19px;
+
+ font-weight:900;
+
+ margin:12px 0 15px;
+
+}
+
+.section-desc{
+
+ color:var(--muted);
+
+ font-size:12px;
+
+ line-height:2;
+
+ margin-top:-8px;
+
+ margin-bottom:16px;
+
+}
+
+.card{
+
+ background:linear-gradient(145deg,var(--panel),var(--bg2));
+
+ border:1px solid var(--border);
+
+ border-radius:var(--radius);
+
+ padding:17px;
+
+ margin-bottom:15px;
+
+ box-shadow:0 8px 25px rgba(0,0,0,.13);
+
+}
+
+.vip-card{
 
  position:relative;
 
  overflow:hidden;
 
- margin-bottom:17px;
+ min-height:195px;
+
+ padding:21px;
+
+ border:1px solid rgba(255,211,105,.35);
+
+ border-radius:23px;
+
+ background:
+
+ radial-gradient(circle at 90% 10%,rgba(255,211,105,.25),transparent 35%),
+
+ linear-gradient(125deg,#33234f,#4a285e 55%,#202040);
+
+ box-shadow:0 12px 30px rgba(0,0,0,.25);
 
 }
 
-.hero:after{
+.vip-card:after{
 
- content:"✂";
+ content:"";
 
  position:absolute;
 
- left:15px;top:8px;
+ width:180px;
 
- font-size:90px;
+ height:180px;
 
- opacity:.09;
+ border:1px solid rgba(255,211,105,.12);
 
- transform:rotate(-25deg);
+ border-radius:50%;
+
+ left:-65px;
+
+ bottom:-110px;
+
+ box-shadow:0 0 0 18px rgba(255,211,105,.025),
+
+ 0 0 0 38px rgba(255,211,105,.025);
 
 }
 
-.hero h2{margin:0 0 9px;font-size:21px;color:var(--gold2)}
+.vip-top{
 
-.hero p{margin:0;color:#e5d7bd;font-size:12px;line-height:2}
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+}
+
+.vip-label{
+
+ color:var(--gold);
+
+ font-size:11px;
+
+ letter-spacing:2px;
+
+ font-weight:bold;
+
+}
+
+.vip-symbol{
+
+ font-size:25px;
+
+}
+
+.vip-name{
+
+ font-size:20px;
+
+ font-weight:900;
+
+ margin-top:24px;
+
+}
+
+.vip-code{
+
+ color:#e7d9f7;
+
+ font-size:11px;
+
+ margin-top:9px;
+
+ direction:ltr;
+
+ text-align:right;
+
+}
+
+.vip-bottom{
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:end;
+
+ margin-top:22px;
+
+ position:relative;
+
+ z-index:1;
+
+}
+
+.vip-points{
+
+ color:var(--gold);
+
+ font-size:23px;
+
+ font-weight:900;
+
+}
+
+.vip-caption{
+
+ color:#d5c9e8;
+
+ font-size:10px;
+
+ margin-top:5px;
+
+}
+
+.qr-mini{
+
+ width:58px;
+
+ height:58px;
+
+ background:white;
+
+ border-radius:9px;
+
+ padding:4px;
+
+}
+
+.stats-grid{
+
+ display:grid;
+
+ grid-template-columns:repeat(3,1fr);
+
+ gap:10px;
+
+ margin:15px 0;
+
+}
+
+.stat-box{
+
+ background:var(--panel);
+
+ border:1px solid var(--border);
+
+ border-radius:17px;
+
+ padding:14px 8px;
+
+ text-align:center;
+
+}
+
+.stat-icon{
+
+ font-size:21px;
+
+ margin-bottom:8px;
+
+}
+
+.stat-number{
+
+ font-size:17px;
+
+ font-weight:900;
+
+ color:var(--gold);
+
+}
+
+.stat-label{
+
+ color:var(--muted);
+
+ font-size:10px;
+
+ margin-top:6px;
+
+}
 
 .btn{
 
@@ -270,27 +458,29 @@ a{color:inherit;text-decoration:none}
 
  padding:13px 17px;
 
+ color:white;
+
+ font-size:13px;
+
  font-weight:bold;
 
- transition:.2s;
+ background:linear-gradient(135deg,var(--primary),#c72f59);
+
+ width:100%;
+
+}
+
+.btn-purple{
+
+ background:linear-gradient(135deg,var(--purple),#5638a7);
 
 }
 
 .btn-gold{
 
- background:linear-gradient(135deg,#f0d18b,#bd8d3c);
+ background:linear-gradient(135deg,#ffd369,#d99c36);
 
- color:#21190d;
-
-}
-
-.btn-dark{
-
- background:var(--panel2);
-
- color:var(--text);
-
- border:1px solid var(--line);
+ color:#30213c;
 
 }
 
@@ -298,225 +488,67 @@ a{color:inherit;text-decoration:none}
 
  background:transparent;
 
- color:var(--gold);
-
- border:1px solid var(--gold);
-
-}
-
-.btn-danger{
-
- background:#572c30;
-
- color:#ffb6b6;
-
-}
-
-.btn:active{transform:scale(.97)}
-
-.input-group{margin-bottom:14px}
-
-.input-group label{
-
- display:block;
-
- color:var(--muted);
-
- font-size:12px;
-
- margin-bottom:8px;
-
-}
-
-.field{
-
- width:100%;
-
- padding:14px;
-
- border-radius:13px;
-
- border:1px solid var(--line);
-
- outline:none;
-
- background:#111218;
+ border:1px solid var(--border);
 
  color:var(--text);
 
 }
 
-.field:focus{border-color:var(--gold)}
+.btn-small{
 
-.field::placeholder{color:#777}
+ width:auto;
 
-textarea.field{resize:vertical;min-height:90px}
-
-.grid-2{
-
- display:grid;
-
- grid-template-columns:repeat(2,minmax(0,1fr));
-
- gap:11px;
-
-}
-
-.stat{
-
- background:#171820;
-
- border:1px solid var(--line);
-
- border-radius:16px;
-
- padding:14px 10px;
-
- text-align:center;
-
-}
-
-.stat strong{
-
- display:block;
-
- color:var(--gold);
-
- font-size:21px;
-
- margin-bottom:7px;
-
-}
-
-.stat span{font-size:11px;color:var(--muted)}
-
-.service-row,.history-row,.message-row{
-
- display:flex;
-
- justify-content:space-between;
-
- align-items:center;
-
- gap:10px;
-
- padding:13px 0;
-
- border-bottom:1px solid var(--line);
-
-}
-
-.service-row:last-child,.history-row:last-child,.message-row:last-child{
-
- border-bottom:0;
-
-}
-
-.service-price{color:var(--gold);font-weight:bold;white-space:nowrap}
-
-.member-card{
-
- background:linear-gradient(130deg,#d9b66e,#8e652e);
-
- color:#21180c;
-
- border-radius:22px;
-
- padding:20px;
-
- margin-bottom:17px;
-
- position:relative;
-
- overflow:hidden;
-
-}
-
-.member-card:after{
-
- content:"";
-
- position:absolute;
-
- width:190px;height:190px;
-
- border:1px solid rgba(255,255,255,.2);
-
- border-radius:50%;
-
- left:-65px;top:-85px;
-
- box-shadow:0 0 0 20px rgba(255,255,255,.04),0 0 0 40px rgba(255,255,255,.03);
-
-}
-
-.member-card-top{
-
- display:flex;
-
- justify-content:space-between;
-
- align-items:center;
-
- position:relative;
-
- z-index:1;
-
-}
-
-.member-card-title{font-weight:bold;font-size:15px}
-
-.member-card-number{
-
- font-size:20px;
-
- font-weight:bold;
-
- letter-spacing:2px;
-
- margin:24px 0 18px;
-
- position:relative;
-
- z-index:1;
-
-}
-
-.member-card-bottom{
-
- display:flex;
-
- justify-content:space-between;
-
- gap:10px;
+ padding:9px 13px;
 
  font-size:11px;
 
- position:relative;
-
- z-index:1;
-
 }
 
-#qrCode{
+.input{
 
- background:white;
+ width:100%;
 
- padding:9px;
+ background:#1b1932;
+
+ color:white;
+
+ border:1px solid var(--border);
 
  border-radius:12px;
 
- width:max-content;
+ padding:13px;
 
- min-height:90px;
+ outline:none;
 
- display:grid;
+ font-size:13px;
 
- place-items:center;
+ margin:7px 0 13px;
 
 }
 
-#qrCode img,#qrCode canvas{max-width:100%}
+.input:focus{
+
+ border-color:var(--purple);
+
+}
+
+.input::placeholder{
+
+ color:#77728f;
+
+}
+
+.field-label{
+
+ display:block;
+
+ color:#d7d1ed;
+
+ font-size:12px;
+
+ margin-top:8px;
+
+}
 
 .bottom-nav{
 
@@ -524,27 +556,35 @@ textarea.field{resize:vertical;min-height:90px}
 
  bottom:0;
 
- left:50%;
+ left:0;
 
- transform:translateX(-50%);
+ right:0;
+
+ z-index:100;
+
+ background:rgba(29,26,51,.96);
+
+ backdrop-filter:blur(15px);
+
+ border-top:1px solid var(--border);
+
+ display:flex;
+
+ justify-content:center;
+
+ padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+
+}
+
+.nav-inner{
 
  width:100%;
 
- max-width:620px;
-
- z-index:30;
+ max-width:650px;
 
  display:grid;
 
  grid-template-columns:repeat(5,1fr);
-
- background:rgba(24,25,32,.97);
-
- border-top:1px solid var(--line);
-
- padding:9px 5px calc(9px + env(safe-area-inset-bottom));
-
- backdrop-filter:blur(15px);
 
 }
 
@@ -566,163 +606,39 @@ textarea.field{resize:vertical;min-height:90px}
 
  font-size:10px;
 
- padding:5px 1px;
+ padding:5px 2px;
 
 }
 
-.nav-item .nav-icon{font-size:20px}
+.nav-item span:first-child{
 
-.nav-item.active{color:var(--gold)}
-
-.tabs-content{min-height:55vh}
-
-.gallery-grid{
-
- display:grid;
-
- grid-template-columns:repeat(2,minmax(0,1fr));
-
- gap:10px;
+ font-size:20px;
 
 }
 
-.gallery-item{
-
- border-radius:14px;
-
- overflow:hidden;
-
- background:var(--panel2);
-
- border:1px solid var(--line);
-
-}
-
-.gallery-item img,.gallery-item video{
-
- width:100%;
-
- aspect-ratio:1/1;
-
- object-fit:cover;
-
- display:block;
-
-}
-
-.gallery-caption{padding:9px;font-size:11px}
-
-.avatar-box{
-
- width:150px;height:150px;
-
- margin:15px auto;
-
- border-radius:50%;
-
- display:grid;place-items:center;
-
- background:radial-gradient(circle,#51432b,#242029 70%);
-
- border:2px solid var(--gold);
-
- font-size:75px;
-
-}
-
-.progress{
-
- height:9px;
-
- background:#30313a;
-
- border-radius:20px;
-
- overflow:hidden;
-
-}
-
-.progress span{
-
- display:block;
-
- height:100%;
-
- background:linear-gradient(90deg,#bd8d3c,#f4d895);
-
- border-radius:20px;
-
-}
-
-.toast{
-
- position:fixed;
-
- bottom:105px;
-
- left:50%;
-
- transform:translateX(-50%);
-
- z-index:100;
-
- background:#292a32;
-
- border:1px solid var(--gold);
-
- color:white;
-
- border-radius:13px;
-
- padding:12px 18px;
-
- max-width:90%;
-
- text-align:center;
-
- box-shadow:0 8px 30px #0008;
-
-}
-
-.loading{
-
- padding:35px;
-
- text-align:center;
+.nav-item.active{
 
  color:var(--gold);
 
 }
 
-.auth-wrap{
+.nav-item.active span:first-child{
 
- min-height:80vh;
-
- display:flex;
-
- align-items:center;
-
- justify-content:center;
-
- padding:20px;
+ transform:translateY(-2px);
 
 }
 
-.auth-box{
-
- width:100%;
-
- max-width:420px;
-
-}
-
-.auth-logo{
+.empty-state{
 
  text-align:center;
 
- font-size:55px;
+ color:var(--muted);
 
- margin-bottom:10px;
+ padding:30px 15px;
+
+ font-size:12px;
+
+ line-height:2.2;
 
 }
 
@@ -730,85 +646,57 @@ textarea.field{resize:vertical;min-height:90px}
 
  display:inline-block;
 
- padding:6px 10px;
-
  border-radius:30px;
 
- background:#42351f;
+ padding:5px 10px;
 
- color:var(--gold2);
+ background:rgba(118,85,201,.2);
+
+ color:#c9b8ff;
 
  font-size:10px;
 
 }
 
-.empty{
+.divider{
 
- text-align:center;
+ height:1px;
 
- padding:28px 12px;
+ background:var(--border);
 
- color:var(--muted);
-
- line-height:2;
+ margin:14px 0;
 
 }
 
-.modal{
-
- position:fixed;
-
- inset:0;
-
- z-index:80;
-
- background:#000b;
+.row{
 
  display:flex;
 
  align-items:center;
-
- justify-content:center;
-
- padding:18px;
-
-}
-
-.modal-box{
-
- width:100%;
-
- max-width:440px;
-
- max-height:85vh;
-
- overflow:auto;
-
- background:var(--panel);
-
- border:1px solid var(--line);
-
- border-radius:20px;
-
- padding:19px;
-
-}
-
-.modal-head{
-
- display:flex;
 
  justify-content:space-between;
 
- align-items:center;
-
- margin-bottom:16px;
+ gap:10px;
 
 }
 
-@media(min-width:500px){
+.hidden{
 
- .page{padding:22px}
+ display:none!important;
+
+}
+
+@media(max-width:380px){
+
+ .app{padding:11px}
+
+ .vip-card{padding:17px}
+
+ .stats-grid{gap:7px}
+
+ .stat-box{padding:12px 5px}
+
+ .nav-item{font-size:9px}
 
 }
 
@@ -818,405 +706,391 @@ textarea.field{resize:vertical;min-height:90px}
 
 <body>
 
-<div id="app">
+<div class="app">
 
 <header class="topbar">
 
  <div class="brand">
 
-  <div class="brand-icon">✂</div>
+  <div class="brand-logo">✂️</div>
 
   <div>
 
    <div class="brand-name">Barbersobihz</div>
 
-   <div class="brand-sub">CUSTOMER CLUB</div>
+   <div class="brand-sub">باشگاه اختصاصی مشتریان</div>
 
   </div>
 
  </div>
 
- <div class="top-actions">
-
-  <button class="icon-btn" id="notificationBtn" aria-label="اعلان‌ها">♧</button>
-
-  <button class="icon-btn" id="menuBtn" aria-label="منو">⋮</button>
-
- </div>
+ <button class="icon-btn" onclick="showPage('profile')">👤</button>
 
 </header>
 
-<main id="appContent">
+<main id="mainContent">
 
- <div class="loading">در حال آماده‌سازی باشگاه مشتریان...</div>
+<section id="page-home" class="page active">
+
+ <div class="section-title">خوش اومدی 👋</div>
+
+ <p class="section-desc">به باشگاه مشتریان Barbersobihz خوش اومدی.</p>
+
+ <div class="vip-card">
+
+  <div class="vip-top">
+
+   <div class="vip-label">VIP MEMBERSHIP</div>
+
+   <div class="vip-symbol">♛</div>
+
+  </div>
+
+  <div class="vip-name" id="homeMemberName">عضو باشگاه</div>
+
+  <div class="vip-code" id="homeMemberCode">BHZ-000000</div>
+
+  <div class="vip-bottom">
+
+   <div>
+
+    <div class="vip-points" id="homePoints">۰</div>
+
+    <div class="vip-caption">امتیازهای شما</div>
+
+   </div>
+
+   <canvas id="homeQR" class="qr-mini" width="100" height="100"></canvas>
+
+  </div>
+
+ </div>
+
+ <div class="stats-grid">
+
+  <div class="stat-box">
+
+   <div class="stat-icon">⭐</div>
+
+   <div class="stat-number" id="homeVisits">۰</div>
+
+   <div class="stat-label">تعداد مراجعه</div>
+
+  </div>
+
+  <div class="stat-box">
+
+   <div class="stat-icon">🎁</div>
+
+   <div class="stat-number" id="homeRewards">۰</div>
+
+   <div class="stat-label">جوایز قابل دریافت</div>
+
+  </div>
+
+  <div class="stat-box">
+
+   <div class="stat-icon">👑</div>
+
+   <div class="stat-number" id="homeLevel">عادی</div>
+
+   <div class="stat-label">سطح عضویت</div>
+
+  </div>
+
+ </div>
+
+ <div class="section-title">دسترسی سریع</div>
+
+ <div class="card">
+
+  <div class="row">
+
+   <div>
+
+    <b>📅 رزرو نوبت</b>
+
+    <p class="section-desc" style="margin:6px 0 0">نوبت اصلاح خودت رو ثبت کن.</p>
+
+   </div>
+
+   <button class="btn btn-small" onclick="showPage('booking')">رزرو</button>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="row">
+
+   <div>
+
+    <b>🎁 جوایز و امتیازها</b>
+
+    <p class="section-desc" style="margin:6px 0 0">امتیاز جمع کن و جایزه بگیر.</p>
+
+   </div>
+
+   <button class="btn btn-purple btn-small" onclick="showPage('rewards')">مشاهده</button>
+
+  </div>
+
+ </div>
+
+</section>
+
+<section id="page-card" class="page">
+
+ <div class="section-title">کارت عضویت من 💳</div>
+
+ <p class="section-desc">کارت اختصاصی و QR مخصوص خودت.</p>
+
+ <div id="memberCardArea"></div>
+
+</section>
+
+<section id="page-booking" class="page">
+
+ <div class="section-title">رزرو نوبت 📅</div>
+
+ <p class="section-desc">درخواست نوبت خودت رو ثبت کن.</p>
+
+ <div id="bookingArea"></div>
+
+</section>
+
+<section id="page-gallery" class="page">
+
+ <div class="section-title">گالری نمونه کارها 📸</div>
+
+ <p class="section-desc">جدیدترین نمونه‌کارهای آرایشگاه.</p>
+
+ <div id="galleryArea"></div>
+
+</section>
+
+<section id="page-profile" class="page">
+
+ <div class="section-title">پروفایل من 👤</div>
+
+ <div id="profileArea"></div>
+
+</section>
+
+<section id="page-rewards" class="page">
+
+ <div class="section-title">جوایز و امتیازها 🎁</div>
+
+ <div id="rewardsArea"></div>
+
+</section>
+
+<section id="page-more" class="page">
+
+ <div class="section-title">امکانات بیشتر ✨</div>
+
+ <div id="moreArea"></div>
+
+</section>
+
+<section id="page-admin" class="page">
+
+ <div class="section-title">پنل مدیریت 👑</div>
+
+ <div id="adminArea"></div>
+
+</section>
 
 </main>
 
-<nav class="bottom-nav hidden" id="bottomNav">
-
- <button class="nav-item active" data-page="home">
-
-  <span class="nav-icon">⌂</span>
-
-  <span>خانه</span>
-
- </button>
-
- <button class="nav-item" data-page="card">
-
-  <span class="nav-icon">▣</span>
-
-  <span>کارت من</span>
-
- </button>
-
- <button class="nav-item" data-page="booking">
-
-  <span class="nav-icon">▦</span>
-
-  <span>رزرو نوبت</span>
-
- </button>
-
- <button class="nav-item" data-page="rewards">
-
-  <span class="nav-icon">♕</span>
-
-  <span>جوایز</span>
-
- </button>
-
- <button class="nav-item" data-page="profile">
-
-  <span class="nav-icon">◉</span>
-
-  <span>پروفایل</span>
-
- </button>
-
-</nav>
-
 </div>
 
-<div id="toastArea"></div>
+<nav class="bottom-nav">
 
-<div id="modalArea"></div>
+ <div class="nav-inner">
 
-</body>
+  <button class="nav-item active" onclick="showPage('home',this)">
 
-</html><script>
+   <span>🏠</span><span>خانه</span>
 
-/* SKY — اتصال، ورود و ثبت‌نام */
+  </button>
 
-const SUPABASE_URL = 'https://ujqhacwwyngywvnzzzci.supabase.co';
+  <button class="nav-item" onclick="showPage('card',this)">
 
-const SUPABASE_KEY = 'sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
+   <span>💳</span><span>کارت من</span>
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  </button>
 
-let currentUser = null;
+  <button class="nav-item" onclick="showPage('booking',this)">
 
-let currentPage = 'home';
+   <span>📅</span><span>رزرو</span>
 
-let clubProfile = null;
+  </button>
 
-let clubServices = [];
+  <button class="nav-item" onclick="showPage('gallery',this)">
 
-let clubGallery = [];
+   <span>📸</span><span>گالری</span>
 
-let clubMessages = [];
+  </button>
 
-let clubNews = [];
+  <button class="nav-item" onclick="showPage('more',this)">
 
-let isAdmin = false;
+   <span>✨</span><span>بیشتر</span>
 
-let isLoading = false;
+  </button>
 
-const DEFAULT_SERVICES = [
+ </div>
 
- {name:'اصلاح مو',price:500000},
+</nav><script>
 
- {name:'اصلاح و فید',price:550000},
+/* تنظیمات اتصال */
 
- {name:'اصلاح مو و ریش',price:600000}
+const SUPABASE_URL='https://ujqhacwwyngywvnzzzci.supabase.co';
 
-];
+const SUPABASE_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 
-const $ = id => document.getElementById(id);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser=null;
+
+let clubProfile=null;
+
+let clubServices=[];
+
+let clubGallery=[];
+
+let clubMessages=[];
+
+let clubNews=[];
+
+let clubBookings=[];
+
+let isAdmin=false;
+
+const $=id=>document.getElementById(id);
+
+function faNumber(value){
+
+ return Number(value||0).toLocaleString('fa-IR');
+
+}
 
 function escapeHTML(value){
 
- return String(value ?? '').replace(/[&<>"']/g,char=>({
+ return String(value??'').replace(/[&<>"']/g,char=>({
 
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  '&':'&amp;',
+
+  '<':'&lt;',
+
+  '>':'&gt;',
+
+  '"':'&quot;',
+
+  "'":'&#39;'
 
  }[char]));
 
 }
 
-function money(value){
-
- const number = Number(String(value ?? 0).replace(/[^\d.-]/g,''));
-
- return (Number.isFinite(number)?number:0).toLocaleString('fa-IR')+' تومان';
-
-}
-
-function toast(message){
-
- const area=$('toastArea');
-
- if(!area)return;
-
- area.innerHTML='<div class="toast">'+escapeHTML(message)+'</div>';
-
- clearTimeout(window.clubToastTimer);
-
- window.clubToastTimer=setTimeout(()=>area.innerHTML='',3000);
-
-}
-
-function showLoading(message='لطفاً صبر کنید...'){
-
- const content=$('appContent');
-
- if(content)content.innerHTML='<div class="loading">'+escapeHTML(message)+'</div>';
-
-}
-
-function formatDate(value){
-
- if(!value)return '—';
-
- const date=new Date(value);
-
- if(Number.isNaN(date.getTime()))return '—';
-
- return new Intl.DateTimeFormat('fa-IR',{
-
-  year:'numeric',month:'long',day:'numeric'
-
- }).format(date);
-
-}
-
-function formatDateTime(value){
-
- if(!value)return '—';
-
- const date=new Date(value);
-
- if(Number.isNaN(date.getTime()))return '—';
-
- return new Intl.DateTimeFormat('fa-IR',{
-
-  year:'numeric',month:'long',day:'numeric',
-
-  hour:'2-digit',minute:'2-digit'
-
- }).format(date);
-
-}
-
 function makeMemberCode(id){
 
- const clean=String(id||'').replace(/-/g,'').slice(0,8).toUpperCase();
-
- return 'BS-'+(clean||Math.random().toString(36).slice(2,10).toUpperCase());
+ return 'BHZ-'+String(id).replace(/-/g,'').slice(0,8).toUpperCase();
 
 }
 
-function showAuth(){
+function notify(message){
 
- $('bottomNav')?.classList.add('hidden');
+ let old=$('clubToast');
 
- $('appContent').innerHTML=`
+ if(old) old.remove();
 
- <div class="auth-wrap">
+ const toast=document.createElement('div');
 
-  <div class="auth-box">
+ toast.id='clubToast';
 
-   <div class="auth-logo">✂️</div>
+ toast.textContent=message;
 
-   <div class="center">
+ toast.style.cssText=
 
-    <h2 class="gold">باشگاه مشتریان</h2>
+ 'position:fixed;bottom:100px;left:50%;transform:translateX(-50%);'+
 
-    <p class="muted">به خانواده Barbersobihz خوش آمدی</p>
+ 'background:#332c53;color:white;padding:13px 20px;border-radius:13px;'+
 
-   </div>
+ 'z-index:9999;font-size:12px;border:1px solid rgba(255,255,255,.15);'+
 
-   <div class="card">
+ 'max-width:90%;text-align:center;box-shadow:0 8px 25px #0005';
 
-    <div class="grid-2" style="margin-bottom:18px">
+ document.body.appendChild(toast);
 
-     <button class="btn btn-gold" id="loginTab">ورود</button>
-
-     <button class="btn btn-dark" id="registerTab">عضویت جدید</button>
-
-    </div>
-
-    <div id="authFields"></div>
-
-   </div>
-
-   <p class="center muted small">Barbersobihz Customer Club</p>
-
-  </div>
-
- </div>`;
-
- $('loginTab').onclick=()=>renderAuthFields('login');
-
- $('registerTab').onclick=()=>renderAuthFields('register');
-
- renderAuthFields('login');
+ setTimeout(()=>toast.remove(),3000);
 
 }
 
-function renderAuthFields(mode){
+function showPage(name,button){
 
- const box=$('authFields');
+ document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
 
- if(!box)return;
+ const target=$('page-'+name);
 
- $('loginTab').className=mode==='login'?'btn btn-gold':'btn btn-dark';
+ if(target) target.classList.add('active');
 
- $('registerTab').className=mode==='register'?'btn btn-gold':'btn btn-dark';
+ document.querySelectorAll('.nav-item').forEach(item=>item.classList.remove('active'));
 
- if(mode==='login'){
+ if(button) button.classList.add('active');
 
-  box.innerHTML=`
+ if(name==='card') renderMemberCard();
 
-   <div class="input-group">
+ if(name==='profile') renderProfile();
 
-    <label>شماره موبایل یا ایمیل</label>
+ if(name==='booking') renderBooking();
 
-    <input class="field" id="authEmail" type="text" placeholder="اطلاعات ورود">
+ if(name==='gallery') renderGallery();
 
-   </div>
+ if(name==='rewards') renderRewards();
 
-   <div class="input-group">
+ if(name==='more') renderMore();
 
-    <label>رمز عبور</label>
-
-    <input class="field" id="authPassword" type="password" placeholder="رمز عبور">
-
-   </div>
-
-   <button class="btn btn-gold full" id="authSubmit">ورود به حساب</button>
-
-   <p class="center muted small">اگر هنوز عضو نیستی، گزینه عضویت جدید رو بزن.</p>`;
-
-  $('authSubmit').onclick=login;
-
- }else{
-
-  box.innerHTML=`
-
-   <div class="input-group">
-
-    <label>نام و نام خانوادگی</label>
-
-    <input class="field" id="authName" placeholder="نام شما">
-
-   </div>
-
-   <div class="input-group">
-
-    <label>شماره موبایل یا ایمیل</label>
-
-    <input class="field" id="authEmail" type="text" placeholder="مثلاً شماره موبایل">
-
-   </div>
-
-   <div class="input-group">
-
-    <label>رمز عبور</label>
-
-    <input class="field" id="authPassword" type="password" placeholder="حداقل ۶ کاراکتر">
-
-   </div>
-
-   <button class="btn btn-gold full" id="authSubmit">ساخت حساب کاربری</button>
-
-   <p class="center muted small">با عضویت، کارت مشتری اختصاصی خودت رو دریافت می‌کنی.</p>`;
-
-  $('authSubmit').onclick=register;
-
- }
+ if(name==='admin') renderAdmin();
 
 }
 
-function normalizeEmail(value){
+function renderQR(canvasId,value){
 
- const text=String(value||'').trim().toLowerCase();
+ const canvas=$(canvasId);
 
- if(text.includes('@'))return text;
+ if(!canvas||!value||!window.QRCode) return;
 
- const digits=text.replace(/\D/g,'');
+ QRCode.toCanvas(canvas,String(value),{
 
- return digits ? digits+'@barbersobihz.local' : '';
+  width:100,
 
-}
+  margin:1,
 
-async function login(){
+  color:{dark:'#17152b',light:'#ffffff'}
 
- const email=normalizeEmail($('authEmail')?.value);
+ },error=>{
 
- const password=$('authPassword')?.value||'';
+  if(error) console.error('QR error:',error);
 
- if(!email||!password){
-
-  toast('اطلاعات ورود رو کامل کن');
-
-  return;
-
- }
-
- const button=$('authSubmit');
-
- button.disabled=true;
-
- button.textContent='در حال ورود...';
-
- try{
-
-  const {data,error}=await db.auth.signInWithPassword({
-
-   email,password
-
-  });
-
-  if(error)throw error;
-
-  await loadClub();
-
- }catch(error){
-
-  toast(error.message||'ورود انجام نشد');
-
-  button.disabled=false;
-
-  button.textContent='ورود به حساب';
-
- }
+ });
 
 }
 
-async function register(){
+/* ورود و ثبت نام */
+
+async function signUp(){
 
  const name=$('authName')?.value.trim();
 
- const rawEmail=$('authEmail')?.value.trim();
+ const phone=$('authPhone')?.value.trim();
 
- const email=normalizeEmail(rawEmail);
+ const email=$('authEmail')?.value.trim();
 
- const password=$('authPassword')?.value||'';
+ const password=$('authPassword')?.value;
 
  if(!name||!email||!password){
 
-  toast('همه اطلاعات رو وارد کن');
+  notify('نام، ایمیل و رمز عبور رو وارد کن');
 
   return;
 
@@ -1224,23 +1098,23 @@ async function register(){
 
  if(password.length<6){
 
-  toast('رمز عبور باید حداقل ۶ کاراکتر باشه');
+  notify('رمز عبور باید حداقل ۶ کاراکتر باشه');
 
   return;
 
  }
 
- const button=$('authSubmit');
+ const button=$('signupButton');
 
- button.disabled=true;
-
- button.textContent='در حال ساخت حساب...';
+ if(button) button.disabled=true;
 
  try{
 
   const {data,error}=await db.auth.signUp({
 
-   email,password,
+   email,
+
+   password,
 
    options:{
 
@@ -1248,7 +1122,7 @@ async function register(){
 
      full_name:name,
 
-     phone:rawEmail
+     phone:phone||''
 
     }
 
@@ -1256,39 +1130,101 @@ async function register(){
 
   });
 
-  if(error)throw error;
+  if(error) throw error;
 
-  if(!data.session){
+  if(data.user){
 
-   toast('حساب ساخته شد؛ تأیید ایمیل در تنظیمات پروژه بررسی شود.');
+   if(data.session){
 
-   button.disabled=false;
+    currentUser=data.user;
 
-   button.textContent='ساخت حساب کاربری';
+    await loadClub();
 
-   return;
+    notify('ثبت نام با موفقیت انجام شد');
+
+   }else{
+
+    notify('ثبت نام انجام شد؛ ایمیلت رو برای تأیید بررسی کن');
+
+   }
 
   }
 
-  await loadClub();
-
  }catch(error){
 
-  toast(error.message||'ثبت‌نام انجام نشد');
+  console.error(error);
 
-  button.disabled=false;
+  notify('خطا در ثبت نام: '+error.message);
 
-  button.textContent='ساخت حساب کاربری';
+ }finally{
+
+  if(button) button.disabled=false;
 
  }
 
 }
 
-async function logout(){
+async function signIn(){
 
- if(!confirm('از حساب کاربری خارج می‌شی؟'))return;
+ const email=$('authEmail')?.value.trim();
 
- await db.auth.signOut();
+ const password=$('authPassword')?.value;
+
+ if(!email||!password){
+
+  notify('ایمیل و رمز عبور رو وارد کن');
+
+  return;
+
+ }
+
+ const button=$('loginButton');
+
+ if(button) button.disabled=true;
+
+ try{
+
+  const {data,error}=await db.auth.signInWithPassword({
+
+   email,
+
+   password
+
+  });
+
+  if(error) throw error;
+
+  currentUser=data.user;
+
+  await loadClub();
+
+  notify('خوش اومدی 🌹');
+
+ }catch(error){
+
+  console.error(error);
+
+  notify('ورود ناموفق بود: '+error.message);
+
+ }finally{
+
+  if(button) button.disabled=false;
+
+ }
+
+}
+
+async function signOut(){
+
+ const {error}=await db.auth.signOut();
+
+ if(error){
+
+  notify('خروج ناموفق بود');
+
+  return;
+
+ }
 
  currentUser=null;
 
@@ -1298,33 +1234,113 @@ async function logout(){
 
  showAuth();
 
- toast('از حساب خارج شدی');
+ notify('از حساب خارج شدی');
 
 }
 
+function showAuth(){
+
+ const main=$('mainContent');
+
+ if(!main) return;
+
+ main.innerHTML=`
+
+ <section class="page active">
+
+  <div class="section-title">ورود به باشگاه 👑</div>
+
+  <p class="section-desc">برای استفاده از امکانات باشگاه وارد حساب خودت شو.</p>
+
+  <div class="card">
+
+   <label class="field-label">نام و نام خانوادگی (فقط برای ثبت نام)</label>
+
+   <input class="input" id="authName" placeholder="نام شما">
+
+   <label class="field-label">شماره موبایل</label>
+
+   <input class="input" id="authPhone" type="tel" placeholder="09xxxxxxxxx">
+
+   <label class="field-label">ایمیل</label>
+
+   <input class="input" id="authEmail" type="email" placeholder="example@email.com" dir="ltr">
+
+   <label class="field-label">رمز عبور</label>
+
+   <input class="input" id="authPassword" type="password" placeholder="حداقل ۶ کاراکتر">
+
+   <button class="btn" id="loginButton" onclick="signIn()">ورود به حساب</button>
+
+   <div style="height:10px"></div>
+
+   <button class="btn btn-purple" id="signupButton" onclick="signUp()">ساخت حساب جدید</button>
+
+  </div>
+
+  <div class="card" style="text-align:center">
+
+   <p style="font-size:12px;color:var(--muted);line-height:2">
+
+    با عضویت در باشگاه می‌تونی امتیاز جمع کنی، نوبت رزرو کنی و از جوایز استفاده کنی.
+
+   </p>
+
+  </div>
+
+ </section>`;
+
+ document.querySelectorAll('.nav-item').forEach(item=>item.classList.remove('active'));
+
+}
+
+async function checkAdmin(){
+
+ if(!currentUser) return false;
+
+ try{
+
+  const {data,error}=await db
+
+   .from('admin_users')
+
+   .select('id')
+
+   .eq('user_id',currentUser.id)
+
+   .maybeSingle();
+
+  if(error){
+
+   console.warn('Admin check:',error.message);
+
+   return false;
+
+  }
+
+  return !!data;
+
+ }catch(error){
+
+  console.error(error);
+
+  return false;
+
+ }
+
+}
+
+/* دریافت اطلاعات عضو */
+
 async function loadClub(){
 
- showLoading('در حال دریافت اطلاعات حساب...');
-
- const {data:{user},error:authError}=await db.auth.getUser();
-
- if(authError||!user){
-
-  currentUser=null;
+ if(!currentUser){
 
   showAuth();
 
   return;
 
  }
-
- currentUser={
-
-  ...user,
-
-  auth_id:user.id
-
- };
 
  try{
 
@@ -1334,23 +1350,29 @@ async function loadClub(){
 
    .select('*')
 
-   .eq('auth_id',user.id)
+   .eq('auth_id',currentUser.id)
 
    .maybeSingle();
 
-  if(error)throw error;
+  if(error) throw error;
 
-  if(!data){
+  if(data){
+
+   clubProfile=data;
+
+  }else{
 
    const profile={
 
-    auth_id:user.id,
+    user_id:currentUser.id,
 
-    full_name:user.user_metadata?.full_name||'عضو جدید',
+    auth_id:currentUser.id,
 
-    phone:user.user_metadata?.phone||'',
+    full_name:currentUser.user_metadata?.full_name||'عضو جدید',
 
-    member_code:makeMemberCode(user.id),
+    phone:currentUser.user_metadata?.phone||'',
+
+    member_code:makeMemberCode(currentUser.id),
 
     points:0,
 
@@ -1370,209 +1392,163 @@ async function loadClub(){
 
     .single();
 
-   if(result.error)throw result.error;
+   if(result.error) throw result.error;
 
    clubProfile=result.data;
 
-  }else{
-
-   clubProfile=data;
-
   }
 
-  await Promise.all([
+  isAdmin=await checkAdmin();
 
-   loadServices(),
+  await loadClubData();
 
-   loadGallery(),
+  updateHome();
 
-   loadMessages(),
+  showPage('home');
 
-   loadNews(),
+  if(isAdmin){
 
-   checkAdmin()
+   const nav=$('adminNav');
 
-  ]);
-
-  $('bottomNav').classList.remove('hidden');
-
-  renderPage('home');
-
- }catch(error){
-
-  console.error(error);
-
-  $('appContent').innerHTML=`
-
-   <div class="page">
-
-    <div class="card center">
-
-     <h3 class="gold">مشکل در دریافت اطلاعات</h3>
-
-     <p class="muted">${escapeHTML(error.message||'خطای نامشخص')}</p>
-
-     <button class="btn btn-gold full" onclick="loadClub()">تلاش دوباره</button>
-
-    </div>
-
-   </div>`;
-
- }
-
-}
-
-async function loadServices(){
-
- try{
-
-  const {data,error}=await db
-
-   .from('club_services')
-
-   .select('*')
-
-   .order('created_at',{ascending:true});
-
-  if(error)throw error;
-
-  clubServices=data?.length?data:DEFAULT_SERVICES;
-
- }catch(error){
-
-  console.warn('Services:',error.message);
-
-  clubServices=DEFAULT_SERVICES;
-
- }
-
-}
-
-async function loadGallery(){
-
- try{
-
-  const {data,error}=await db
-
-   .from('club_gallery')
-
-   .select('*')
-
-   .order('created_at',{ascending:false});
-
-  if(error)throw error;
-
-  clubGallery=data||[];
-
- }catch(error){
-
-  console.warn('Gallery:',error.message);
-
-  clubGallery=[];
-
- }
-
-}
-
-async function loadMessages(){
-
- try{
-
-  const {data,error}=await db
-
-   .from('club_messages')
-
-   .select('*')
-
-   .eq('auth_id',currentUser.auth_id)
-
-   .order('created_at',{ascending:false});
-
-  if(error)throw error;
-
-  clubMessages=data||[];
-
- }catch(error){
-
-  console.warn('Messages:',error.message);
-
-  clubMessages=[];
-
- }
-
-}
-
-async function loadNews(){
-
- try{
-
-  const {data,error}=await db
-
-   .from('club_news')
-
-   .select('*')
-
-   .order('created_at',{ascending:false});
-
-  if(error)throw error;
-
-  clubNews=data||[];
-
- }catch(error){
-
-  console.warn('News:',error.message);
-
-  clubNews=[];
-
- }
-
-}
-
-async function checkAdmin(){
-
- isAdmin=false;
-
- try{
-
-  const {data,error}=await db
-
-   .from('admin_users')
-
-   .select('id')
-
-   .eq('user_id',currentUser.auth_id)
-
-   .maybeSingle();
-
-  if(!error&&data)isAdmin=true;
-
- }catch(error){
-
-  console.warn('Admin check:',error.message);
-
- }
-
-}
-
-async function restoreSession(){
-
- try{
-
-  const {data:{session}}=await db.auth.getSession();
-
-  if(session){
-
-   await loadClub();
-
-  }else{
-
-   showAuth();
+   if(nav) nav.classList.remove('hidden');
 
   }
 
  }catch(error){
 
+  console.error('Load club error:',error);
+
+  notify('خطا در دریافت اطلاعات: '+error.message);
+
+ }
+
+}
+
+/* دریافت اطلاعات بخش های مختلف */
+
+async function loadClubData(){
+
+ const tasks=[
+
+  ['club_services','clubServices'],
+
+  ['club_gallery','clubGallery'],
+
+  ['club_messages','clubMessages'],
+
+  ['club_news','clubNews'],
+
+  ['club_bookings','clubBookings']
+
+ ];
+
+ for(const [table,key] of tasks){
+
+  try{
+
+   let query=db.from(table).select('*');
+
+   if(key==='club_messages'&&currentUser){
+
+    query=query.eq('user_id',currentUser.id);
+
+   }
+
+   const {data,error}=await query;
+
+   if(error){
+
+    console.warn(table,error.message);
+
+    window[key]=[];
+
+   }else{
+
+    window[key]=data||[];
+
+   }
+
+  }catch(error){
+
+   console.warn(table,error);
+
+   window[key]=[];
+
+  }
+
+ }
+
+ clubServices=window.clubServices||[];
+
+ clubGallery=window.clubGallery||[];
+
+ clubMessages=window.clubMessages||[];
+
+ clubNews=window.clubNews||[];
+
+ clubBookings=window.clubBookings||[];
+
+}
+
+/* به روز رسانی کارت خانه */
+
+function updateHome(){
+
+ if(!clubProfile) return;
+
+ const name=clubProfile.full_name||'عضو باشگاه';
+
+ const code=clubProfile.member_code||makeMemberCode(currentUser.id);
+
+ const points=clubProfile.points||0;
+
+ const visits=clubProfile.visits||0;
+
+ if($('homeMemberName')) $('homeMemberName').textContent=name;
+
+ if($('homeMemberCode')) $('homeMemberCode').textContent=code;
+
+ if($('homePoints')) $('homePoints').textContent=faNumber(points);
+
+ if($('homeVisits')) $('homeVisits').textContent=faNumber(visits);
+
+ if($('homeRewards')) $('homeRewards').textContent=faNumber(Math.floor(points/100));
+
+ if($('homeLevel')){
+
+  $('homeLevel').textContent=
+
+   points>=1000?'VIP':points>=500?'طلایی':'عادی';
+
+ }
+
+ renderQR('homeQR',code);
+
+}
+
+/* بازیابی نشست کاربر */
+
+async function startClub(){
+
+ const {data,error}=await db.auth.getSession();
+
+ if(error){
+
   console.error(error);
+
+  showAuth();
+
+  return;
+
+ }
+
+ if(data.session?.user){
+
+  currentUser=data.session.user;
+
+  await loadClub();
+
+ }else{
 
   showAuth();
 
@@ -1596,457 +1572,129 @@ db.auth.onAuthStateChange((event,session)=>{
 
 });
 
-</script>
+</script><script>
 
-<script>
-
-/* GOLD — صفحات اصلی، کارت عضویت و پروفایل */
-
-function renderPage(page){
-
- currentPage=page||'home';
-
- document.querySelectorAll('.nav-item').forEach(button=>{
-
-  button.classList.toggle('active',button.dataset.page===currentPage);
-
- });
-
- const content=$('appContent');
-
- if(!content)return;
-
- switch(currentPage){
-
-  case 'home': renderHome();break;
-
-  case 'card': renderMemberCard();break;
-
-  case 'profile': renderProfile();break;
-
-  case 'booking': renderBooking();break;
-
-  case 'rewards': renderRewards();break;
-
-  case 'gallery': renderGallery();break;
-
-  case 'avatar': renderAvatar();break;
-
-  case 'missions': renderMissions();break;
-
-  case 'wheel': renderWheel();break;
-
-  case 'history': renderHistory();break;
-
-  case 'messages': renderMessages();break;
-
-  case 'news': renderNews();break;
-
-  case 'faq': renderFAQ();break;
-
-  case 'admin': renderAdmin();break;
-
-  default: renderHome();
-
- }
-
- window.scrollTo({top:0,behavior:'smooth'});
-
-}
-
-document.querySelectorAll('.nav-item').forEach(button=>{
-
- button.addEventListener('click',()=>{
-
-  renderPage(button.dataset.page);
-
- });
-
-});
-
-function renderHome(){
-
- const p=clubProfile||{};
-
- const name=p.full_name||'دوست عزیز';
-
- const points=Number(p.points||0);
-
- const visits=Number(p.visits||0);
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <div class="hero">
-
-   <h2>سلام ${escapeHTML(name)} 👋</h2>
-
-   <p>به باشگاه مشتریان Barbersobihz خوش اومدی.<br>اینجا هر بار که به ما سر می‌زنی، یک قدم به جایزه‌هات نزدیک‌تر می‌شی.</p>
-
-  </div>
-
-  <div class="grid-2">
-
-   <div class="stat">
-
-    <strong>${points.toLocaleString('fa-IR')}</strong>
-
-    <span>امتیازهای من</span>
-
-   </div>
-
-   <div class="stat">
-
-    <strong>${visits.toLocaleString('fa-IR')}</strong>
-
-    <span>تعداد مراجعه</span>
-
-   </div>
-
-  </div>
-
-  <div class="card" style="margin-top:15px">
-
-   <div class="card-title">
-
-    <span>کارت عضویت من</span>
-
-    <span class="badge">عضو باشگاه</span>
-
-   </div>
-
-   <div class="member-card">
-
-    <div class="member-card-top">
-
-     <div class="member-card-title">BARBERSOBIHZ</div>
-
-     <div>✂️</div>
-
-    </div>
-
-    <div class="member-card-number">${escapeHTML(p.member_code||'BS-NEW')}</div>
-
-    <div class="member-card-bottom">
-
-     <span>${escapeHTML(name)}</span>
-
-     <span>MEMBER</span>
-
-    </div>
-
-   </div>
-
-   <button class="btn btn-outline full" onclick="renderPage('card')">مشاهده کارت و QR اختصاصی</button>
-
-  </div>
-
-  <div class="card">
-
-   <div class="card-title">خدمات آرایشگاه</div>
-
-   ${clubServices.map(service=>`
-
-    <div class="service-row">
-
-     <span>${escapeHTML(service.name)}</span>
-
-     <span class="service-price">${money(service.price)}</span>
-
-    </div>
-
-   `).join('')}
-
-  </div>
-
-  <div class="card">
-
-   <div class="card-title">
-
-    <span>دسترسی سریع</span>
-
-   </div>
-
-   <div class="grid-2">
-
-    <button class="btn btn-dark" onclick="renderPage('booking')">📅 رزرو نوبت</button>
-
-    <button class="btn btn-dark" onclick="renderPage('gallery')">📸 نمونه‌کارها</button>
-
-    <button class="btn btn-dark" onclick="renderPage('missions')">🎯 مأموریت‌ها</button>
-
-    <button class="btn btn-dark" onclick="renderPage('wheel')">🎡 گردونه شانس</button>
-
-    <button class="btn btn-dark" onclick="renderPage('history')">📋 سوابق من</button>
-
-    <button class="btn btn-dark" onclick="renderPage('messages')">✉️ پیام‌های من</button>
-
-   </div>
-
-  </div>
-
-  ${clubNews.length?`
-
-   <div class="card">
-
-    <div class="card-title">📢 تازه‌ترین اخبار</div>
-
-    ${clubNews.slice(0,2).map(item=>`
-
-     <div class="message-row">
-
-      <div>
-
-       <strong>${escapeHTML(item.title||'خبر جدید')}</strong>
-
-       <div class="muted small">${escapeHTML(item.body||item.content||'')}</div>
-
-      </div>
-
-     </div>
-
-    `).join('')}
-
-    <button class="btn btn-outline full" onclick="renderPage('news')">مشاهده همه اخبار</button>
-
-   </div>
-
-  `:''}
-
- </div>`;
-
-}
+/* کارت عضویت اختصاصی */
 
 function renderMemberCard(){
 
- const p=clubProfile||{};
+ const area=$('memberCardArea');
 
- const name=p.full_name||'عضو باشگاه';
+ if(!area||!clubProfile) return;
 
- const code=p.member_code||'BS-NEW';
+ const code=clubProfile.member_code||makeMemberCode(currentUser.id);
 
- $('appContent').innerHTML=`
+ area.innerHTML=`
 
- <div class="page">
+ <div class="vip-card">
 
-  <h2 class="page-title">کارت عضویت من</h2>
+  <div class="vip-top">
 
-  <p class="page-subtitle">کارت اختصاصی تو در باشگاه مشتریان</p>
+   <div class="vip-label">VIP MEMBERSHIP CARD</div>
 
-  <div class="member-card">
-
-   <div class="member-card-top">
-
-    <div class="member-card-title">BARBERSOBIHZ</div>
-
-    <span>✂️</span>
-
-   </div>
-
-   <div class="member-card-number">${escapeHTML(code)}</div>
-
-   <div class="member-card-bottom">
-
-    <span>${escapeHTML(name)}</span>
-
-    <span>VIP MEMBER</span>
-
-   </div>
+   <div class="vip-symbol">♛</div>
 
   </div>
 
-  <div class="card">
+  <div class="vip-name">${escapeHTML(clubProfile.full_name)}</div>
 
-   <div class="card-title">QR اختصاصی عضویت</div>
+  <div class="vip-code">${escapeHTML(code)}</div>
 
-   <div class="center">
+  <div class="vip-bottom">
 
-    <div id="qrCode" style="margin:15px auto"></div>
+   <div>
 
-    <p class="muted small">برای شناسایی کارت، این کد رو به آرایشگاه نشون بده.</p>
+    <div class="vip-points">${faNumber(clubProfile.points)}</div>
+
+    <div class="vip-caption">امتیاز عضویت</div>
 
    </div>
+
+   <div class="vip-caption">BARBERSOBIHZ</div>
 
   </div>
 
-  <div class="card">
+ </div>
 
-   <div class="card-title">اطلاعات عضویت</div>
+ <div class="card" style="text-align:center">
 
-   <div class="history-row">
+  <h3 style="margin-bottom:12px">QR اختصاصی عضویت</h3>
 
-    <span class="muted">نام عضو</span>
+  <canvas id="memberQR" style="background:white;padding:8px;border-radius:12px;width:180px;height:180px;max-width:100%"></canvas>
 
-    <strong>${escapeHTML(name)}</strong>
+  <p class="section-desc" style="margin:12px 0 0">این کد مخصوص حساب کاربری شماست.</p>
 
-   </div>
+  <div class="divider"></div>
 
-   <div class="history-row">
-
-    <span class="muted">شماره عضویت</span>
-
-    <strong>${escapeHTML(code)}</strong>
-
-   </div>
-
-   <div class="history-row">
-
-    <span class="muted">تاریخ عضویت</span>
-
-    <strong>${formatDate(p.created_at)}</strong>
-
-   </div>
-
-   <div class="history-row">
-
-    <span class="muted">امتیاز</span>
-
-    <strong class="gold">${Number(p.points||0).toLocaleString('fa-IR')}</strong>
-
-   </div>
-
-   <div class="history-row">
-
-    <span class="muted">تعداد مراجعه</span>
-
-    <strong>${Number(p.visits||0).toLocaleString('fa-IR')}</strong>
-
-   </div>
-
-   <button class="btn btn-outline full" onclick="copyMemberCode()">کپی شماره عضویت</button>
-
-  </div>
+  <b>کد عضویت: ${escapeHTML(code)}</b>
 
  </div>`;
 
- const qr=$('qrCode');
-
- if(qr&&window.QRCode){
-
-  new QRCode(qr,{
-
-   text:JSON.stringify({
-
-    club:'Barbersobihz',
-
-    member_code:code
-
-   }),
-
-   width:170,
-
-   height:170,
-
-   colorDark:'#111111',
-
-   colorLight:'#ffffff',
-
-   correctLevel:QRCode.CorrectLevel.H
-
-  });
-
- }
+ renderQR('memberQR',code);
 
 }
 
-function copyMemberCode(){
-
- const code=clubProfile?.member_code||'';
-
- if(!code)return;
-
- if(navigator.clipboard?.writeText){
-
-  navigator.clipboard.writeText(code)
-
-   .then(()=>toast('شماره عضویت کپی شد'))
-
-   .catch(()=>toast('کپی انجام نشد'));
-
- }else{
-
-  toast('شماره عضویت: '+code);
-
- }
-
-}
+/* پروفایل */
 
 function renderProfile(){
 
- const p=clubProfile||{};
+ const area=$('profileArea');
 
- $('appContent').innerHTML=`
+ if(!area) return;
 
- <div class="page">
+ if(!clubProfile){
 
-  <h2 class="page-title">پروفایل من</h2>
+  area.innerHTML='<div class="empty-state">ابتدا وارد حساب کاربری شو.</div>';
 
-  <p class="page-subtitle">اطلاعات حساب کاربری و تنظیمات عضویت</p>
+  return;
 
-  <div class="card">
+ }
 
-   <div class="center">
+ area.innerHTML=`
 
-    <div class="avatar-box">💈</div>
+ <div class="card">
 
-    <h3>${escapeHTML(p.full_name||'عضو باشگاه')}</h3>
+  <div style="text-align:center;font-size:42px;margin-bottom:12px">👤</div>
 
-    <span class="badge">${escapeHTML(p.member_code||'BS-NEW')}</span>
+  <h3 style="text-align:center;margin-bottom:18px">${escapeHTML(clubProfile.full_name||'عضو باشگاه')}</h3>
 
-   </div>
+  <label class="field-label">نام و نام خانوادگی</label>
 
-   <div class="input-group" style="margin-top:20px">
+  <input class="input" id="editFullName" value="${escapeHTML(clubProfile.full_name||'')}">
 
-    <label>نام و نام خانوادگی</label>
+  <label class="field-label">شماره موبایل</label>
 
-    <input class="field" id="profileName" value="${escapeHTML(p.full_name||'')}">
+  <input class="input" id="editPhone" value="${escapeHTML(clubProfile.phone||'')}" type="tel">
 
-   </div>
+  <label class="field-label">کد عضویت</label>
 
-   <div class="input-group">
+  <input class="input" value="${escapeHTML(clubProfile.member_code||'')}" disabled>
 
-    <label>شماره تماس</label>
+  <button class="btn" onclick="saveProfile()">ذخیره تغییرات</button>
 
-    <input class="field" id="profilePhone" value="${escapeHTML(p.phone||'')}" placeholder="شماره تماس">
+  <div style="height:12px"></div>
 
-   </div>
+  <button class="btn btn-outline" onclick="signOut()">خروج از حساب</button>
 
-   <div class="input-group">
+ </div>
 
-    <label>تاریخ عضویت</label>
+ <div class="card">
 
-    <input class="field" value="${escapeHTML(formatDate(p.created_at))}" disabled>
+  <div class="row">
 
-   </div>
+   <span>⭐ امتیازها</span>
 
-   <button class="btn btn-gold full" onclick="saveProfile()">ذخیره تغییرات</button>
+   <b style="color:var(--gold)">${faNumber(clubProfile.points)}</b>
 
   </div>
 
-  <div class="card">
+  <div class="divider"></div>
 
-   <div class="card-title">بخش‌های حساب من</div>
+  <div class="row">
 
-   <div class="service-row" onclick="renderPage('history')">
+   <span>✂️ تعداد مراجعه</span>
 
-    <span>📋 سوابق مراجعه</span><span>‹</span>
-
-   </div>
-
-   <div class="service-row" onclick="renderPage('messages')">
-
-    <span>✉️ پیام‌های من</span><span>‹</span>
-
-   </div>
-
-   <div class="service-row" onclick="renderPage('faq')">
-
-    <span>❔ راهنمای باشگاه</span><span>‹</span>
-
-   </div>
-
-   <button class="btn btn-danger full" style="margin-top:14px" onclick="logout()">خروج از حساب کاربری</button>
+   <b>${faNumber(clubProfile.visits)}</b>
 
   </div>
 
@@ -2056,401 +1704,129 @@ function renderProfile(){
 
 async function saveProfile(){
 
- if(!currentUser||!clubProfile)return;
+ if(!clubProfile||!currentUser) return;
 
- const name=$('profileName')?.value.trim();
+ const full_name=$('editFullName')?.value.trim();
 
- const phone=$('profilePhone')?.value.trim();
+ const phone=$('editPhone')?.value.trim();
 
- if(!name){
+ if(!full_name){
 
-  toast('نام رو وارد کن');
+  notify('نام رو وارد کن');
 
   return;
 
  }
 
- try{
+ const {data,error}=await db
 
-  const {data,error}=await db
+  .from('club_profiles')
 
-   .from('club_profiles')
+  .update({full_name,phone})
 
-   .update({
+  .eq('auth_id',currentUser.id)
 
-    full_name:name,
+  .select()
 
-    phone:phone
+  .single();
 
-   })
+ if(error){
 
-   .eq('auth_id',currentUser.auth_id)
-
-   .select()
-
-   .single();
-
-  if(error)throw error;
-
-  clubProfile=data;
-
-  toast('اطلاعات با موفقیت ذخیره شد');
-
-  renderProfile();
-
- }catch(error){
-
-  console.error(error);
-
-  toast(error.message||'ذخیره اطلاعات انجام نشد');
-
- }
-
-}
-
-function renderHistory(){
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <h2 class="page-title">سوابق من</h2>
-
-  <p class="page-subtitle">تاریخچه مراجعه و امتیازهای تو</p>
-
-  <div class="card">
-
-   <div class="grid-2">
-
-    <div class="stat">
-
-     <strong>${Number(clubProfile?.visits||0).toLocaleString('fa-IR')}</strong>
-
-     <span>مراجعه‌ها</span>
-
-    </div>
-
-    <div class="stat">
-
-     <strong>${Number(clubProfile?.points||0).toLocaleString('fa-IR')}</strong>
-
-     <span>امتیاز فعلی</span>
-
-    </div>
-
-   </div>
-
-   <div class="empty">
-
-    برای نمایش سوابق کامل، بخش ثبت مراجعه توسط مدیریت باید فعال باشد.
-
-   </div>
-
-  </div>
-
- </div>`;
-
-}
-
-function renderMessages(){
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <h2 class="page-title">پیام‌های من</h2>
-
-  <p class="page-subtitle">پیام‌های اختصاصی باشگاه برای تو</p>
-
-  <div class="card">
-
-   ${clubMessages.length?clubMessages.map(item=>`
-
-    <div class="message-row">
-
-     <div>
-
-      <strong>${escapeHTML(item.title||'پیام باشگاه')}</strong>
-
-      <p class="muted small">${escapeHTML(item.body||item.message||'')}</p>
-
-      <span class="small muted">${formatDateTime(item.created_at)}</span>
-
-     </div>
-
-    </div>
-
-   `).join(''):'<div class="empty">فعلاً پیامی نداری ✉️</div>'}
-
-  </div>
-
- </div>`;
-
-}
-
-function renderNews(){
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <h2 class="page-title">اخبار باشگاه</h2>
-
-  <p class="page-subtitle">آخرین خبرها و اطلاعیه‌ها</p>
-
-  ${clubNews.length?clubNews.map(item=>`
-
-   <div class="card">
-
-    <strong class="gold">${escapeHTML(item.title||'خبر جدید')}</strong>
-
-    <p style="line-height:2">${escapeHTML(item.body||item.content||'')}</p>
-
-    <span class="muted small">${formatDateTime(item.created_at)}</span>
-
-   </div>
-
-  `).join(''):'<div class="card empty">هنوز خبری منتشر نشده است.</div>'}
-
- </div>`;
-
-}
-
-function renderFAQ(){
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <h2 class="page-title">راهنمای باشگاه</h2>
-
-  <p class="page-subtitle">پاسخ به سوالات متداول</p>
-
-  <div class="card">
-
-   <strong class="gold">چطور امتیاز بگیرم؟</strong>
-
-   <p class="muted" style="line-height:2">با مراجعه به آرایشگاه و ثبت مراجعه توسط مدیریت، امتیاز دریافت می‌کنی.</p>
-
-  </div>
-
-  <div class="card">
-
-   <strong class="gold">کارت عضویت من کجاست؟</strong>
-
-   <p class="muted" style="line-height:2">از قسمت کارت من می‌تونی کارت و QR اختصاصی خودت رو ببینی.</p>
-
-  </div>
-
-  <div class="card">
-
-   <strong class="gold">چطور نوبت رزرو کنم؟</strong>
-
-   <p class="muted" style="line-height:2">از قسمت رزرو نوبت، خدمت و زمان موردنظرت رو انتخاب کن.</p>
-
-  </div>
-
-  <div class="card">
-
-   <strong class="gold">چطور با آرایشگاه ارتباط بگیرم؟</strong>
-
-   <p class="muted" style="line-height:2">از طریق تلگرام با ما در ارتباط باش.</p>
-
-   <a class="btn btn-gold full" style="display:block;text-align:center" href="https://t.me/justcilence" target="_blank">ارتباط در تلگرام</a>
-
-  </div>
-
- </div>`;
-
-}
-
-/* منوی بالای سایت */
-
-$('menuBtn')?.addEventListener('click',()=>{
-
- if(!currentUser){
-
-  toast('ابتدا وارد حساب شو');
+  notify('ذخیره نشد: '+error.message);
 
   return;
 
  }
 
- const options=[
+ clubProfile=data;
 
-  ['gallery','گالری نمونه‌کارها'],
+ updateHome();
 
-  ['avatar','آواتار من'],
+ renderProfile();
 
-  ['missions','مأموریت‌ها'],
-
-  ['wheel','گردونه شانس'],
-
-  ['history','سوابق مراجعه'],
-
-  ['messages','پیام‌های من'],
-
-  ['news','اخبار باشگاه'],
-
-  ['faq','راهنما']
-
- ];
-
- if(isAdmin)options.push(['admin','مدیریت باشگاه']);
-
- $('modalArea').innerHTML=`
-
-  <div class="modal" onclick="if(event.target===this)closeModal()">
-
-   <div class="modal-box">
-
-    <div class="modal-head">
-
-     <strong class="gold">منوی باشگاه</strong>
-
-     <button class="icon-btn" onclick="closeModal()">✕</button>
-
-    </div>
-
-    ${options.map(item=>`
-
-     <button class="btn btn-dark full" style="margin-bottom:8px;text-align:right" onclick="closeModal();renderPage('${item[0]}')">${escapeHTML(item[1])}</button>
-
-    `).join('')}
-
-   </div>
-
-  </div>`;
-
-});
-
-$('notificationBtn')?.addEventListener('click',()=>{
-
- renderPage('messages');
-
-});
-
-function closeModal(){
-
- $('modalArea').innerHTML='';
+ notify('پروفایل ذخیره شد 🌹');
 
 }
 
-</script>
-
-<script>
-
-/* VIP — رزرو، گالری، آواتار، مأموریت و جوایز */
-
-/* ---------- رزرو نوبت ---------- */
+/* رزرو نوبت */
 
 function renderBooking(){
 
- const services=clubServices.length?clubServices:DEFAULT_SERVICES;
+ const area=$('bookingArea');
 
- $('appContent').innerHTML=`
+ if(!area) return;
 
- <div class="page">
+ if(!currentUser){
 
-  <h2 class="page-title">رزرو نوبت 📅</h2>
+  area.innerHTML='<div class="empty-state">برای رزرو ابتدا وارد حساب شو.</div>';
 
-  <p class="page-subtitle">خدمت و زمان دلخواهت رو انتخاب کن.</p>
+  return;
 
-  <div class="card">
+ }
 
-   <div class="input-group">
+ const services=clubServices.length?clubServices:[
 
-    <label>انتخاب خدمت</label>
+  {name:'اصلاح مو',price:500000},
 
-    <select class="field" id="bookingService">
+  {name:'اصلاح و فید',price:550000},
 
-     ${services.map((s,i)=>`
+  {name:'اصلاح مو و ریش',price:600000}
 
-      <option value="${i}">${escapeHTML(s.name)} — ${money(s.price)}</option>
+ ];
 
-     `).join('')}
+ area.innerHTML=`
 
-    </select>
+ <div class="card">
 
-   </div>
+  <label class="field-label">انتخاب خدمت</label>
 
-   <div class="input-group">
+  <select class="input" id="bookingService">
 
-    <label>تاریخ مراجعه</label>
+   ${services.map(s=>`
 
-    <input class="field" type="date" id="bookingDate">
+    <option value="${escapeHTML(s.name)}">
 
-   </div>
+     ${escapeHTML(s.name)} - ${faNumber(s.price)} تومان
 
-   <div class="input-group">
+    </option>
 
-    <label>ساعت مراجعه</label>
+   `).join('')}
 
-    <select class="field" id="bookingTime">
+  </select>
 
-     ${Array.from({length:13},(_,i)=>{
+  <label class="field-label">تاریخ مراجعه</label>
 
-      const hour=10+i;
+  <input class="input" id="bookingDate" type="date">
 
-      return `<option value="${String(hour).padStart(2,'0')}:00">${String(hour).padStart(2,'0')}:00</option>`;
+  <label class="field-label">ساعت پیشنهادی</label>
 
-     }).join('')}
+  <input class="input" id="bookingTime" type="time">
 
-    </select>
+  <label class="field-label">توضیحات (اختیاری)</label>
 
-   </div>
+  <textarea class="input" id="bookingNote" rows="3" placeholder="توضیحات خودت..."></textarea>
 
-   <div class="input-group">
+  <button class="btn" onclick="submitBooking()">ثبت درخواست نوبت</button>
 
-    <label>توضیحات (اختیاری)</label>
+ </div>
 
-    <textarea class="field" id="bookingNote" placeholder="اگر توضیحی داری بنویس..."></textarea>
+ <div class="section-title">درخواست‌های من</div>
 
-   </div>
-
-   <button class="btn btn-gold full" onclick="submitBooking()">ثبت درخواست نوبت</button>
-
-  </div>
-
-  <div class="card">
-
-   <div class="card-title">نکته مهم</div>
-
-   <p class="muted small" style="line-height:2">
-
-    ثبت درخواست به معنی رزرو قطعی نیست. بعد از بررسی مدیریت، وضعیت نوبت مشخص می‌شه.
-
-   </p>
-
-  </div>
-
- </div>`;
+ <div id="myBookings"></div>`;
 
  const dateInput=$('bookingDate');
 
- if(dateInput){
+ if(dateInput) dateInput.min=new Date().toISOString().slice(0,10);
 
-  const today=new Date();
-
-  const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000)
-
-   .toISOString().slice(0,10);
-
-  dateInput.min=localDate;
-
-  dateInput.value=localDate;
-
- }
+ renderMyBookings();
 
 }
 
 async function submitBooking(){
 
- if(!currentUser)return toast('ابتدا وارد حساب شو');
+ if(!currentUser||!clubProfile) return;
 
- const serviceIndex=Number($('bookingService')?.value);
-
- const service=clubServices[serviceIndex]||DEFAULT_SERVICES[serviceIndex];
+ const service=$('bookingService')?.value;
 
  const date=$('bookingDate')?.value;
 
@@ -2460,591 +1836,663 @@ async function submitBooking(){
 
  if(!service||!date||!time){
 
-  toast('اطلاعات نوبت رو کامل کن');
+  notify('خدمت، تاریخ و ساعت رو انتخاب کن');
 
   return;
 
  }
 
- const selected=new Date(date+'T'+time+':00');
+ if(date<new Date().toISOString().slice(0,10)){
 
- if(Number.isNaN(selected.getTime())||selected<=new Date()){
-
-  toast('زمان انتخابی باید در آینده باشه');
+  notify('تاریخ گذشته قابل انتخاب نیست');
 
   return;
 
  }
 
- try{
+ const {data,error}=await db
 
-  const {error}=await db.from('club_bookings').insert({
+  .from('club_bookings')
 
-   auth_id:currentUser.auth_id,
+  .insert({
 
-   service_name:service.name,
+   user_id:currentUser.id,
 
-   appointment_date:date,
+   member_name:clubProfile.full_name,
 
-   appointment_time:time,
+   service,
 
-   note:note,
+   booking_date:date,
 
-   status:'pending'
+   booking_time:time,
 
-  });
+   note,
 
-  if(error)throw error;
+   status:'pending',
 
-  toast('درخواست نوبت ثبت شد 🌟');
+   created_at:new Date().toISOString()
 
-  $('bookingNote').value='';
+  })
 
- }catch(error){
+  .select()
+
+  .single();
+
+ if(error){
 
   console.error(error);
 
-  toast(error.message||'ثبت نوبت انجام نشد');
+  notify('ثبت نوبت ناموفق بود: '+error.message);
+
+  return;
 
  }
 
+ clubBookings.unshift(data);
+
+ renderMyBookings();
+
+ notify('درخواست نوبت ثبت شد 🌹');
+
 }
 
-/* ---------- گالری نمونه‌کارها ---------- */
+function renderMyBookings(){
+
+ const area=$('myBookings');
+
+ if(!area) return;
+
+ const list=clubBookings||[];
+
+ if(!list.length){
+
+  area.innerHTML='<div class="empty-state">هنوز درخواستی ثبت نکردی.</div>';
+
+  return;
+
+ }
+
+ area.innerHTML=list.map(item=>`
+
+ <div class="card">
+
+  <div class="row">
+
+   <b>${escapeHTML(item.service||'خدمت')}</b>
+
+   <span class="badge">${escapeHTML(item.status||'در انتظار')}</span>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="section-desc" style="margin:0">
+
+   📅 ${escapeHTML(item.booking_date||'')} 
+
+   &nbsp; 🕒 ${escapeHTML(item.booking_time||'')}
+
+  </p>
+
+  ${item.note?`<p style="font-size:11px;color:var(--muted);margin-top:10px">${escapeHTML(item.note)}</p>`:''}
+
+ </div>
+
+ `).join('');
+
+}
+
+/* گالری تصاویر */
 
 function renderGallery(){
 
- $('appContent').innerHTML=`
+ const area=$('galleryArea');
 
- <div class="page">
+ if(!area) return;
 
-  <h2 class="page-title">گالری نمونه‌کارها 📸</h2>
+ if(!clubGallery.length){
 
-  <p class="page-subtitle">مدل‌ها و اصلاح‌های انجام‌شده در آرایشگاه</p>
-
-  <div class="gallery-grid">
-
-   ${clubGallery.length?clubGallery.map(item=>{
-
-    const url=item.image_url||item.url||item.file_url||'';
-
-    const video=/\.(mp4|webm|mov)(\?|$)/i.test(url);
-
-    return `
-
-     <div class="gallery-item" onclick="openGalleryItem('${escapeHTML(url)}')">
-
-      ${video?
-
-       `<video src="${escapeHTML(url)}" muted playsinline></video>`:
-
-       `<img src="${escapeHTML(url)}" loading="lazy" alt="نمونه کار آرایشگاه">`
-
-      }
-
-      <div class="gallery-caption">${escapeHTML(item.title||'نمونه کار')}</div>
-
-     </div>`;
-
-   }).join(''):'<div class="empty" style="grid-column:1/-1">هنوز نمونه‌کاری در گالری قرار نگرفته است.</div>'}
-
-  </div>
-
- </div>`;
-
-}
-
-function openGalleryItem(url){
-
- if(!url)return;
-
- $('modalArea').innerHTML=`
-
-  <div class="modal" onclick="if(event.target===this)closeModal()">
-
-   <div class="modal-box">
-
-    <div class="modal-head">
-
-     <strong class="gold">مشاهده نمونه‌کار</strong>
-
-     <button class="icon-btn" onclick="closeModal()">✕</button>
-
-    </div>
-
-    ${/\.(mp4|webm|mov)(\?|$)/i.test(url)?
-
-     `<video src="${escapeHTML(url)}" controls autoplay playsinline style="width:100%;border-radius:14px"></video>`:
-
-     `<img src="${escapeHTML(url)}" style="width:100%;border-radius:14px">`
-
-    }
-
-   </div>
-
-  </div>`;
-
-}
-
-/* ---------- آواتار ---------- */
-
-const avatarOptions={
-
- hair:['💇🏻','💇🏼','💇🏽','💇🏾'],
-
- beard:['🧔🏻','🧔🏼','🧔🏽','🧔🏾'],
-
- style:['👕','🧥','🥼','👔'],
-
- accessory:['🕶️','🧢','🎧','✨']
-
-};
-
-let avatarState={
-
- hair:0,
-
- beard:0,
-
- style:0,
-
- accessory:0
-
-};
-
-function renderAvatar(){
-
- const saved=clubProfile?.avatar_data;
-
- if(saved&&typeof saved==='object'){
-
-  avatarState={...avatarState,...saved};
-
- }
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <h2 class="page-title">آواتار اختصاصی من 🎮</h2>
-
-  <p class="page-subtitle">ظاهر شخصیت خودت رو بساز و ذخیره کن.</p>
-
-  <div class="card center">
-
-   <div class="avatar-box" id="avatarPreview">💈</div>
-
-   <div class="muted small">شخصیت اختصاصی باشگاه</div>
-
-  </div>
-
-  <div class="card">
-
-   <div class="card-title">مدل مو</div>
-
-   <div class="grid-2">
-
-    ${avatarOptions.hair.map((v,i)=>`
-
-     <button class="btn btn-dark" onclick="changeAvatar('hair',${i})">${v}</button>
-
-    `).join('')}
-
-   </div>
-
-   <div class="card-title" style="margin-top:20px">ریش</div>
-
-   <div class="grid-2">
-
-    ${avatarOptions.beard.map((v,i)=>`
-
-     <button class="btn btn-dark" onclick="changeAvatar('beard',${i})">${v}</button>
-
-    `).join('')}
-
-   </div>
-
-   <div class="card-title" style="margin-top:20px">لباس</div>
-
-   <div class="grid-2">
-
-    ${avatarOptions.style.map((v,i)=>`
-
-     <button class="btn btn-dark" onclick="changeAvatar('style',${i})">${v}</button>
-
-    `).join('')}
-
-   </div>
-
-   <div class="card-title" style="margin-top:20px">اکسسوری</div>
-
-   <div class="grid-2">
-
-    ${avatarOptions.accessory.map((v,i)=>`
-
-     <button class="btn btn-dark" onclick="changeAvatar('accessory',${i})">${v}</button>
-
-    `).join('')}
-
-   </div>
-
-   <button class="btn btn-gold full" style="margin-top:20px" onclick="saveAvatar()">ذخیره آواتار</button>
-
-  </div>
-
- </div>`;
-
- updateAvatarPreview();
-
-}
-
-function updateAvatarPreview(){
-
- const box=$('avatarPreview');
-
- if(!box)return;
-
- box.innerHTML=`
-
-  <div style="font-size:44px">
-
-   ${avatarOptions.hair[avatarState.hair]||'💇🏻'}
-
-  </div>
-
-  <div style="font-size:38px">
-
-   ${avatarOptions.beard[avatarState.beard]||'🧔🏻'}
-
-  </div>
-
-  <div style="font-size:30px">
-
-   ${avatarOptions.style[avatarState.style]||'👕'}
-
-   ${avatarOptions.accessory[avatarState.accessory]||'✨'}
-
-  </div>`;
-
-}
-
-function changeAvatar(type,index){
-
- if(!avatarOptions[type])return;
-
- avatarState[type]=index;
-
- updateAvatarPreview();
-
-}
-
-async function saveAvatar(){
-
- try{
-
-  const {data,error}=await db
-
-   .from('club_profiles')
-
-   .update({avatar_data:avatarState})
-
-   .eq('auth_id',currentUser.auth_id)
-
-   .select()
-
-   .single();
-
-  if(error)throw error;
-
-  clubProfile=data;
-
-  toast('آواتارت ذخیره شد ✨');
-
- }catch(error){
-
-  console.error(error);
-
-  toast(error.message||'ذخیره آواتار انجام نشد');
-
- }
-
-}
-
-/* ---------- مأموریت‌ها ---------- */
-
-const missionList=[
-
- {id:'welcome',title:'خوش‌آمدگویی',desc:'اولین ورود به باشگاه',points:10},
-
- {id:'profile',title:'تکمیل پروفایل',desc:'اطلاعات پروفایلت رو تکمیل کن',points:20},
-
- {id:'avatar',title:'ساخت آواتار',desc:'آواتار اختصاصی خودت رو بساز',points:15}
-
-];
-
-function renderMissions(){
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <h2 class="page-title">مأموریت‌های من 🎯</h2>
-
-  <p class="page-subtitle">با انجام فعالیت‌ها امتیاز جمع کن.</p>
-
-  ${missionList.map(m=>`
-
-   <div class="card">
-
-    <div class="row" style="display:flex;justify-content:space-between;align-items:center">
-
-     <strong>${escapeHTML(m.title)}</strong>
-
-     <span class="badge">${m.points} امتیاز</span>
-
-    </div>
-
-    <p class="muted small">${escapeHTML(m.desc)}</p>
-
-    <button class="btn btn-dark full" onclick="toast('این مأموریت از طریق مدیریت قابل تأیید است')">مشاهده وضعیت</button>
-
-   </div>
-
-  `).join('')}
-
-  <div class="card center">
-
-   <strong class="gold">امتیاز فعلی تو</strong>
-
-   <h2>${Number(clubProfile?.points||0).toLocaleString('fa-IR')}</h2>
-
-  </div>
-
- </div>`;
-
-}
-
-/* ---------- گردونه شانس ---------- */
-
-let wheelBusy=false;
-
-function renderWheel(){
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <h2 class="page-title">گردونه شانس 🎡</h2>
-
-  <p class="page-subtitle">شانس خودت رو امتحان کن!</p>
-
-  <div class="card center">
-
-   <div id="wheelVisual" style="
-
-    width:260px;height:260px;max-width:80vw;max-height:80vw;
-
-    margin:15px auto 25px;border-radius:50%;
-
-    border:8px solid var(--gold);
-
-    background:conic-gradient(
-
-     #9c7131 0deg 60deg,
-
-     #28232a 60deg 120deg,
-
-     #bd8d3c 120deg 180deg,
-
-     #312a22 180deg 240deg,
-
-     #d8b15e 240deg 300deg,
-
-     #42321f 300deg 360deg
-
-    );
-
-    display:grid;place-items:center;
-
-    box-shadow:0 0 30px #d8b15e33;
-
-    transition:transform 4s cubic-bezier(.15,.7,.15,1);
-
-   ">
-
-    <div style="width:85px;height:85px;border-radius:50%;background:#15151b;border:4px solid var(--gold);display:grid;place-items:center;font-size:30px">✂️</div>
-
-   </div>
-
-   <p class="muted small">جایزه‌ها ممکنه شامل تخفیف یا امتیاز باشن.</p>
-
-   <button class="btn btn-gold full" id="spinBtn" onclick="spinWheel()">چرخاندن گردونه</button>
-
-   <p id="wheelResult" class="gold" style="margin-top:15px"></p>
-
-  </div>
-
- </div>`;
-
-}
-
-async function spinWheel(){
-
- if(wheelBusy)return;
-
- wheelBusy=true;
-
- const button=$('spinBtn');
-
- const wheel=$('wheelVisual');
-
- const result=$('wheelResult');
-
- if(button)button.disabled=true;
-
- if(result)result.textContent='در حال چرخش...';
-
- const prizes=[
-
-  '۵ امتیاز هدیه',
-
-  '۱۰ امتیاز هدیه',
-
-  'تخفیف ۵ درصد',
-
-  'تخفیف ۱۰ درصد',
-
-  '۱۵ امتیاز هدیه',
-
-  'یک شانس دیگر'
-
- ];
-
- const prize=prizes[Math.floor(Math.random()*prizes.length)];
-
- if(wheel)wheel.style.transform='rotate('+(1800+Math.floor(Math.random()*360))+'deg)';
-
- setTimeout(()=>{
-
-  if(result)result.textContent='نتیجه: '+prize;
-
-  if(button)button.disabled=false;
-
-  wheelBusy=false;
-
-  toast('گردونه چرخید! '+prize);
-
- },4100);
-
-}
-
-/* ---------- جوایز ---------- */
-
-const rewardList=[
-
- {id:1,title:'تخفیف ۵ درصد',points:50,description:'تخفیف روی یکی از خدمات'},
-
- {id:2,title:'تخفیف ۱۰ درصد',points:100,description:'تخفیف ویژه اصلاح'},
-
- {id:3,title:'تخفیف ۲۰ درصد',points:200,description:'تخفیف ویژه برای اعضای فعال'}
-
-];
-
-function renderRewards(){
-
- const points=Number(clubProfile?.points||0);
-
- $('appContent').innerHTML=`
-
- <div class="page">
-
-  <h2 class="page-title">جوایز باشگاه ♕</h2>
-
-  <p class="page-subtitle">امتیاز جمع کن و جایزه بگیر.</p>
-
-  <div class="hero">
-
-   <h2>${points.toLocaleString('fa-IR')} امتیاز</h2>
-
-   <p>موجودی امتیازهای تو</p>
-
-  </div>
-
-  ${rewardList.map(reward=>`
-
-   <div class="card">
-
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-
-     <strong>${escapeHTML(reward.title)}</strong>
-
-     <span class="badge">${reward.points} امتیاز</span>
-
-    </div>
-
-    <p class="muted small">${escapeHTML(reward.description)}</p>
-
-    <button class="btn ${points>=reward.points?'btn-gold':'btn-dark'} full"
-
-     ${points<reward.points?'disabled':''}
-
-     onclick="requestReward(${reward.id})">
-
-     ${points>=reward.points?'درخواست دریافت جایزه':'امتیاز کافی نیست'}
-
-    </button>
-
-   </div>
-
-  `).join('')}
-
- </div>`;
-
-}
-
-async function requestReward(id){
-
- const reward=rewardList.find(item=>item.id===id);
-
- if(!reward)return;
-
- if(Number(clubProfile?.points||0)<reward.points){
-
-  toast('امتیاز کافی نداری');
+  area.innerHTML='<div class="empty-state">هنوز تصویری در گالری قرار نگرفته است.</div>';
 
   return;
 
  }
 
- toast('برای دریافت جایزه با مدیریت هماهنگ کن.');
+ area.innerHTML=`
+
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px">
+
+ ${clubGallery.map(item=>`
+
+  <div class="card" style="padding:8px;margin:0">
+
+   <img src="${escapeHTML(item.image_url||item.url||'')}"
+
+    alt="نمونه کار آرایشگاه"
+
+    style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px"
+
+    loading="lazy"
+
+    onerror="this.style.display='none'">
+
+   <div style="font-size:11px;padding:8px 3px">
+
+    ${escapeHTML(item.title||'نمونه کار Barbersobihz')}
+
+   </div>
+
+  </div>
+
+ `).join('')}
+
+ </div>`;
 
 }
 
-</script>
+/* جوایز و امتیازها */
 
-<script>
+function renderRewards(){
 
-/* KING — پنل مدیریت و پایان سایت */
+ const area=$('rewardsArea');
 
-/* ---------- پنل مدیریت ---------- */
+ if(!area) return;
 
-async function renderAdmin(){
+ const points=Number(clubProfile?.points||0);
 
- if(!currentUser||!isAdmin){
+ area.innerHTML=`
 
-  $('appContent').innerHTML=`
+ <div class="card" style="text-align:center">
 
-   <div class="page">
+  <div style="font-size:35px">🎁</div>
 
-    <div class="card center">
+  <div style="font-size:27px;color:var(--gold);font-weight:900;margin:10px">
 
-     <h2 class="gold">دسترسی محدود 🔒</h2>
+   ${faNumber(points)}
 
-     <p class="muted">این قسمت فقط برای مدیریت باشگاه است.</p>
+  </div>
 
-     <button class="btn btn-gold full" onclick="renderPage('home')">بازگشت به خانه</button>
+  <div class="section-desc" style="margin:0">امتیاز فعلی شما</div>
 
-    </div>
+ </div>
+
+ <div class="card">
+
+  <h3 style="margin-bottom:14px">سطوح عضویت</h3>
+
+  <div class="row"><span>🥉 عادی</span><span>۰ امتیاز</span></div>
+
+  <div class="divider"></div>
+
+  <div class="row"><span>🥈 طلایی</span><span>۵۰۰ امتیاز</span></div>
+
+  <div class="divider"></div>
+
+  <div class="row"><span>👑 VIP</span><span>۱۰۰۰ امتیاز</span></div>
+
+ </div>
+
+ <div class="card">
+
+  <h3 style="margin-bottom:10px">چطور امتیاز بگیرم؟</h3>
+
+  <p class="section-desc" style="margin:0">
+
+   با مراجعه به آرایشگاه و ثبت خدماتت، امتیازهای باشگاه رو جمع‌آوری کن.
+
+  </p>
+
+ </div>`;
+
+}
+
+/* امکانات بیشتر */
+
+function renderMore(){
+
+ const area=$('moreArea');
+
+ if(!area) return;
+
+ area.innerHTML=`
+
+ <div class="card">
+
+  <div class="row">
+
+   <div><b>🎡 گردونه شانس</b><p class="section-desc" style="margin:5px 0 0">شانس خودت رو امتحان کن.</p></div>
+
+   <button class="btn btn-small btn-purple" onclick="showPage('spin')">ورود</button>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <div class="row">
+
+   <div><b>🎯 مأموریت‌ها</b><p class="section-desc" style="margin:5px 0 0">چالش‌های باشگاه.</p></div>
+
+   <button class="btn btn-small" onclick="showPage('missions')">مشاهده</button>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <div class="row">
+
+   <div><b>📰 اخبار باشگاه</b><p class="section-desc" style="margin:5px 0 0">تازه‌ترین اطلاعیه‌ها.</p></div>
+
+   <button class="btn btn-small" onclick="showPage('news')">مشاهده</button>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <div class="row">
+
+   <div><b>💬 پیام‌ها</b><p class="section-desc" style="margin:5px 0 0">پیام‌های باشگاه.</p></div>
+
+   <button class="btn btn-small" onclick="showPage('messages')">مشاهده</button>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <div class="row">
+
+   <div><b>🛠 مدیریت</b><p class="section-desc" style="margin:5px 0 0">ویژه مدیر باشگاه.</p></div>
+
+   <button class="btn btn-small btn-gold" onclick="showPage('admin')">ورود</button>
+
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <a href="https://t.me/justcilence" target="_blank" style="color:var(--gold);text-decoration:none;font-size:13px">📨 ارتباط با آرایشگاه در تلگرام</a>
+
+ </div>`;
+
+}
+
+</script><script>
+
+/* صفحه های تکمیلی */
+
+function createExtraPages(){
+
+ const main=$('mainContent');
+
+ if(!main) return;
+
+ const pages=[
+
+  ['spin','گردونه شانس 🎡'],
+
+  ['missions','مأموریت‌ها 🎯'],
+
+  ['news','اخبار باشگاه 📰'],
+
+  ['messages','پیام‌های من 💬'],
+
+  ['history','تاریخچه مراجعه 🕒'],
+
+  ['avatar','آواتار من 🎭']
+
+ ];
+
+ pages.forEach(([id,title])=>{
+
+  if($('page-'+id)) return;
+
+  const section=document.createElement('section');
+
+  section.id='page-'+id;
+
+  section.className='page';
+
+  section.innerHTML=`<div class="section-title">${title}</div><div id="${id}Area"></div>`;
+
+  main.appendChild(section);
+
+ });
+
+}
+
+/* گردونه شانس */
+
+function renderSpin(){
+
+ const area=$('spinArea');
+
+ if(!area) return;
+
+ area.innerHTML=`
+
+ <div class="card" style="text-align:center">
+
+  <div id="wheelDisplay" style="
+
+   width:220px;height:220px;max-width:75vw;max-height:75vw;
+
+   margin:10px auto 20px;border-radius:50%;
+
+   border:8px solid var(--gold);
+
+   background:conic-gradient(
+
+    #e94560 0deg 60deg,
+
+    #7655c9 60deg 120deg,
+
+    #e9a23b 120deg 180deg,
+
+    #3c9b8b 180deg 240deg,
+
+    #7655c9 240deg 300deg,
+
+    #e94560 300deg 360deg);
+
+   display:flex;align-items:center;justify-content:center;
+
+   font-size:42px;box-shadow:0 0 25px #0005">
+
+   🎡
+
+  </div>
+
+  <p class="section-desc">برای شرکت در گردونه با مدیر باشگاه هماهنگ کن.</p>
+
+  <button class="btn btn-gold" onclick="notify('گردونه در انتظار فعال‌سازی توسط مدیر است')">چرخاندن گردونه</button>
+
+ </div>`;
+
+}
+
+/* مأموریت ها */
+
+function renderMissions(){
+
+ const area=$('missionsArea');
+
+ if(!area) return;
+
+ const missions=[
+
+  ['اولین مراجعه','اولین تجربه حضور در باشگاه'],
+
+  ['مشتری وفادار','۵ بار مراجعه به آرایشگاه'],
+
+  ['عضو ویژه','رسیدن به ۵۰۰ امتیاز']
+
+ ];
+
+ area.innerHTML=missions.map((m,i)=>`
+
+ <div class="card">
+
+  <div class="row">
+
+   <b>${['🥉','🥈','👑'][i]} ${m[0]}</b>
+
+   <span class="badge">مأموریت</span>
+
+  </div>
+
+  <p class="section-desc" style="margin:8px 0 0">${m[1]}</p>
+
+ </div>
+
+ `).join('');
+
+}
+
+/* اخبار */
+
+function renderNews(){
+
+ const area=$('newsArea');
+
+ if(!area) return;
+
+ if(!clubNews.length){
+
+  area.innerHTML='<div class="empty-state">هنوز خبری منتشر نشده است.</div>';
+
+  return;
+
+ }
+
+ area.innerHTML=clubNews.map(item=>`
+
+ <div class="card">
+
+  <b>${escapeHTML(item.title||'اطلاعیه باشگاه')}</b>
+
+  <p style="font-size:12px;line-height:2;color:var(--muted);margin-top:10px">
+
+   ${escapeHTML(item.content||item.message||'')}
+
+  </p>
+
+  <div class="divider"></div>
+
+  <span class="badge">${escapeHTML(item.created_at?new Date(item.created_at).toLocaleDateString('fa-IR'):'باشگاه مشتریان')}</span>
+
+ </div>
+
+ `).join('');
+
+}
+
+/* پیام ها */
+
+function renderMessages(){
+
+ const area=$('messagesArea');
+
+ if(!area) return;
+
+ area.innerHTML=`
+
+ <div class="card">
+
+  <label class="field-label">پیام جدید برای مدیریت</label>
+
+  <textarea class="input" id="newClubMessage" rows="4" placeholder="پیامت رو بنویس..."></textarea>
+
+  <button class="btn" onclick="sendClubMessage()">ارسال پیام</button>
+
+ </div>
+
+ <div class="section-title">پیام‌های قبلی</div>
+
+ <div id="messageList"></div>`;
+
+ const list=$('messageList');
+
+ if(!clubMessages.length){
+
+  list.innerHTML='<div class="empty-state">هنوز پیامی نداری.</div>';
+
+ }else{
+
+  list.innerHTML=clubMessages.map(m=>`
+
+   <div class="card">
+
+    <p style="font-size:12px;line-height:2">${escapeHTML(m.message||m.content||'')}</p>
+
+    <div class="divider"></div>
+
+    <span class="badge">${escapeHTML(m.created_at?new Date(m.created_at).toLocaleDateString('fa-IR'):'پیام')}</span>
+
+   </div>
+
+  `).join('');
+
+ }
+
+}
+
+async function sendClubMessage(){
+
+ const message=$('newClubMessage')?.value.trim();
+
+ if(!message) return notify('متن پیام رو بنویس');
+
+ const {data,error}=await db.from('club_messages').insert({
+
+  user_id:currentUser.id,
+
+  message,
+
+  created_at:new Date().toISOString()
+
+ }).select().single();
+
+ if(error){
+
+  notify('ارسال پیام ناموفق بود: '+error.message);
+
+  return;
+
+ }
+
+ clubMessages.unshift(data);
+
+ renderMessages();
+
+ notify('پیامت ارسال شد');
+
+}
+
+/* تاریخچه */
+
+function renderHistory(){
+
+ const area=$('historyArea');
+
+ if(!area) return;
+
+ const visits=Number(clubProfile?.visits||0);
+
+ area.innerHTML=`
+
+ <div class="card">
+
+  <div class="row">
+
+   <b>تعداد کل مراجعات</b>
+
+   <strong style="color:var(--gold)">${faNumber(visits)}</strong>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="section-desc" style="margin:0">
+
+   تاریخچه دقیق ورود و خروج بعد از فعال‌سازی سیستم ثبت مراجعه توسط مدیریت نمایش داده می‌شود.
+
+  </p>
+
+ </div>`;
+
+}
+
+/* آواتار */
+
+function renderAvatar(){
+
+ const area=$('avatarArea');
+
+ if(!area) return;
+
+ const avatars=['💈','😎','🧔','🦁','👑','🎩','🔥','⚡'];
+
+ const selected=clubProfile?.avatar||'💈';
+
+ area.innerHTML=`
+
+ <div class="card" style="text-align:center">
+
+  <div id="avatarPreview" style="font-size:75px;margin:15px">${escapeHTML(selected)}</div>
+
+  <h3>آواتار اختصاصی من</h3>
+
+  <p class="section-desc" style="margin:8px 0">یکی از آواتارها رو انتخاب کن.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+
+   ${avatars.map(a=>`
+
+    <button class="icon-btn" style="width:100%;height:55px;font-size:25px"
+
+     onclick="selectAvatar('${a}')">${a}</button>
+
+   `).join('')}
+
+  </div>
+
+ </div>`;
+
+}
+
+async function selectAvatar(avatar){
+
+ if(!currentUser) return;
+
+ const {error}=await db.from('club_profiles')
+
+  .update({avatar})
+
+  .eq('auth_id',currentUser.id);
+
+ if(error){
+
+  notify('ذخیره آواتار ناموفق بود: '+error.message);
+
+  return;
+
+ }
+
+ clubProfile.avatar=avatar;
+
+ renderAvatar();
+
+ notify('آواتارت ذخیره شد ✨');
+
+}
+
+/* پنل مدیریت */
+
+function renderAdmin(){
+
+ const area=$('adminArea');
+
+ if(!area) return;
+
+ if(!isAdmin){
+
+  area.innerHTML=`
+
+   <div class="card" style="text-align:center">
+
+    <div style="font-size:38px">🔒</div>
+
+    <h3 style="margin:12px">دسترسی مدیریت</h3>
+
+    <p class="section-desc">این قسمت فقط برای مدیر باشگاه فعال است.</p>
 
    </div>`;
 
@@ -3052,167 +2500,117 @@ async function renderAdmin(){
 
  }
 
- $('appContent').innerHTML=`
+ area.innerHTML=`
 
- <div class="page">
+ <div class="card">
 
-  <h2 class="page-title">پنل مدیریت 👑</h2>
+  <h3>مدیریت باشگاه 👑</h3>
 
-  <p class="page-subtitle">مدیریت اعضا و امکانات باشگاه Barbersobihz</p>
+  <p class="section-desc" style="margin:8px 0 0">مدیریت درخواست‌ها، اعضا و محتوا.</p>
 
-  <div class="grid-2">
+ </div>
 
-   <div class="stat">
+ <div class="card">
 
-    <strong>${clubGallery.length.toLocaleString('fa-IR')}</strong>
+  <h3 style="margin-bottom:12px">درخواست‌های رزرو</h3>
 
-    <span>نمونه‌کارها</span>
+  <div id="adminBookings"></div>
 
-   </div>
+ </div>
 
-   <div class="stat">
+ <div class="card">
 
-    <strong>${clubServices.length.toLocaleString('fa-IR')}</strong>
+  <h3 style="margin-bottom:12px">افزودن خبر</h3>
 
-    <span>خدمات</span>
+  <input class="input" id="adminNewsTitle" placeholder="عنوان خبر">
 
-   </div>
+  <textarea class="input" id="adminNewsContent" rows="3" placeholder="متن خبر"></textarea>
 
-  </div>
+  <button class="btn" onclick="publishNews()">انتشار خبر</button>
 
-  <div class="card" style="margin-top:15px">
+ </div>
 
-   <div class="card-title">مدیریت نوبت‌ها</div>
+ <div class="card">
 
-   <button class="btn btn-gold full" onclick="loadAdminBookings()">مشاهده درخواست‌های نوبت</button>
+  <h3 style="margin-bottom:12px">افزودن خدمت</h3>
 
-   <div id="adminBookings" style="margin-top:15px"></div>
+  <input class="input" id="adminServiceName" placeholder="نام خدمت">
 
-  </div>
+  <input class="input" id="adminServicePrice" type="number" placeholder="قیمت به تومان">
 
-  <div class="card">
+  <button class="btn btn-purple" onclick="addService()">ثبت خدمت</button>
 
-   <div class="card-title">جستجوی اعضا</div>
+ </div>
 
-   <input class="field" id="memberSearch" placeholder="شماره عضویت یا نام عضو">
+ <div class="card">
 
-   <button class="btn btn-gold full" style="margin-top:10px" onclick="searchMembers()">جستجو</button>
+  <h3 style="margin-bottom:12px">افزودن تصویر به گالری</h3>
 
-   <div id="memberResults" style="margin-top:12px"></div>
+  <input class="input" id="adminGalleryTitle" placeholder="عنوان تصویر">
 
-  </div>
+  <input class="input" id="adminGalleryFile" type="file" accept="image/*">
 
-  <div class="card">
+  <button class="btn btn-gold" onclick="uploadGalleryImage()">بارگذاری تصویر</button>
 
-   <div class="card-title">افزودن نمونه‌کار به گالری</div>
-
-   <div class="input-group">
-
-    <label>عنوان نمونه‌کار</label>
-
-    <input class="field" id="galleryTitle" placeholder="مثلاً فید کلاسیک">
-
-   </div>
-
-   <div class="input-group">
-
-    <label>انتخاب عکس یا ویدیو</label>
-
-    <input class="field" id="galleryFile" type="file" accept="image/*,video/*">
-
-   </div>
-
-   <button class="btn btn-gold full" onclick="uploadGallery()">بارگذاری در گالری</button>
-
-   <p class="muted small">فایل در فضای ذخیره‌سازی Supabase قرار می‌گیرد.</p>
-
-  </div>
-
-  <div class="card">
-
-   <div class="card-title">مدیریت خدمات و قیمت‌ها</div>
-
-   <div class="input-group">
-
-    <label>نام خدمت</label>
-
-    <input class="field" id="serviceName" placeholder="نام خدمت جدید">
-
-   </div>
-
-   <div class="input-group">
-
-    <label>قیمت به تومان</label>
-
-    <input class="field" id="servicePrice" type="number" placeholder="مثلاً ۵۰۰۰۰۰">
-
-   </div>
-
-   <button class="btn btn-gold full" onclick="addService()">افزودن خدمت</button>
-
-   <div id="adminServiceList" style="margin-top:12px">
-
-    ${renderAdminServiceList()}
-
-   </div>
-
-  </div>
-
-  <div class="card">
-
-   <div class="card-title">انتشار خبر یا اطلاعیه</div>
-
-   <div class="input-group">
-
-    <label>عنوان خبر</label>
-
-    <input class="field" id="newsTitle" placeholder="عنوان اطلاعیه">
-
-   </div>
-
-   <div class="input-group">
-
-    <label>متن خبر</label>
-
-    <textarea class="field" id="newsBody" placeholder="متن اطلاعیه را بنویس..."></textarea>
-
-   </div>
-
-   <button class="btn btn-gold full" onclick="publishNews()">انتشار خبر</button>
-
-  </div>
-
-  <div class="card">
-
-   <div class="card-title">ابزارهای مدیریت</div>
-
-   <button class="btn btn-dark full" onclick="loadClub()">بارگذاری مجدد اطلاعات</button>
-
-   <button class="btn btn-dark full" style="margin-top:9px" onclick="renderPage('home')">بازگشت به سایت</button>
-
-  </div>
+  <p class="section-desc" style="margin:10px 0 0">تصاویر در فضای ذخیره‌سازی barber-gallery ذخیره می‌شوند.</p>
 
  </div>`;
 
+ renderAdminBookings();
+
 }
 
-function renderAdminServiceList(){
+async function renderAdminBookings(){
 
- if(!clubServices.length)return '<p class="muted small">خدمتی ثبت نشده است.</p>';
+ const list=$('adminBookings');
 
- return clubServices.map(service=>`
+ if(!list||!isAdmin) return;
 
-  <div class="service-row">
+ const {data,error}=await db.from('club_bookings')
 
-   <div>
+  .select('*')
 
-    <strong>${escapeHTML(service.name)}</strong>
+  .order('created_at',{ascending:false})
 
-    <div class="muted small">${money(service.price)}</div>
+  .limit(50);
+
+ if(error){
+
+  list.innerHTML='<div class="empty-state">دریافت رزروها ناموفق بود.</div>';
+
+  return;
+
+ }
+
+ if(!data?.length){
+
+  list.innerHTML='<div class="empty-state">درخواستی وجود ندارد.</div>';
+
+  return;
+
+ }
+
+ list.innerHTML=data.map(b=>`
+
+  <div class="card" style="background:var(--bg2)">
+
+   <b>${escapeHTML(b.member_name||'عضو')}</b>
+
+   <p class="section-desc" style="margin:7px 0">
+
+    ${escapeHTML(b.service||'')} · ${escapeHTML(b.booking_date||'')} · ${escapeHTML(b.booking_time||'')}
+
+   </p>
+
+   <span class="badge">${escapeHTML(b.status||'pending')}</span>
+
+   <div class="row" style="margin-top:12px">
+
+    <button class="btn btn-small" onclick="updateBookingStatus('${b.id}','approved')">تأیید</button>
+
+    <button class="btn btn-small btn-outline" onclick="updateBookingStatus('${b.id}','cancelled')">لغو</button>
 
    </div>
-
-   <button class="btn btn-danger" onclick="deleteService('${escapeHTML(service.id||'')}')">حذف</button>
 
   </div>
 
@@ -3220,469 +2618,241 @@ function renderAdminServiceList(){
 
 }
 
-/* ---------- مدیریت نوبت‌ها ---------- */
-
-async function loadAdminBookings(){
-
- const box=$('adminBookings');
-
- if(!box)return;
-
- box.innerHTML='<div class="loading">در حال دریافت نوبت‌ها...</div>';
-
- try{
-
-  const {data,error}=await db
-
-   .from('club_bookings')
-
-   .select('*')
-
-   .order('appointment_date',{ascending:true});
-
-  if(error)throw error;
-
-  if(!data?.length){
-
-   box.innerHTML='<div class="empty">درخواستی ثبت نشده است.</div>';
-
-   return;
-
-  }
-
-  box.innerHTML=data.map(booking=>`
-
-   <div class="card">
-
-    <strong>${escapeHTML(booking.service_name||'خدمت')}</strong>
-
-    <p class="muted small">
-
-     تاریخ: ${escapeHTML(booking.appointment_date||'—')}
-
-     <br>
-
-     ساعت: ${escapeHTML(booking.appointment_time||'—')}
-
-     <br>
-
-     وضعیت: ${escapeHTML(booking.status||'pending')}
-
-     <br>
-
-     توضیحات: ${escapeHTML(booking.note||'—')}
-
-    </p>
-
-    <div class="grid-2">
-
-     <button class="btn btn-gold" onclick="updateBookingStatus('${escapeHTML(booking.id)}','confirmed')">تأیید</button>
-
-     <button class="btn btn-danger" onclick="updateBookingStatus('${escapeHTML(booking.id)}','cancelled')">لغو</button>
-
-    </div>
-
-   </div>
-
-  `).join('');
-
- }catch(error){
-
-  console.error(error);
-
-  box.innerHTML='<p class="muted">خطا در دریافت نوبت‌ها: '+escapeHTML(error.message)+'</p>';
-
- }
-
-}
-
 async function updateBookingStatus(id,status){
 
- if(!isAdmin)return;
+ const {error}=await db.from('club_bookings')
 
- try{
+  .update({status})
 
-  const {error}=await db
+  .eq('id',id);
 
-   .from('club_bookings')
+ if(error){
 
-   .update({status})
-
-   .eq('id',id);
-
-  if(error)throw error;
-
-  toast('وضعیت نوبت تغییر کرد');
-
-  loadAdminBookings();
-
- }catch(error){
-
-  toast(error.message||'تغییر وضعیت انجام نشد');
-
- }
-
-}
-
-/* ---------- جستجوی اعضا ---------- */
-
-async function searchMembers(){
-
- if(!isAdmin)return;
-
- const query=$('memberSearch')?.value.trim();
-
- const box=$('memberResults');
-
- if(!query){
-
-  toast('نام یا شماره عضویت را وارد کن');
+  notify('تغییر وضعیت ناموفق بود: '+error.message);
 
   return;
 
  }
 
- box.innerHTML='<div class="loading">در حال جستجو...</div>';
+ notify('وضعیت رزرو تغییر کرد');
 
- try{
-
-  const {data,error}=await db
-
-   .from('club_profiles')
-
-   .select('*')
-
-   .or('full_name.ilike.%'+query+'%,member_code.ilike.%'+query+'%')
-
-   .limit(20);
-
-  if(error)throw error;
-
-  if(!data?.length){
-
-   box.innerHTML='<div class="empty">عضوی پیدا نشد.</div>';
-
-   return;
-
-  }
-
-  box.innerHTML=data.map(member=>`
-
-   <div class="card">
-
-    <strong>${escapeHTML(member.full_name||'بدون نام')}</strong>
-
-    <p class="muted small">
-
-     کد عضویت: ${escapeHTML(member.member_code||'—')}
-
-     <br>
-
-     تلفن: ${escapeHTML(member.phone||'—')}
-
-     <br>
-
-     امتیاز: ${Number(member.points||0).toLocaleString('fa-IR')}
-
-     <br>
-
-     مراجعه: ${Number(member.visits||0).toLocaleString('fa-IR')}
-
-    </p>
-
-    <div class="input-group">
-
-     <label>تنظیم امتیاز عضو</label>
-
-     <input class="field" type="number" id="points-${escapeHTML(member.id)}" value="${Number(member.points||0)}">
-
-    </div>
-
-    <button class="btn btn-gold full" onclick="updateMemberPoints('${escapeHTML(member.auth_id)}','${escapeHTML(member.id)}')">ذخیره امتیاز</button>
-
-   </div>
-
-  `).join('');
-
- }catch(error){
-
-  console.error(error);
-
-  box.innerHTML='<p class="muted">'+escapeHTML(error.message)+'</p>';
-
- }
+ await renderAdminBookings();
 
 }
-
-async function updateMemberPoints(authId,profileId){
-
- if(!isAdmin)return;
-
- const input=$('points-'+profileId);
-
- const points=Number(input?.value);
-
- if(!Number.isFinite(points)||points<0){
-
-  toast('مقدار امتیاز معتبر نیست');
-
-  return;
-
- }
-
- try{
-
-  const {error}=await db
-
-   .from('club_profiles')
-
-   .update({points})
-
-   .eq('auth_id',authId);
-
-  if(error)throw error;
-
-  toast('امتیاز عضو به‌روزرسانی شد');
-
- }catch(error){
-
-  toast(error.message||'ذخیره امتیاز انجام نشد');
-
- }
-
-}
-
-/* ---------- بارگذاری گالری ---------- */
-
-async function uploadGallery(){
-
- if(!isAdmin)return;
-
- const file=$('galleryFile')?.files?.[0];
-
- const title=$('galleryTitle')?.value.trim()||'نمونه کار جدید';
-
- if(!file){
-
-  toast('ابتدا یک فایل انتخاب کن');
-
-  return;
-
- }
-
- if(file.size>50*1024*1024){
-
-  toast('حجم فایل باید کمتر از ۵۰ مگابایت باشد');
-
-  return;
-
- }
-
- const button=document.querySelector('[onclick="uploadGallery()"]');
-
- if(button){
-
-  button.disabled=true;
-
-  button.textContent='در حال بارگذاری...';
-
- }
-
- try{
-
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-
-  const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safeName;
-
-  const {error:uploadError}=await db.storage
-
-   .from('barber-gallery')
-
-   .upload(path,file,{upsert:false});
-
-  if(uploadError)throw uploadError;
-
-  const {data:urlData}=db.storage
-
-   .from('barber-gallery')
-
-   .getPublicUrl(path);
-
-  const url=urlData.publicUrl;
-
-  const {error:insertError}=await db
-
-   .from('club_gallery')
-
-   .insert({
-
-    title,
-
-    image_url:url
-
-   });
-
-  if(insertError)throw insertError;
-
-  await loadGallery();
-
-  toast('نمونه‌کار به گالری اضافه شد');
-
-  renderPage('gallery');
-
- }catch(error){
-
-  console.error(error);
-
-  toast(error.message||'بارگذاری انجام نشد');
-
-  if(button){
-
-   button.disabled=false;
-
-   button.textContent='بارگذاری در گالری';
-
-  }
-
- }
-
-}
-
-/* ---------- مدیریت خدمات ---------- */
-
-async function addService(){
-
- if(!isAdmin)return;
-
- const name=$('serviceName')?.value.trim();
-
- const price=Number($('servicePrice')?.value);
-
- if(!name||!Number.isFinite(price)||price<=0){
-
-  toast('نام و قیمت معتبر وارد کن');
-
-  return;
-
- }
-
- try{
-
-  const {error}=await db
-
-   .from('club_services')
-
-   .insert({name,price});
-
-  if(error)throw error;
-
-  await loadServices();
-
-  toast('خدمت اضافه شد');
-
-  renderAdmin();
-
- }catch(error){
-
-  toast(error.message||'افزودن خدمت انجام نشد');
-
- }
-
-}
-
-async function deleteService(id){
-
- if(!isAdmin||!id)return;
-
- if(!confirm('این خدمت حذف شود؟'))return;
-
- try{
-
-  const {error}=await db
-
-   .from('club_services')
-
-   .delete()
-
-   .eq('id',id);
-
-  if(error)throw error;
-
-  await loadServices();
-
-  toast('خدمت حذف شد');
-
-  renderAdmin();
-
- }catch(error){
-
-  toast(error.message||'حذف خدمت انجام نشد');
-
- }
-
-}
-
-/* ---------- انتشار اخبار ---------- */
 
 async function publishNews(){
 
- if(!isAdmin)return;
+ const title=$('adminNewsTitle')?.value.trim();
 
- const title=$('newsTitle')?.value.trim();
+ const content=$('adminNewsContent')?.value.trim();
 
- const body=$('newsBody')?.value.trim();
+ if(!title||!content) return notify('عنوان و متن خبر رو وارد کن');
 
- if(!title||!body){
+ const {error}=await db.from('club_news').insert({
 
-  toast('عنوان و متن خبر رو وارد کن');
+  title,
+
+  content,
+
+  created_at:new Date().toISOString()
+
+ });
+
+ if(error) return notify('انتشار خبر ناموفق بود: '+error.message);
+
+ notify('خبر منتشر شد');
+
+ await loadClubData();
+
+ renderNews();
+
+}
+
+async function addService(){
+
+ const name=$('adminServiceName')?.value.trim();
+
+ const price=Number($('adminServicePrice')?.value);
+
+ if(!name||!price) return notify('نام و قیمت خدمت رو وارد کن');
+
+ const {error}=await db.from('club_services').insert({name,price});
+
+ if(error) return notify('ثبت خدمت ناموفق بود: '+error.message);
+
+ notify('خدمت اضافه شد');
+
+ await loadClubData();
+
+ renderBooking();
+
+}
+
+async function uploadGalleryImage(){
+
+ const file=$('adminGalleryFile')?.files?.[0];
+
+ const title=$('adminGalleryTitle')?.value.trim()||'نمونه کار جدید';
+
+ if(!file) return notify('ابتدا تصویر رو انتخاب کن');
+
+ if(file.size>50*1024*1024){
+
+  return notify('حجم تصویر بیشتر از ۵۰ مگابایت است');
+
+ }
+
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+
+ const path=Date.now()+'_'+safeName;
+
+ const {error:uploadError}=await db.storage
+
+  .from('barber-gallery')
+
+  .upload(path,file,{upsert:false});
+
+ if(uploadError){
+
+  return notify('بارگذاری ناموفق بود: '+uploadError.message);
+
+ }
+
+ const {data:urlData}=db.storage
+
+  .from('barber-gallery')
+
+  .getPublicUrl(path);
+
+ const {error}=await db.from('club_gallery').insert({
+
+  title,
+
+  image_url:urlData.publicUrl,
+
+  created_at:new Date().toISOString()
+
+ });
+
+ if(error){
+
+  notify('تصویر بارگذاری شد اما ثبت در گالری ناموفق بود: '+error.message);
 
   return;
 
  }
 
- try{
+ notify('تصویر به گالری اضافه شد 📸');
 
-  const {error}=await db
+ await loadClubData();
 
-   .from('club_news')
-
-   .insert({title,body});
-
-  if(error)throw error;
-
-  await loadNews();
-
-  toast('خبر منتشر شد');
-
-  renderAdmin();
-
- }catch(error){
-
-  toast(error.message||'انتشار خبر انجام نشد');
-
- }
+ renderGallery();
 
 }
 
-/* ---------- اتصال نهایی ---------- */
+/* تکمیل صفحات */
 
-async function startClub(){
+const oldShowPage=showPage;
 
- const {data:{session}}=await db.auth.getSession();
+showPage=function(name,button){
 
- if(session){
+ createExtraPages();
 
-  await loadClub();
+ oldShowPage(name,button);
 
- }else{
+ if(name==='spin') renderSpin();
 
-  showAuth();
+ if(name==='missions') renderMissions();
+
+ if(name==='news') renderNews();
+
+ if(name==='messages') renderMessages();
+
+ if(name==='history') renderHistory();
+
+ if(name==='avatar') renderAvatar();
+
+ if(name==='admin') renderAdmin();
+
+};
+
+/* اجرای اولیه صفحات تکمیلی */
+
+createExtraPages();
+
+</script><script>
+
+/* اجرای نهایی باشگاه */
+
+async function initializeClub(){
+
+ createExtraPages();
+
+ if(isAdmin){
+
+  const nav=$('adminNav');
+
+  if(nav) nav.classList.remove('hidden');
 
  }
 
+ await startClub();
+
 }
 
-startClub();
+/* به‌روزرسانی بخش بیشتر */
+
+const previousRenderMore=renderMore;
+
+renderMore=function(){
+
+ previousRenderMore();
+
+ const area=$('moreArea');
+
+ if(!area) return;
+
+ if(isAdmin){
+
+  const adminButton=document.createElement('button');
+
+  adminButton.className='btn btn-gold';
+
+  adminButton.style.marginTop='10px';
+
+  adminButton.textContent='👑 ورود به پنل مدیریت';
+
+  adminButton.onclick=()=>showPage('admin');
+
+  area.appendChild(adminButton);
+
+ }
+
+};
+
+/* اصلاح نمایش کارت پس از ورود */
+
+const previousUpdateHome=updateHome;
+
+updateHome=function(){
+
+ previousUpdateHome();
+
+ if($('homeMemberName')&&clubProfile){
+
+  $('homeMemberName').textContent=clubProfile.full_name||'عضو باشگاه';
+
+ }
+
+};
+
+/* شروع برنامه */
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+ initializeClub();
+
+});
 
 </script>
 
