@@ -83,7 +83,8 @@ input,textarea,select{min-width:0;max-width:100%}
 .avatar-3d.hair-short .hair{height:30px;top:42px;border-radius:55% 55% 18% 18%}
 .avatar-3d.hair-pompadour .hair{height:57px;top:25px;border-radius:60% 55% 25% 15%;clip-path:polygon(0 60%,8% 30%,28% 8%,55% 0,84% 18%,100% 48%,92% 100%,8% 100%)}
 .avatar-3d.hair-silver .hair{height:47px}
-.avatar-3d .eye{position:absolute;z-index:9;top:39px;width:13px;height:8px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #4c291e;transform:translateZ(30px)}.avatar-3d .eye i{display:block;width:5px;height:6px;border-radius:50%;background:#251710;margin:1px auto}
+.avatar-3d .eye{position:absolute;z-index:9;top:39px;width:13px;height:8px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #4c291e;transform:translateZ(30px)}
+.avatar-3d .eye i{display:block;width:5px;height:6px;border-radius:50%;background:#251710;margin:1px auto}
 .avatar-3d .eye-l{left:17px}.avatar-3d .eye-r{right:17px}
 .avatar-3d .eyebrow{position:absolute;z-index:9;top:32px;width:17px;height:4px;border-radius:50%;background:#39241b;transform:translateZ(31px)}.avatar-3d .eyebrow-l{left:15px}.avatar-3d .eyebrow-r{right:15px}
 .avatar-3d .nose{position:absolute;z-index:9;top:48px;left:34px;width:8px;height:14px;border-right:2px solid #a7664d;border-bottom:2px solid #a7664d;border-radius:0 0 7px 0;transform:translateZ(31px)}
@@ -99,10 +100,36 @@ input,textarea,select{min-width:0;max-width:100%}
 .avatar-3d .glasses{position:absolute;z-index:12;top:82px;left:62px;width:69px;height:20px;border:3px solid #d7b15e;border-radius:7px;transform:translateZ(38px);background:#10182055}.avatar-3d .glasses:after{content:'';position:absolute;left:30px;top:6px;width:8px;border-top:2px solid #d7b15e}
 .avatar-3d .hat{position:absolute;z-index:13;top:28px;left:54px;width:86px;height:23px;border-radius:50% 50% 12% 12%;background:linear-gradient(#282b32,#08090c);border-bottom:5px solid #c49b4c;transform:translateZ(35px)}
 .avatar-3d .chain3d{position:absolute;left:31px;top:5px;width:43px;height:30px;border:3px solid #e4bd65;border-top:0;border-radius:0 0 50% 50%;display:none}
-.avatar-3d .shirt-collar{position:absolute;left:38px;top:0;width:28px;height:20px;border-left:3px solid #bba06c;border-right:3px solid #bba06c;transform:skewY(20deg)}
-.avatar-3d .shirt-line{position:absolute;left:51px;top:18px;height:68px;border-left:1px solid #d8c18c66}
+.avatar-3d .shirt-collar{position:absolute;left:38px;top:0;width:28px;height:20px;border-left:3px solid #bba06c;border-right:3px solid #bba06c;transform:skewY(20deg)}.avatar-3d .shirt-line{position:absolute;left:51px;top:18px;height:68px;border-left:1px solid #d8c18c66}
 .avatar-3d .shirt-button{position:absolute;left:47px;width:5px;height:5px;border-radius:50%;background:#d8b15e}.avatar-3d .b1{top:32px}.avatar-3d .b2{top:50px}
 .avatar-3d .badge3d{position:absolute;z-index:20;right:0;top:170px;color:#f4d58c;font-size:10px;text-shadow:0 2px 5px #000}
+
+/* SIMPLE 2D AVATAR — stable, visible layers */
+.avatar-stage{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 10px 18px;min-height:360px!important;}
+.avatar-stage:before{left:50%;transform:translateX(-50%);}
+.avatar-simple{position:relative!important;width:220px!important;height:300px!important;display:flex!important;justify-content:center;align-items:flex-start;filter:drop-shadow(0 10px 10px #0008);animation:none!important;transform:none!important;}
+.simple-person{position:relative;width:180px;height:290px;}
+.simple-head{position:absolute;z-index:5;top:39px;left:54px;width:72px;height:83px;border-radius:44% 44% 48% 48%;background:linear-gradient(110deg,#a96e50,#efbd98 48%,#c88b68);box-shadow:inset -5px -5px 8px #60351f55;}
+.simple-ear{position:absolute;top:29px;width:13px;height:21px;border-radius:50%;background:#c98c6a;z-index:-1}.ear-left{left:-7px}.ear-right{right:-7px}
+.simple-hair{position:absolute;z-index:7;top:25px;left:49px;width:82px;height:43px;border-radius:48% 48% 22% 22%;background:#21150f;}
+.simple-eye{position:absolute;top:34px;width:12px;height:8px;border-radius:50%;background:#fff;z-index:9}.eye-left{left:16px}.eye-right{right:16px}.simple-eye i{display:block;width:5px;height:6px;border-radius:50%;background:#24160f;margin:1px auto}
+.simple-brow{position:absolute;top:27px;width:16px;height:3px;border-radius:5px;background:#39251a;z-index:9}.brow-left{left:14px}.brow-right{right:14px}
+.simple-nose{position:absolute;top:43px;left:34px;width:8px;height:12px;border-right:2px solid #a96d55;border-bottom:2px solid #a96d55;border-radius:0 0 6px 0;z-index:9}
+.simple-mouth{position:absolute;top:63px;left:28px;width:17px;height:6px;border-bottom:2px solid #8e4544;border-radius:50%;z-index:9}
+.simple-glasses{display:none;position:absolute;z-index:12;top:31px;left:7px;width:58px;height:18px;border:3px solid #d8b15e;border-radius:7px;background:#1117;box-shadow:0 0 0 1px #171717;}
+.simple-glasses:after{content:'';position:absolute;left:25px;top:5px;width:7px;border-top:2px solid #d8b15e}
+.simple-beard{position:absolute;z-index:8;left:8px;top:62px;width:56px;height:23px;border-radius:4px 4px 45% 45%;background:linear-gradient(90deg,#17110d,#493326,#17110d);clip-path:polygon(0 0,100% 0,88% 75%,50% 100%,12% 75%)}
+.simple-moustache{position:absolute;z-index:10;left:25px;top:61px;width:23px;height:8px;border-radius:50%;background:#24170f}
+.simple-neck{position:absolute;z-index:3;top:116px;left:78px;width:25px;height:27px;background:#c78b68;border-radius:5px}
+.simple-shirt{position:absolute;z-index:4;top:137px;left:39px;width:103px;height:91px;border-radius:25px 25px 8px 8px;background:#17191f;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);}
+.simple-shirt:before{content:'';position:absolute;top:0;left:40px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:19px solid #d4c6a4;}
+.shirt-mark{position:absolute;top:40px;left:49px;color:#d8b15e;font-weight:900;font-size:13px}
+.shirt-chain{display:none;position:absolute;top:9px;left:34px;width:34px;height:24px;border:2px solid #e4bd65;border-top:0;border-radius:0 0 50% 50%;}
+.simple-arm{position:absolute;z-index:2;top:145px;width:22px;height:78px;border-radius:15px;background:#c78b68}.arm-left{left:26px;transform:rotate(8deg)}.arm-right{right:26px;transform:rotate(-8deg)}
+.simple-leg{position:absolute;z-index:3;top:220px;width:31px;height:52px;background:#222630;border-radius:4px}.leg-left{left:58px}.leg-right{left:93px}
+.simple-shoe{position:absolute;z-index:4;top:264px;width:39px;height:16px;border-radius:7px 12px 5px 5px;background:#b78b49}.shoe-left{left:53px}.shoe-right{left:94px}
+.simple-cap{display:none;position:absolute;z-index:13;top:18px;left:47px;width:86px;height:25px;border-radius:50% 50% 8px 8px;background:#17191f;border-bottom:5px solid #d8b15e}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div></header>
@@ -133,7 +160,8 @@ input,textarea,select{min-width:0;max-width:100%}
 <div id="adminView" class="hidden">
  <div class="adminHead"><div class="bar"><div><div class="muted">BARBERSOBIHZ • CONTROL CENTER</div><h2>پنل مدیریت</h2></div><button class="ghost" onclick="closeAdmin()">خروج از مدیریت</button></div><p class="muted">مدیریت مشتریان، نوبت‌ها، گالری، پیام‌ها و تنظیمات سایت</p></div>
  <div class="tabs" id="adminTabs"><button class="active" data-tab="a-overview">نمای کلی</button><button data-tab="a-customers">مشتریان</button><button data-tab="a-bookings">نوبت‌ها</button><button data-tab="a-gallery">آپلود گالری</button><button data-tab="a-messages">پیام‌ها</button><button data-tab="a-rewards">جوایز</button><button data-tab="a-content">خدمات و اخبار</button><button data-tab="a-settings">تنظیمات</button></div>
- <section id="a-overview" class="section active"><div class="admin-metrics"><div class="stat">کل اعضا<b id="statUsers">0</b></div><div class="stat">مشتریان وفادار<b id="statLoyal">0</b></div><div class="stat">کم‌فعالیت<b id="statInactive">0</b></div><div class="stat">کارت منقضی<b id="statExpired">0</b></div><div class="stat">نوبت‌های در انتظار<b id="statBookings">0</b></div><div class="stat">پیام‌های بی‌پاسخ<b id="statMessages">0</b></div><div class="stat">رسانه‌های گالری<b id="statMedia">0</b></div><div class="stat">کل امتیاز اعضا<b id="statPoints">0</b></div></div><div class="card"><h3>گزارش دعوت‌ها و چک‌این</h3><div id="adminReferralReport" class="muted"></div><h3 style="margin-top:15px">راهنمای سریع</h3><p class="muted">برای افزودن نمونه‌کار وارد «آپلود گالری» شو. می‌تونی چند عکس یا ویدیو از گوشی انتخاب کنی. فایل‌ها در همین مرورگر ذخیره می‌شن.</p><div class="notice">نسخه رایگان و بدون بک‌اند است؛ اطلاعات بین گوشی‌های مختلف همگام‌سازی نمی‌شوند. برای باشگاه واقعی چنددستگاهی بعداً باید دیتابیس و فضای فایل مشترک اضافه شود.</div></div></section> <section id="a-customers" class="section"><div class="card"><h3>مدیریت مشتریان</h3><input id="customerSearch" placeholder="جستجوی نام یا کد عضویت" oninput="renderAdminCustomers()"><div id="adminCustomers"></div><hr><h3>افزایش / کسر امتیاز</h3><input id="pointMember" placeholder="کد عضویت"><input id="pointAmount" type="number" placeholder="مقدار امتیاز (برای کسر عدد منفی)"><input id="pointReason" placeholder="علت"><button onclick="changePoints()">ثبت امتیاز</button><hr style="border-color:var(--line);margin:18px 0"><h3>درخواست‌های نشان وفاداری</h3><div id="adminLoyaltyApprovals"></div><hr style="border-color:var(--line);margin:18px 0"><h3>مهر اختصاصی مدیریت SOBI</h3><p class="muted">برای ثبت مهر روی کارت مشتری، کد عضویت و عنوان مهر را وارد کن.</p><input id="stampMemberCode" placeholder="کد عضویت مشتری"><input id="stampCustomTitle" placeholder="عنوان مهر؛ مثلاً VIP ویژه"><button onclick="giveAdminStamp()">ثبت مهر روی کارت مشتری</button><div id="adminStampLog"></div></div></section>
+ <section id="a-overview" class="section active"><div class="admin-metrics"><div class="stat">کل اعضا<b id="statUsers">0</b></div><div class="stat">مشتریان وفادار<b id="statLoyal">0</b></div><div class="stat">کم‌فعالیت<b id="statInactive">0</b></div><div class="stat">کارت منقضی<b id="statExpired">0</b></div><div class="stat">نوبت‌های در انتظار<b id="statBookings">0</b></div><div class="stat">پیام‌های بی‌پاسخ<b id="statMessages">0</b></div><div class="stat">رسانه‌های گالری<b id="statMedia">0</b></div><div class="stat">کل امتیاز اعضا<b id="statPoints">0</b></div></div><div class="card"><h3>گزارش دعوت‌ها و چک‌این</h3><div id="adminReferralReport" class="muted"></div><h3 style="margin-top:15px">راهنمای سریع</h3><p class="muted">برای افزودن نمونه‌کار وارد «آپلود گالری» شو. می‌تونی چند عکس یا ویدیو از گوشی انتخاب کنی. فایل‌ها در همین مرورگر ذخیره می‌شن.</p><div class="notice">نسخه رایگان و بدون بک‌اند است؛ اطلاعات بین گوشی‌های مختلف همگام‌سازی نمی‌شوند. برای باشگاه واقعی چنددستگاهی بعداً باید دیتابیس و فضای فایل مشترک اضافه شود.</div></div></section>
+ <section id="a-customers" class="section"><div class="card"><h3>مدیریت مشتریان</h3><input id="customerSearch" placeholder="جستجوی نام یا کد عضویت" oninput="renderAdminCustomers()"><div id="adminCustomers"></div><hr><h3>افزایش / کسر امتیاز</h3><input id="pointMember" placeholder="کد عضویت"><input id="pointAmount" type="number" placeholder="مقدار امتیاز (برای کسر عدد منفی)"><input id="pointReason" placeholder="علت"><button onclick="changePoints()">ثبت امتیاز</button><hr style="border-color:var(--line);margin:18px 0"><h3>درخواست‌های نشان وفاداری</h3><div id="adminLoyaltyApprovals"></div><hr style="border-color:var(--line);margin:18px 0"><h3>مهر اختصاصی مدیریت SOBI</h3><p class="muted">برای ثبت مهر روی کارت مشتری، کد عضویت و عنوان مهر را وارد کن.</p><input id="stampMemberCode" placeholder="کد عضویت مشتری"><input id="stampCustomTitle" placeholder="عنوان مهر؛ مثلاً VIP ویژه"><button onclick="giveAdminStamp()">ثبت مهر روی کارت مشتری</button><div id="adminStampLog"></div></div></section>
  <section id="a-bookings" class="section"><div class="card"><h3>درخواست‌های نوبت</h3><div id="adminBookings"></div></div></section>
  <section id="a-gallery" class="section"><div class="card"><h3>آپلود عکس و ویدیو از گوشی 📤</h3><p class="muted">چند فایل را با هم انتخاب کن. فرمت‌های عکس و ویدیو پشتیبانی می‌شوند. برای این نسخه فایل‌ها در حافظه همین مرورگر می‌مانند.</p><input id="mediaFiles" type="file" accept="image/*,video/*" multiple><div class="field"><label>عنوان (اختیاری؛ برای همه فایل‌های انتخابی)</label><input id="mediaCaption" placeholder="مثلاً فید و استایل جدید"></div><button onclick="uploadMedia()">افزودن فایل‌های انتخاب‌شده</button><p id="uploadStatus" class="muted"></p><h3 style="margin-top:20px">فایل‌های گالری</h3><div class="gallery" id="adminGallery"></div></div></section>
  <section id="a-messages" class="section"><div class="card"><h3>صندوق پیام مشتریان</h3><div id="adminMessages"></div></div></section>
@@ -182,7 +210,8 @@ function openMedia(i,admin){let m=data.media[i];if(!m)return;$('viewerContent').
 function closeViewer(){$('viewer').classList.add('hidden');$('viewerContent').innerHTML=''}function deleteMedia(i){if(!confirm('این فایل از گالری حذف شود؟'))return;data.media.splice(i,1);save();renderAdmin();toast('فایل حذف شد')}
 function openAdmin(){let p=prompt('رمز ورود مدیریت را وارد کن:');if(p===null)return;if(p!==data.adminPass){toast('رمز مدیریت اشتباه است');return}$('authView').classList.add('hidden');$('customerView').classList.add('hidden');$('adminView').classList.remove('hidden');renderAdmin();switchTab('adminTabs','a-overview')}
 function closeAdmin(){$('adminView').classList.add('hidden');if(current&&user())$('customerView').classList.remove('hidden');else $('authView').classList.remove('hidden')}
-function renderAdmin(){if($('adminView').classList.contains('hidden'))return;$('statUsers').textContent=data.users.length;$('statBookings').textContent=data.bookings.filter(b=>b.status==='در انتظار تأیید').length;$('statMessages').textContent=data.messages.filter(m=>!m.readByAdmin).length;$('statMedia').textContent=data.media.length;renderAdminCustomers();$('adminBookings').innerHTML=data.bookings.slice().reverse().map(b=>`<div class="listitem"><b>${esc(nameOf(b.user))}</b><p>${esc(b.service)} • ${esc(b.date)} • ${esc(b.time)}</p><p class="muted">${esc(b.note)}<br>وضعیت: ${esc(b.status)}</p><div class="actions"><button class="good" onclick="bookingStatus(${b.id},'تأیید شد')">تأیید</button><button class="ghost" onclick="bookingStatus(${b.id},'انجام شد')">انجام شد</button><button class="danger" onclick="bookingStatus(${b.id},'لغو شد')">لغو</button></div></div>`).join('')||'<p class="muted">درخواستی ثبت نشده.</p>';$('adminGallery').innerHTML=data.media.map((m,i)=>mediaCard(m,i,true)).join('')||'<p class="muted">فایلی بارگذاری نشده.</p>';$('adminMessages').innerHTML=data.messages.slice().reverse().map(m=>{m.readByAdmin=true;return `<div class="listitem"><b>${esc(nameOf(m.user))}</b><p>${esc(m.text)}</p>${m.reply?`<div class="notice">پاسخ قبلی: ${esc(m.reply)}</div>`:''}<textarea id="reply${m.id}" placeholder="پاسخ مدیریت">${esc(m.reply)}</textarea><button onclick="reply(${m.id})">ارسال پاسخ</button></div>`}).join('')||'<p class="muted">پیامی وجود ندارد.</p>';$('adminRewards').innerHTML=data.rewards.map((r,i)=>`<div class="listitem">${esc(r.name)} — ${r.cost} امتیاز <button class="danger" onclick="removeReward(${i})">حذف</button></div>`).join('');$('adminServices').innerHTML=data.services.map((s,i)=>`<div class="listitem">${esc(s.name)} — ${esc(s.price)} <button class="danger" onclick="removeService(${i})">حذف</button></div>`).join('');$('adminNews').innerHTML=data.news.map((n,i)=>`<div class="listitem">${esc(n.title)} <button class="danger" onclick="removeNews(${i})">حذف</button></div>`).join('');$('settingBrand').value=data.brand;$('settingSlogan').value=data.slogan;$('settingColor').value=data.color;$('settingHours').value=data.hours;save()}
+function renderAdmin(){if($('adminView').classList.contains('hidden'))return;$('statUsers').textContent=data.users.length;$('statBookings').textContent=data.bookings.filter(b=>b.status==='در انتظار تأیید').length;$('statMessages').textContent=data.messages.filter(m=>!m.readByAdmin).length;$('statMedia').textContent=data.media.length;renderAdminCustomers();$('adminBookings').innerHTML=data.bookings.slice().reverse().map(b=>`<div class="listitem"><b>${esc(nameOf(b.user))}</b><p>${esc(b.service)} • ${esc(b.date)} • ${esc(b.time)}</p><p class="muted">${esc(b.note)}<br>وضعیت: ${esc(b.status)}</p><div class="actions"><button class="good" onclick="bookingStatus(${b.id},'تأیید شد')">تأیید</button><button class="ghost" onclick="bookingStatus(${b.id},'انجام شد')">انجام شد</button><button class="danger" onclick="bookingStatus(${b.id},'لغو شد')">لغو</button></div></div>`).join('')||'<p class="muted">درخواستی ثبت نشده.</p>';$('adminGallery').innerHTML=data.media.map((m,i)=>mediaCard(m,i,true)).join('')||'<p class="muted">فایلی بارگذاری نشده.</p>';
+$('adminMessages').innerHTML=data.messages.slice().reverse().map(m=>{m.readByAdmin=true;return `<div class="listitem"><b>${esc(nameOf(m.user))}</b><p>${esc(m.text)}</p>${m.reply?`<div class="notice">پاسخ قبلی: ${esc(m.reply)}</div>`:''}<textarea id="reply${m.id}" placeholder="پاسخ مدیریت">${esc(m.reply)}</textarea><button onclick="reply(${m.id})">ارسال پاسخ</button></div>`}).join('')||'<p class="muted">پیامی وجود ندارد.</p>';$('adminRewards').innerHTML=data.rewards.map((r,i)=>`<div class="listitem">${esc(r.name)} — ${r.cost} امتیاز <button class="danger" onclick="removeReward(${i})">حذف</button></div>`).join('');$('adminServices').innerHTML=data.services.map((s,i)=>`<div class="listitem">${esc(s.name)} — ${esc(s.price)} <button class="danger" onclick="removeService(${i})">حذف</button></div>`).join('');$('adminNews').innerHTML=data.news.map((n,i)=>`<div class="listitem">${esc(n.title)} <button class="danger" onclick="removeNews(${i})">حذف</button></div>`).join('');$('settingBrand').value=data.brand;$('settingSlogan').value=data.slogan;$('settingColor').value=data.color;$('settingHours').value=data.hours;save()}
 function nameOf(id){let u=data.users.find(x=>x.id===id);return u?u.first+' '+u.last:'مشتری حذف‌شده'}
 function renderAdminCustomers(){let q=($('customerSearch')?.value||'').toLowerCase();$('adminCustomers').innerHTML=data.users.filter(u=>(u.first+' '+u.last+' '+u.id+' '+u.phone).toLowerCase().includes(q)).map(u=>`<div class="listitem"><b>${esc(u.first)} ${esc(u.last)}</b><p class="muted">${esc(u.id)} • ${esc(u.phone||'بدون موبایل')}<br>امتیاز: ${u.points}</p><button class="ghost" onclick="$('pointMember').value='${esc(u.id)}'">انتخاب برای امتیاز</button></div>`).join('')||'<p class="muted">مشتری‌ای پیدا نشد.</p>'}
 function changePoints(){let u=data.users.find(x=>x.id===$('pointMember').value.trim()),n=Number($('pointAmount').value);if(!u||!Number.isInteger(n)||n===0)return toast('کد عضویت و مقدار امتیاز را بررسی کن');if(u.points+n<0)return toast('امتیاز مشتری منفی نمی‌شود');u.points+=n;logPoint(u.id,$('pointReason').value.trim()||'تغییر امتیاز توسط مدیریت',n);save();renderAdmin();toast('امتیاز ثبت شد')}
@@ -248,12 +277,13 @@ init();
  window.setClubLanguage=function(lang){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';localStorage.setItem('bsclub_lang',lang);if(lang==='en'){ $('slogan').textContent='Exclusive Customer Club';$('langEn').classList.add('good');$('langFa').classList.remove('good');toast('English selected — some legacy sections remain Persian in this prototype')}else{$('slogan').textContent=data.slogan||'باشگاه اختصاصی مشتریان';$('langFa').classList.add('good');$('langEn').classList.remove('good');toast('زبان فارسی انتخاب شد')}};
  // record completed visits when admin changes a booking to done
  const oldBookingStatus=window.bookingStatus;window.bookingStatus=function(id,status){const b=data.bookings.find(x=>x.id===id),was=b?.status;if(b&&status==='انجام شد'&&was!=='انجام شد'){const u=data.users.find(x=>x.id===b.user);if(u){u.visits=(u.visits||0)+1;u.lastVisit=new Date().toISOString();}}oldBookingStatus(id,status)};
+
  // Loyalty approval + admin's exclusive stamp system
  window.requestLoyaltyApproval=function(){const u=user();if(!u)return;if(u.loyaltyStatus==='approved')return toast('نشان مشتری وفادار قبلاً برایت فعال شده');if(u.loyaltyStatus==='pending')return toast('درخواستت در انتظار بررسی آرایشگر است');u.loyaltyStatus='pending';u.loyaltyRequestedAt=new Date().toISOString();persist();renderCustomer();toast('درخواست نشان وفاداری برای مدیریت ارسال شد')};
  window.approveLoyaltyMember=function(id){const u=data.users.find(x=>x.id===id);if(!u)return toast('مشتری پیدا نشد');u.loyaltyStatus='approved';u.loyaltyApprovedAt=new Date().toISOString();u.adminStamps=u.adminStamps||[];if(!u.adminStamps.some(x=>x.title==='نشان مشتری وفادار'))u.adminStamps.push({title:'نشان مشتری وفادار',date:new Date().toISOString(),by:'SOBI ADMIN'});persist();renderAdmin();if(current===id)renderCustomer();toast('نشان مشتری وفادار تأیید و روی کارت فعال شد')};
  window.rejectLoyaltyMember=function(id){const u=data.users.find(x=>x.id===id);if(!u)return;u.loyaltyStatus='none';u.loyaltyRejectedAt=new Date().toISOString();persist();renderAdmin();toast('درخواست رد شد')};
  window.giveAdminStamp=function(){const code=$('stampMemberCode').value.trim(),title=$('stampCustomTitle').value.trim()||'مهر اختصاصی SOBI';const u=data.users.find(x=>x.id===code);if(!u)return toast('کد عضویت مشتری پیدا نشد');u.adminStamps=u.adminStamps||[];u.adminStamps.push({title,date:new Date().toISOString(),by:'SOBI ADMIN'});persist();$('stampMemberCode').value='';$('stampCustomTitle').value='';renderAdmin();if(current===u.id)renderCustomer();toast('مهر اختصاصی روی کارت مشتری ثبت شد')};
- function popularityScore(u){const visits=Number(u.visits)||0,refs=(u.referrals||[]).filter(r=>r.status==='approved').length,done=(data.bookings||[]).filter(b=>b.user===u.id&&b.status==='انجام شد').length;return Math.min(100,visits*5+refs*4+done*3)}
+ function popularityScore(u){const visits=Number(u.visits)||0,refs=(u.referrals||[]).filter(r=>r.status==='approved').length,done=(data.bookings||[]).filter(b=>b.user===u.id&&b.status==='انجام شد').length;const tier=({starter:0,broke:0,street:2,classic:2.5,rich:3,royal:3}[u.avatar?.persona||'starter']||0);return Math.max(0,Math.min(100,Math.round((visits*5+refs*4+done*3+(Number(u.popularityAdmin)||0)+tier)*10)/10))}
  const baseRenderExtra=renderExtra;
  renderExtra=function(){baseRenderExtra();const u=user();if(!u)return;u.adminStamps=u.adminStamps||[];const score=popularityScore(u);$('cardPopularity').textContent='محبوبیت '+score+'/100';$('popularityMetric').textContent=score+'/100';$('stampMetric').textContent=u.adminStamps.length;$('cardStamps').innerHTML=u.adminStamps.map(x=>`<span class="admin-stamp">✦ ${String(x.title).replace(/[<>]/g,'')}</span>`).join('');const seal=$('memberSeal');if(u.loyaltyStatus==='approved'){seal.className='loyalty-seal';seal.textContent='✦ مشتری وفادار تأییدشده'}else if(u.loyaltyStatus==='pending'){seal.className='loyalty-seal pending';seal.textContent='◷ درخواست وفاداری در انتظار تأیید'}else{seal.className='loyalty-seal';seal.textContent='✦ عضو باشگاه SOBI'}const status=$('loyaltyRequestStatus'),btn=$('loyaltyRequestBtn');if(status&&btn){status.textContent=u.loyaltyStatus==='approved'?'نشان مشتری وفادار فعال است و روی کارتت نمایش داده می‌شود.':u.loyaltyStatus==='pending'?'درخواستت ثبت شده و منتظر تأیید آرایشگر است.':'هنوز درخواست نشان وفاداری ثبت نکرده‌ای.';btn.disabled=u.loyaltyStatus==='pending'||u.loyaltyStatus==='approved';btn.textContent=u.loyaltyStatus==='approved'?'نشان وفاداری فعال شد ✓':u.loyaltyStatus==='pending'?'در انتظار تأیید':'درخواست تأیید مشتری وفادار'}};
  const baseAdminRender=window.renderAdmin;
@@ -315,42 +345,53 @@ init();
   {id:'acc_chain',type:'accessory',value:'chain',name:'زنجیر طلایی',cost:1400,rarity:'الماسی',icon:'⛓️'},
   {id:'acc_none',type:'accessory',value:'none',name:'بدون اکسسوری',cost:0,rarity:'پایه',icon:'—'}
  ];
- const oldCatalog=window.__sobiCatalog||[];const catalog=[...oldCatalog];
+ const oldCatalog=window.__sobiCatalog||[];const catalog=[...oldCatalog.filter(x=>!extraItems.some(y=>y.id===x.id))];
  extraItems.forEach(it=>{if(!catalog.some(x=>x.id===it.id))catalog.push(it)});
  function renderAvatar(u){
-   const av=u.avatar||{};const hair=av.hair||'classic',beard=av.beard||'trim',clothes=av.clothes||'black',shoes=av.shoes||'classic',accessory=av.accessory||'none';
-   const stage=$('avatarFace');if(!stage)return;
-   stage.className='avatar-3d hair-'+hair+' beard-'+beard+' outfit-'+clothes+' shoes-'+shoes+' accessory-'+accessory;
+   const av=u.avatar||{};
+   const hair=av.hair||'classic', beard=av.beard||'trim', clothes=av.clothes||'black', shoes=av.shoes||'classic', accessory=av.accessory||'none';
+   const stage=$('avatarFace'); if(!stage)return;
+   stage.className='avatar-simple';
    stage.innerHTML=`
-    <div class="avatar-shadow"></div>
-    <div class="avatar-body">
-      <div class="ear ear-l"></div><div class="ear ear-r"></div>
-      <div class="neck"></div>
-      <div class="head"><div class="face-shade"></div><div class="eyebrow eyebrow-l"></div><div class="eyebrow eyebrow-r"></div><div class="eye eye-l"><i></i></div><div class="eye eye-r"><i></i></div><div class="nose"></div><div class="mouth"></div><div class="cheek cheek-l"></div><div class="cheek cheek-r"></div></div>
-      <div class="hair"><i class="curl c1"></i><i class="curl c2"></i><i class="curl c3"></i></div>
-      <div class="beard"><i class="beard-cut"></i></div><div class="moustache"></div>
-      <div class="hat"></div><div class="glasses"><i></i></div>
-      <div class="arm arm-l"></div><div class="arm arm-r"></div><div class="torso"><i class="shirt-collar"></i><i class="shirt-line"></i><i class="shirt-button b1"></i><i class="shirt-button b2"></i><i class="chain3d"></i></div>
-      <div class="leg leg-l"></div><div class="leg leg-r"></div><div class="shoe shoe-l"></div><div class="shoe shoe-r"></div>
-      <span class="badge3d">SOBI • 3D</span>
+    <div class="simple-person">
+      <div class="simple-hair hair-${hair}"></div>
+      <div class="simple-head">
+        <div class="simple-ear ear-left"></div><div class="simple-ear ear-right"></div>
+        <div class="simple-brow brow-left"></div><div class="simple-brow brow-right"></div>
+        <div class="simple-eye eye-left"><i></i></div><div class="simple-eye eye-right"><i></i></div>
+        <div class="simple-nose"></div><div class="simple-mouth"></div>
+        <div class="simple-glasses"></div>
+        <div class="simple-beard beard-${beard}"></div><div class="simple-moustache"></div>
+      </div>
+      <div class="simple-neck"></div>
+      <div class="simple-arm arm-left"></div><div class="simple-arm arm-right"></div>
+      <div class="simple-shirt shirt-${clothes}"><span class="shirt-chain"></span><span class="shirt-mark">S</span></div>
+      <div class="simple-leg leg-left"></div><div class="simple-leg leg-right"></div>
+      <div class="simple-shoe shoe-left shoe-${shoes}"></div><div class="simple-shoe shoe-right shoe-${shoes}"></div>
+      <div class="simple-cap"></div>
     </div>`;
-   const hairEl=stage.querySelector('.hair');
-   const hairLooks={classic:'linear-gradient(125deg,#090a0d 0%,#30251e 42%,#08090c 100%)',curly:'radial-gradient(circle at 15% 65%,#211811 0 12%,transparent 13%),radial-gradient(circle at 38% 20%,#49301e 0 16%,transparent 17%),radial-gradient(circle at 62% 15%,#211811 0 17%,transparent 18%),radial-gradient(circle at 85% 58%,#49301e 0 14%,transparent 15%),linear-gradient(120deg,#090a0d,#382719)',short:'linear-gradient(180deg,#16100d,#302219 70%,transparent 71%)',fade:'linear-gradient(180deg,#17100c 0 58%,#4a3525 59% 68%,transparent 69%)',pompadour:'linear-gradient(155deg,#090a0d 0 20%,#51351e 35%,#15100d 78%)',silver:'linear-gradient(125deg,#65666b,#e0e0df 42%,#777b83 80%)'};
-   hairEl.style.background=hairLooks[hair]||hairLooks.classic;
-   if(hair==='curly'){hairEl.style.borderRadius='48% 48% 20% 20%';hairEl.style.height='52px'}
-   const torso=stage.querySelector('.torso');
-   const outfits={basic:'linear-gradient(110deg,#37404a,#171b22 48%,#515967)',black:'linear-gradient(110deg,#050608,#252932 48%,#08090c)',jacket:'linear-gradient(110deg,#1b2028,#50545b 48%,#151920)',gold:'linear-gradient(110deg,#17120a,#a77b32 45%,#21170b)',street:'linear-gradient(110deg,#17263b,#58677c 48%,#111827)'};
-   torso.style.background=outfits[clothes]||outfits.black;
-   stage.querySelector('.beard').style.display=beard==='none'?'none':'block';
-   stage.querySelector('.beard').style.background=beard==='full'?'linear-gradient(110deg,#090909,#49382d 48%,#080808)':'linear-gradient(110deg,#17110d,#3b2b22 48%,#100c0a)';
-   stage.querySelector('.moustache').style.display=beard==='none'?'none':'block';
-   stage.querySelector('.shoe-l').style.background=shoes==='lux'?'linear-gradient(#f2f0e9,#9b9ba0 55%,#34343a)':'linear-gradient(#b98b42,#352513)';
-   stage.querySelector('.shoe-r').style.background=shoes==='lux'?'linear-gradient(#f2f0e9,#9b9ba0 55%,#34343a)':'linear-gradient(#b98b42,#352513)';
-   stage.querySelector('.hat').style.display=accessory==='cap'?'block':'none';
-   stage.querySelector('.glasses').style.display=accessory==='glasses'?'block':'none';
-   stage.querySelector('.chain3d').style.display=accessory==='chain'?'block':'none';
+   const hairEl=stage.querySelector('.simple-hair');
+   const hairStyles={classic:'linear-gradient(135deg,#100d0b,#49301f 48%,#100d0b)',curly:'radial-gradient(circle at 20% 65%,#24170f 0 18%,transparent 19%),radial-gradient(circle at 45% 28%,#4a3020 0 23%,transparent 24%),radial-gradient(circle at 75% 55%,#21150e 0 22%,transparent 23%),linear-gradient(#17100c,#382318)',short:'linear-gradient(180deg,#21150f 0 72%,transparent 73%)',fade:'linear-gradient(180deg,#21150f 0 62%,#8a6547 63% 74%,transparent 75%)',pompadour:'linear-gradient(145deg,#120d09 0 22%,#68452a 42%,#1b120c 80%)',silver:'linear-gradient(135deg,#777b83,#e7e7e5 48%,#777b83)'};
+   hairEl.style.background=hairStyles[hair]||hairStyles.classic;
+   if(hair==='curly'){hairEl.style.borderRadius='50% 50% 24% 24%';hairEl.style.height='52px';hairEl.style.top='12px'}
+   if(hair==='short'){hairEl.style.height='28px';hairEl.style.top='27px'}
+   if(hair==='pompadour'){hairEl.style.height='55px';hairEl.style.top='7px'}
+   if(hair==='silver')hairEl.style.background=hairStyles.silver;
+   const shirt=stage.querySelector('.simple-shirt');
+   const outfits={basic:'#59616b',black:'#17191f',jacket:'#343943',gold:'#6f5126',street:'#344b68'};
+   shirt.style.background=outfits[clothes]||outfits.black;
+   const beardEl=stage.querySelector('.simple-beard');
+   beardEl.style.display=beard==='none'?'none':'block';
+   beardEl.style.height=beard==='full'?'35px':'23px';
+   stage.querySelector('.simple-moustache').style.display=beard==='none'?'none':'block';
+   stage.querySelector('.simple-glasses').style.display=accessory==='glasses'?'block':'none';
+   stage.querySelector('.simple-cap').style.display=accessory==='cap'?'block':'none';
+   stage.querySelector('.shirt-chain').style.display=accessory==='chain'?'block':'none';
+   stage.querySelectorAll('.simple-shoe').forEach(el=>{el.style.background=shoes==='lux'?'linear-gradient(#f7f4eb,#a4a5aa)':'linear-gradient(#b78b49,#49351e)'});
    ['avatarHair','avatarBeard','avatarClothes','avatarShoes','avatarAccessory'].forEach((id,i)=>{const el=$(id);if(el)el.value=[hair,beard,clothes,shoes,accessory][i]});
+   const look=$('avatarLook');if(look)look.textContent='استایل '+({classic:'کلاسیک',fade:'فید',curly:'فر',short:'کوتاه',pompadour:'پمپادور',silver:'نقره‌ای'}[hair]||'شخصی');
  }
+
 
  function refreshAvatarAndShop(){
    const u=typeof user==='function'?user():null;if(!u)return;
@@ -362,10 +403,143 @@ init();
  }
  const oldCustomerRenderV2=window.renderCustomer;window.renderCustomer=function(){oldCustomerRenderV2();refreshAvatarAndShop()};
  window.buyAvatarItemV2=function(id){const u=user();if(!u)return;const it=[...catalog,...extraItems].find(x=>x.id===id);if(!it)return;if(u.owned.includes(id))return toast('این آیتم در کمدت هست');if((Number(u.points)||0)<it.cost)return toast('برای خرید این آیتم امتیاز بیشتری لازم داری');u.points-=it.cost;u.owned.push(id);u.avatar=u.avatar||{};u.avatar[it.type]=it.value;logPoint(u.id,'خرید آیتم آواتار: '+it.name,-it.cost);save();renderCustomer();toast('خرید انجام شد؛ آیتم به کمدت اضافه و روی آواتار اعمال شد')};
- const oldEquip=window.equipAvatar;window.equipAvatar=function(type,value){const u=user();if(!u)return;const it=[...catalog,...extraItems].find(x=>x.type===type&&x.value===value);if(it&&it.cost>0&&!u.owned.includes(it.id))return toast('اول آیتم را با امتیاز بخر');if(it){u.avatar=u.avatar||{};u.avatar[type]=value;save();renderCustomer();return toast('استایل آواتار تغییر کرد')};if(oldEquip)oldEquip(type,value)};
+ const oldEquip=window.equipAvatar;window.equipAvatar=function(type,value){const u=user();if(!u)return;const it=[...catalog,...extraItems].find(x=>x.type===type&&x.value===value);const free={hair:['classic'],beard:['none'],clothes:['basic'],shoes:['classic'],accessory:['none']};if(it&&it.cost>0&&!u.owned.includes(it.id))return toast('اول آیتم را با امتیاز بخر');if(!it&&!(free[type]||[]).includes(value)){if(oldEquip)return oldEquip(type,value);return}u.avatar=u.avatar||{};u.avatar[type]=value;save();renderCustomer();toast('استایل آواتار تغییر کرد')};
  if(typeof current!=='undefined'&&current&&typeof user==='function'&&user())window.renderCustomer();
  // Existing members can set a password on their first login with their membership code.
  const authCard=$('authView')?.querySelector('.card');if(authCard){const hint=document.createElement('p');hint.className='hint';hint.textContent='حساب‌های قدیمی که رمز عبور نداشته‌اند باید توسط مدیریت برای ورود جدید بازیابی شوند.';authCard.appendChild(hint)}
+})();
+</script>
+
+
+<style>
+/* SOBI avatar personas: visual differences without changing the site's design */
+.avatar-stage[data-persona="broke"]{background:radial-gradient(circle at 50% 25%,#3b4148,#171920 68%)}
+.avatar-stage[data-persona="street"]{background:radial-gradient(circle at 50% 25%,#29455c,#171920 68%)}
+.avatar-stage[data-persona="classic"]{background:radial-gradient(circle at 50% 25%,#5a4935,#171920 68%)}
+.avatar-stage[data-persona="rich"],.avatar-stage[data-persona="royal"]{background:radial-gradient(circle at 50% 25%,#82632d,#171920 70%)}
+.avatar-stage[data-persona="broke"] .simple-shirt{background:linear-gradient(135deg,#59616b,#292d34)!important}
+.avatar-stage[data-persona="broke"] .simple-head{background:linear-gradient(110deg,#95684f,#d9a17c 48%,#b77d5e)}
+.avatar-stage[data-persona="street"] .simple-hair{background:linear-gradient(135deg,#080b12 0 55%,#315d82 56% 68%,#090d15 69%)!important}
+.avatar-stage[data-persona="classic"] .simple-hair{background:linear-gradient(135deg,#17110d,#4b3425 48%,#17110d)!important}
+.avatar-stage[data-persona="rich"] .simple-hair{background:linear-gradient(135deg,#21170d,#b38a3d 45%,#21170d)!important}
+.avatar-stage[data-persona="royal"] .simple-hair{background:linear-gradient(135deg,#777b83,#f2d78e 48%,#777b83)!important}
+.avatar-stage[data-persona="royal"] .simple-head{box-shadow:inset -5px -5px 8px #60351f55,0 0 12px #f0d48b55}
+
+.avatar-stage[data-persona="street"] .simple-shirt{background:linear-gradient(135deg,#263f58,#111a26)!important}
+.avatar-stage[data-persona="classic"] .simple-shirt{background:linear-gradient(135deg,#4b4d51,#17191f)!important}
+.avatar-stage[data-persona="rich"] .simple-shirt{background:linear-gradient(135deg,#b38a3d,#3d2c13)!important}
+.avatar-stage[data-persona="royal"] .simple-shirt{background:linear-gradient(135deg,#e1c276,#654719)!important;box-shadow:0 0 18px #e1c27655}
+.avatar-stage[data-persona="broke"] .simple-person:after{content:"";position:absolute;top:137px;left:39px;width:103px;height:91px;pointer-events:none;background:linear-gradient(135deg,transparent 45%,#ffffff18 46% 48%,transparent 49%)}
+.avatar-stage[data-persona="rich"] .simple-shirt:after,.avatar-stage[data-persona="royal"] .simple-shirt:after{content:"✦";position:absolute;top:28px;left:45px;color:#f6d88c;font-size:20px}
+.persona-shop-card{border:1px solid #6d5936;background:linear-gradient(135deg,#24232a,#15161b);border-radius:14px;padding:12px;margin:8px 0}
+.persona-shop-card .persona-preview{font-size:30px;min-width:42px;text-align:center}
+.admin-avatar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+</style>
+<script>
+/* SOBI BARBER: avatar personas + admin controls */
+(function(){
+ const $=id=>document.getElementById(id);
+ const personas=[
+  {id:'starter',name:'آواتار پایه',cost:0,bonus:0,icon:'🙂',rarity:'پایه',desc:'شخصیت شروع باشگاه'},
+  {id:'broke',name:'آواتار بی‌پول',cost:400,bonus:0,icon:'🧢',rarity:'معمولی',desc:'استایل ساده و اقتصادی'},
+  {id:'street',name:'آواتار خیابانی',cost:450,bonus:2,icon:'😎',rarity:'معمولی',desc:'استایل خیابانی و خاص'},
+  {id:'classic',name:'آواتار کلاسیک',cost:650,bonus:2.5,icon:'🧔🏻',rarity:'ویژه',desc:'ظاهر مرتب و رسمی'},
+  {id:'rich',name:'آواتار پولدار',cost:950,bonus:3,icon:'🤑',rarity:'VIP',desc:'استایل لوکس طلایی'},
+  {id:'royal',name:'آواتار اشرافی SOBI',cost:1500,bonus:3,icon:'👑',rarity:'الماسی',desc:'خاص‌ترین شخصیت فروشگاه'}
+ ];
+ if(data.avatarPrices)personas.forEach(p=>{if(Number.isInteger(Number(data.avatarPrices[p.id]))&&Number(data.avatarPrices[p.id])>=0)p.cost=Number(data.avatarPrices[p.id])});
+ const allPersonaIds=()=>personas.map(x=>'persona_'+x.id);
+ function getPersona(id){return personas.find(x=>x.id===id)||personas[0]}
+ function persist(){if(typeof save==='function')save();else localStorage.setItem('bsclub_data',JSON.stringify(data))}
+ function userNow(){return typeof user==='function'?user():null}
+ function setPersonaVisual(){
+  const u=userNow();if(!u)return;
+  u.avatar=u.avatar||{};
+  const id=u.avatar.persona||'starter',p=getPersona(id),stage=$('avatarFace');
+  if(stage){if(stage.parentElement)stage.parentElement.dataset.persona=id;const look=$('avatarLook');if(look)look.textContent=p.name+' • محبوبیت +'+p.bonus+'٪'}
+ }
+ const prevCustomer=window.renderCustomer;
+ window.renderCustomer=function(){if(prevCustomer)prevCustomer();setPersonaVisual();renderPersonaShop()};
+ function renderPersonaShop(){
+  const u=userNow(),host=$('avatarShop');if(!u||!host)return;
+  u.owned=u.owned||[];u.avatar=u.avatar||{};
+  const current=u.avatar.persona||'starter';
+  const html=personas.filter(p=>p.id!=='starter').map(p=>{
+   const key='persona_'+p.id,owned=u.owned.includes(key),equipped=current===p.id;
+   return `<div class="persona-shop-card"><div class="bar"><div><b>${p.icon} ${p.name}</b><div class="muted">${p.desc}</div><small>${p.cost.toLocaleString('fa-IR')} امتیاز • محبوبیت +${p.bonus}٪ • ${p.rarity}</small></div><div class="persona-preview">${p.id==='royal'?'👑':p.id==='rich'?'🤑':p.id==='street'?'😎':p.id==='classic'?'🧔🏻':'🧢'}</div></div><div class="actions" style="margin-top:8px">${owned?`<button class="${equipped?'good':'ghost'}" onclick="equipAvatarPersona('${p.id}')">${equipped?'فعال است ✓':'استفاده از آواتار'}</button>`:`<button ${Number(u.points||0)<p.cost?'disabled':''} onclick="buyAvatarPersona('${p.id}')">خرید ${p.cost.toLocaleString('fa-IR')} امتیاز</button>`}</div></div>`;
+  }).join('');
+  host.insertAdjacentHTML('beforeend',`<h3 style="margin-top:16px">خرید شخصیت‌های آواتار</h3>${html}`);
+  $('avatarOwnedCount').textContent=(u.owned.length)+' آیتم و شخصیت در کمد';
+ }
+ window.buyAvatarPersona=function(id){
+  const u=userNow(),p=getPersona(id);if(!u||!p||p.id==='starter')return;
+  u.owned=u.owned||[];u.avatar=u.avatar||{};
+  const key='persona_'+p.id;if(u.owned.includes(key))return toast('این آواتار را قبلاً خریدی');
+  if(Number(u.points||0)<p.cost)return toast('امتیاز کافی برای خرید این آواتار نداری');
+  u.points=Number(u.points)-p.cost;u.owned.push(key);u.avatar.persona=p.id;
+  if(typeof logPoint==='function')logPoint(u.id,'خرید '+p.name,-p.cost);
+  persist();window.renderCustomer();toast(p.name+' خریداری و فعال شد؛ محبوبیت +'+p.bonus+'٪');
+ };
+ window.equipAvatarPersona=function(id){
+  const u=userNow(),p=getPersona(id);if(!u||!p)return;
+  if(p.id!=='starter'&&!(u.owned||[]).includes('persona_'+p.id))return toast('ابتدا این آواتار را خریداری کن');
+  u.avatar=u.avatar||{};u.avatar.persona=p.id;persist();window.renderCustomer();toast('شخصیت آواتار تغییر کرد');
+ };
+ // Add a dedicated admin tab without disturbing existing sections.
+ const adminTabs=$('adminTabs'),adminView=$('adminView');
+ if(adminTabs&&adminView&&!$('a-avatar')){
+  const btn=document.createElement('button');btn.dataset.tab='a-avatar';btn.textContent='آواتار و محبوبیت';btn.onclick=()=>switchTab('adminTabs','a-avatar');adminTabs.appendChild(btn);
+  const sec=document.createElement('section');sec.id='a-avatar';sec.className='section';
+  sec.innerHTML=`<div class="card"><h3>مدیریت آواتار و محبوبیت مشتریان</h3><p class="muted">از این بخش می‌توانی امتیاز، محبوبیت و شخصیت آواتار هر مشتری را مدیریت کنی.</p><input id="avAdminCode" placeholder="کد عضویت مشتری"><button style="margin-top:8px" onclick="loadAvatarAdminMember()">نمایش مشتری</button><div id="avAdminMember"></div></div><div class="card"><h3>مدیریت قیمت آواتارها</h3><div id="avAdminPrices" class="admin-avatar-grid"></div><button onclick="saveAvatarPrices()">ذخیره قیمت‌ها</button></div>`;
+  adminView.appendChild(sec);
+ }
+ window.loadAvatarAdminMember=function(){
+  const code=$('avAdminCode').value.trim().toUpperCase(),u=(data.users||[]).find(x=>String(x.id).toUpperCase()===code),box=$('avAdminMember');
+  if(!u){box.innerHTML='<p class="muted">مشتری با این کد پیدا نشد.</p>';return}
+  u.avatar=u.avatar||{};const pop=window.getPopularityForAdmin?window.getPopularityForAdmin(u):0;
+  box.innerHTML=`<div class="listitem"><b>${esc(u.first+' '+u.last)}</b><p class="muted">کد: ${esc(u.id)} • امتیاز فعلی: ${Number(u.points)||0} • محبوبیت: ${pop}%</p>
+  <div class="grid"><div class="field"><label>تغییر امتیاز (+ یا -)</label><input id="avAdminPoints" type="number" placeholder="مثلاً 100 یا -50"></div><div class="field"><label>علت تغییر امتیاز</label><input id="avAdminPointReason" placeholder="هدیه مدیریت / اصلاح امتیاز"></div><div class="field"><label>تغییر محبوبیت (+ یا -)</label><input id="avAdminPopularity" type="number" step="0.5" placeholder="مثلاً 2 یا -1"></div><div class="field"><label>شخصیت آواتار</label><select id="avAdminPersona">${personas.map(p=>`<option value="${p.id}" ${((u.avatar.persona||'starter')===p.id)?'selected':''}>${p.name}</option>`).join('')}</select></div></div>
+  <div class="actions"><button onclick="adminChangeAvatarPoints('${u.id}')">ثبت تغییر امتیاز</button><button onclick="adminChangePopularity('${u.id}')">ثبت محبوبیت</button><button class="good" onclick="adminSetAvatarPersona('${u.id}')">اعمال آواتار برای مشتری</button></div></div>`;
+ };
+ window.adminChangeAvatarPoints=function(id){
+  const u=data.users.find(x=>x.id===id),v=Number($('avAdminPoints').value),reason=$('avAdminPointReason').value.trim()||'تغییر امتیاز توسط مدیریت';
+  if(!u||!Number.isFinite(v)||v===0)return toast('مقدار امتیاز معتبر وارد کن');
+  if((Number(u.points)||0)+v<0)return toast('امتیاز مشتری نمی‌تواند منفی شود');
+  u.points=(Number(u.points)||0)+v;if(typeof logPoint==='function')logPoint(id,reason,v);persist();loadAvatarAdminMember();if(typeof renderAdmin==='function')renderAdmin();toast('امتیاز مشتری به‌روزرسانی شد');
+ };
+ window.adminChangePopularity=function(id){
+  const u=data.users.find(x=>x.id===id),v=Number($('avAdminPopularity').value);
+  if(!u||!Number.isFinite(v)||v===0)return toast('مقدار محبوبیت معتبر وارد کن');
+  u.popularityAdmin=Math.max(-100,Math.min(100,(Number(u.popularityAdmin)||0)+v));
+  persist();loadAvatarAdminMember();if(typeof current!=='undefined'&&current===id)window.renderCustomer();toast('محبوبیت مشتری به‌روزرسانی شد');
+ };
+ window.adminSetAvatarPersona=function(id){
+  const u=data.users.find(x=>x.id===id),persona=$('avAdminPersona').value;if(!u)return;
+  u.avatar=u.avatar||{};u.avatar.persona=persona;u.owned=u.owned||[];
+  const p=getPersona(persona);if(persona!=='starter'&&!u.owned.includes('persona_'+persona))u.owned.push('persona_'+persona);
+  persist();loadAvatarAdminMember();if(typeof current!=='undefined'&&current===id)window.renderCustomer();toast('آواتار مشتری توسط مدیریت تغییر کرد');
+ };
+ window.getPopularityForAdmin=function(u){
+  const visits=Number(u.visits)||0,refs=(u.referrals||[]).filter(r=>r.status==='approved').length,done=(data.bookings||[]).filter(b=>b.user===u.id&&b.status==='انجام شد').length,p=getPersona(u.avatar?.persona||'starter');
+  return Math.max(0,Math.min(100,Math.round((visits*5+refs*4+done*3+(Number(u.popularityAdmin)||0)+p.bonus)*10)/10));
+ };
+ window.saveAvatarPrices=function(){
+  const inputs=[...document.querySelectorAll('[data-persona-price]')];
+  data.avatarPrices=data.avatarPrices||{};inputs.forEach(el=>{const p=getPersona(el.dataset.personaPrice),v=Number(el.value);if(p&&Number.isInteger(v)&&v>=0){p.cost=v;data.avatarPrices[p.id]=v}});
+  persist();if(typeof renderAdmin==='function')renderAdmin();toast('قیمت آواتارها ذخیره شد');
+ };
+ const oldAdminRender=window.renderAdmin;
+ window.renderAdmin=function(){
+  if(oldAdminRender)oldAdminRender();
+  const host=$('avAdminPrices');if(host)host.innerHTML=personas.filter(p=>p.id!=='starter').map(p=>`<div class="listitem"><b>${p.icon} ${p.name}</b><div class="muted">محبوبیت +${p.bonus}٪</div><input type="number" min="0" step="1" data-persona-price="${p.id}" value="${p.cost}"></div>`).join('');
+ };
+ // Keep existing simple character, add a distinct outfit/background for the selected purchased persona.
+ const prevEquip=window.equipAvatar;
+ window.equipAvatar=function(type,value){
+  if(type==='persona')return window.equipAvatarPersona(value);
+  if(prevEquip)return prevEquip(type,value);
+ };
+ if(userNow())window.renderCustomer();
 })();
 </script>
 
