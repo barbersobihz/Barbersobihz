@@ -198,7 +198,25 @@ function mediaCard(m,i,admin){let preview=m.type.startsWith('video')?`<video src
 function uploadMedia(){let files=[...$('mediaFiles').files];if(!files.length)return toast('اول عکس یا ویدیو انتخاب کن');let status=$('uploadStatus'),caption=$('mediaCaption').value.trim();status.textContent='در حال آماده‌سازی فایل‌ها…';let added=0;const next=()=>{if(!files.length){save();status.textContent=`${added} فایل اضافه شد.`;toast(`${added} فایل به گالری اضافه شد`);$('mediaFiles').value='';$('mediaCaption').value='';renderAdmin();return}let f=files.shift();if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){next();return}if(f.size>18*1024*1024){status.textContent=`فایل ${f.name} بیشتر از ۱۸ مگابایت بود و رد شد.`;next();return}let reader=new FileReader();reader.onload=()=>{data.media.push({name:f.name,type:f.type,url:reader.result,caption,created:Date.now()});added++;next()};reader.onerror=()=>next();reader.readAsDataURL(f)};next()}
 function openMedia(i,admin){let m=data.media[i];if(!m)return;$('viewerContent').innerHTML=m.type.startsWith('video')?`<video src="${m.url}" controls autoplay playsinline style="max-width:100%;max-height:82vh"></video>`:`<img src="${m.url}" alt="${esc(m.caption)}">`;$('viewer').classList.remove('hidden')}
 function closeViewer(){$('viewer').classList.add('hidden');$('viewerContent').innerHTML=''}function deleteMedia(i){if(!confirm('این فایل از گالری حذف شود؟'))return;data.media.splice(i,1);save();renderAdmin();toast('فایل حذف شد')}
-function openAdmin(){let p=prompt('رمز ورود مدیریت را وارد کن:');if(p===null)return;if(p!==data.adminPass){toast('رمز مدیریت اشتباه است');return}$('authView').classList.add('hidden');$('customerView').classList.add('hidden');$('adminView').classList.remove('hidden');renderAdmin();switchTab('adminTabs','a-overview')}
+async function openAdmin(){
+ const pin=prompt('رمز ورود مدیریت را وارد کن:');
+ if(pin===null)return;
+ if(pin!==data.adminPass){toast('رمز مدیریت اشتباه است');return}
+ try{
+  if(!session?.access_token){
+   const email=prompt('ایمیل حساب مدیر را وارد کن:','sobhanhajizadeh84@gmail.com');
+   if(email===null)return;
+   const password=prompt('رمز عبور حساب مدیر در Supabase را وارد کن:');
+   if(password===null)return;
+   if(!email.trim()||!password)throw new Error('ایمیل و رمز عبور حساب مدیر لازم است.');
+   await requestAuth(email.trim(),password);
+  }
+  const result=await edge('load');
+  if(!result?.ok)throw new Error(result?.error||'ورود سرور ناموفق بود؛ دوباره وارد شو.');
+  if(!result.is_admin)throw new Error('این حساب در فهرست مدیران مجاز نیست. با حساب مدیر وارد شو.');
+  applyRemoteState(result);
+ }catch(e){toast(e?.message||'اتصال پنل مدیریت ناموفق بود.')}
+}
 function closeAdmin(){$('adminView').classList.add('hidden');if(current&&user())$('customerView').classList.remove('hidden');else $('authView').classList.remove('hidden')}
 function renderAdmin(){if($('adminView').classList.contains('hidden'))return;$('statUsers').textContent=data.users.length;$('statBookings').textContent=data.bookings.filter(b=>b.status==='در انتظار تأیید').length;$('statMessages').textContent=data.messages.filter(m=>!m.readByAdmin).length;$('statMedia').textContent=data.media.length;renderAdminCustomers();$('adminBookings').innerHTML=data.bookings.slice().reverse().map(b=>`<div class="listitem"><b>${esc(nameOf(b.user))}</b><p>${esc(b.service)} • ${esc(b.date)} • ${esc(b.time)}</p><p class="muted">${esc(b.note)}<br>وضعیت: ${esc(b.status)}</p><div class="actions"><button class="good" onclick="bookingStatus(${b.id},'تأیید شد')">تأیید</button><button class="ghost" onclick="bookingStatus(${b.id},'انجام شد')">انجام شد</button><button class="danger" onclick="bookingStatus(${b.id},'لغو شد')">لغو</button></div></div>`).join('')||'<p class="muted">درخواستی ثبت نشده.</p>';$('adminGallery').innerHTML=data.media.map((m,i)=>mediaCard(m,i,true)).join('')||'<p class="muted">فایلی بارگذاری نشده.</p>';
 $('adminMessages').innerHTML=data.messages.slice().reverse().map(m=>{m.readByAdmin=true;return `<div class="listitem"><b>${esc(nameOf(m.user))}</b><p>${esc(m.text)}</p>${m.reply?`<div class="notice">پاسخ قبلی: ${esc(m.reply)}</div>`:''}<textarea id="reply${m.id}" placeholder="پاسخ مدیریت">${esc(m.reply)}</textarea><button onclick="reply(${m.id})">ارسال پاسخ</button></div>`}).join('')||'<p class="muted">پیامی وجود ندارد.</p>';$('adminRewards').innerHTML=data.rewards.map((r,i)=>`<div class="listitem">${esc(r.name)} — ${r.cost} امتیاز <button class="danger" onclick="removeReward(${i})">حذف</button></div>`).join('');$('adminServices').innerHTML=data.services.map((s,i)=>`<div class="listitem"><b>${esc(s.name)}</b><div class="grid"><input id="servicePriceEdit${i}" value="${esc(s.price)}" aria-label="قیمت خدمت"><button onclick="updateServicePrice(${i})">ذخیره قیمت</button><button class="danger" onclick="removeService(${i})">حذف</button></div></div>`).join('');$('adminNews').innerHTML=data.news.map((n,i)=>`<div class="listitem">${esc(n.title)} <button class="danger" onclick="removeNews(${i})">حذف</button></div>`).join('');$('settingBrand').value=data.brand;$('settingSlogan').value=data.slogan;$('settingColor').value=data.color;$('settingHours').value=data.hours;save()}
