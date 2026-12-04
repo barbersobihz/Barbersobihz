@@ -121,7 +121,8 @@ input,textarea,select{min-width:0;max-width:100%}
 .simple-leg{position:absolute;z-index:3;top:220px;width:31px;height:52px;background:#222630;border-radius:4px}.leg-left{left:58px}.leg-right{left:93px}
 .simple-shoe{position:absolute;z-index:4;top:264px;width:39px;height:16px;border-radius:7px 12px 5px 5px;background:#b78b49}.shoe-left{left:53px}.shoe-right{left:94px}
 .simple-cap{display:none;position:absolute;z-index:13;top:18px;left:47px;width:86px;height:25px;border-radius:50% 50% 8px 8px;background:#17191f;border-bottom:5px solid #d8b15e}
-</style><style>.booking-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.booking-meta span{display:block;min-width:0;padding:9px 5px;text-align:center;border:1px solid #343744;border-radius:10px;background:#111319;color:#a8aab4;font-size:12px;line-height:1.9;overflow-wrap:anywhere}.booking-meta b{color:#f2d18a;font-size:14px}.slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.slot-btn{border:1px solid #806c42;border-radius:12px;padding:12px 6px;font-weight:700;min-height:62px}.slot-free{background:#80651f;color:#fff4c9}.slot-taken,.slot-blocked{background:#8c2929;color:#fff;border-color:#c45a5a}.slot-btn small{display:block;font-weight:400;margin-top:4px}@media(min-width:650px){.slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style></head>
+ .slot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px}.slot-chip{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#171922;font-size:12px}.slot-chip small{display:block;color:var(--muted);margin-top:4px}.slot-chip.free{border-color:#39775f}.slot-chip.taken{border-color:#775c37}.slot-chip.blocked{border-color:#7b454c}
+</style></style><style>.booking-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.booking-meta span{display:block;min-width:0;padding:9px 5px;text-align:center;border:1px solid #343744;border-radius:10px;background:#111319;color:#a8aab4;font-size:12px;line-height:1.9;overflow-wrap:anywhere}.booking-meta b{color:#f2d18a;font-size:14px}.slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.slot-btn{border:1px solid #806c42;border-radius:12px;padding:12px 6px;font-weight:700;min-height:62px}.slot-free{background:#80651f;color:#fff4c9}.slot-taken,.slot-blocked{background:#8c2929;color:#fff;border-color:#c45a5a}.slot-btn small{display:block;font-weight:400;margin-top:4px}@media(min-width:650px){.slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style></head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div></header>
 <div id="authView">
@@ -129,11 +130,12 @@ input,textarea,select{min-width:0;max-width:100%}
 </div>
 <div id="customerView" class="hidden">
  <div class="bar"><div><div class="muted">خوش اومدی</div><h2 id="hello" class="gold"></h2></div><button class="ghost" onclick="logout()">خروج</button></div>
- <section class="member"><div class="muted">BARBERSOBIHZ • MEMBER CARD</div><div class="pts" id="points">0</div><div style="text-align:center">امتیاز باشگاه</div><hr style="border-color:#66583d"><div>سطح: <b class="gold" id="level">برنزی</b></div><div class="code" id="memberCode"></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:15px"><span id="memberSeal" class="loyalty-seal">✦ عضو باشگاه</span><span class="mini-tag" id="cardPopularity">شاخص محبوبیت: ۰</span></div><div id="cardStamps" class="stamp-grid"></div></section>
+ <section class="member"><div class="muted">BARBERSOBIHZ • MEMBER CARD</div><div class="pts" id="points">0</div><div style="text-align:center">امتیاز باشگاه</div><hr style="border-color:#66583d"><div>سطح: <b class="gold" id="level">برنزی</b></div><div class="code" id="memberCode"></div><div class="mini-tag" id="memberDuration" style="margin-top:8px">مدت عضویت</div><div class="mini-tag" id="memberExpiry" style="margin-top:6px">اعتبار کارت</div><div class="code" id="memberCode"></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:15px"><span id="memberSeal" class="loyalty-seal">✦ عضو باشگاه</span><span class="mini-tag" id="cardPopularity">شاخص محبوبیت: ۰</span></div><div id="cardStamps" class="stamp-grid"></div></section>
  <div class="grid"><div class="stat"><span class="muted">امتیاز ورود امروز</span><b>+۱۰</b><span class="muted" id="dailyText">هر روز یک بار</span></div><div class="stat"><span class="muted">تعداد نوبت‌ها</span><b id="bookingCount">۰</b></div><div class="stat"><span class="muted">پیام‌های جدید</span><b id="unreadCount">۰</b></div></div>
- <div class="tabs" id="customerTabs"><button class="active" data-tab="c-home">خانه</button><button data-tab="c-profile">پروفایل</button><button data-tab="c-booking">نوبت‌دهی</button><button data-tab="c-wheel">گردونه شانس 🎡</button><button data-tab="c-rewards">جوایز</button><button data-tab="c-gallery">گالری</button><button data-tab="c-messages">پیام به مدیریت</button><button data-tab="c-history">تاریخچه</button><button data-tab="c-news">اخبار</button></div>
+ <div class="tabs" id="customerTabs"><button class="active" data-tab="c-home">خانه</button><button data-tab="c-availability">ظرفیت روز</button><button class="active" data-tab="c-home">خانه</button><button data-tab="c-profile">پروفایل</button><button data-tab="c-booking">نوبت‌دهی</button><button data-tab="c-wheel">گردونه شانس 🎡</button><button data-tab="c-rewards">جوایز</button><button data-tab="c-gallery">گالری</button><button data-tab="c-messages">پیام به مدیریت</button><button data-tab="c-history">تاریخچه</button><button data-tab="c-news">اخبار</button></div>
  <section id="c-home" class="section active"><div class="card"><h3>به باشگاه خوش اومدی ✨</h3><p class="muted">با هر مراجعه و فعالیت، امتیاز جمع کن و از جوایز باشگاه استفاده کن.</p><div class="notice">هر روز با ورود به حساب، ۱۰ امتیاز هدیه می‌گیری. گردونه شانس هم روزی یک بار قابل استفاده است.</div></div><div class="card"><h3>خدمات آرایشگاه</h3><div id="customerServices"></div></div><div class="card"><h3>تالار افتخارات 🏆</h3><div id="leaderboard"></div></div></section>
  <section id="c-profile" class="section"><div class="card"><h3>پروفایل من</h3><div class="field"><label>نام</label><input id="editFirst"></div><div class="field"><label>نام خانوادگی</label><input id="editLast"></div><div class="field"><label>موبایل (اختیاری)</label><input id="editPhone"></div><button onclick="updateProfile()">ذخیره تغییرات</button></div><div class="card"><h3>نشان مشتری وفادار ✦</h3><p class="muted">درخواستت برای بررسی به آرایشگر ارسال می‌شود. نشان وفاداری فقط پس از تأیید مدیریت روی کارتت نمایش داده خواهد شد.</p><div id="loyaltyRequestStatus" class="notice">هنوز درخواستی ثبت نکرده‌ای.</div><button id="loyaltyRequestBtn" onclick="requestLoyaltyApproval()" style="width:100%;margin-top:10px">درخواست تأیید مشتری وفادار</button></div></section>
+ <section id="c-availability" class="section"><div class="card"><h3>مشاهده ظرفیت روز 📅</h3><p class="muted">وضعیت ساعت‌های کاری را جدا از فرم رزرو ببین؛ ساعت‌های آزاد را برای ثبت نوبت انتخاب کن.</p><div class="field"><label>انتخاب تاریخ</label><input id="customerCapacityDate" type="date" onchange="loadCustomerCapacity()"></div><div class="grid"><div class="stat">کل ساعت‌ها<b>۱۲</b></div><div class="stat">رزروشده<b id="customerCapacityBooked">۰</b></div><div class="stat">مسدود<b id="customerCapacityBlocked">۰</b></div><div class="stat">آزاد<b id="customerCapacityFree">۱۲</b></div></div><div id="customerCapacityGrid" class="slot-grid" style="margin-top:12px"></div></div></section>
  <section id="c-booking" class="section"><div class="card"><h3>درخواست نوبت 📅</h3><div class="field"><label>خدمت</label><select id="bookService"></select></div><div class="grid"><div class="field"><label>تاریخ</label><input id="bookDate" type="date"></div><div class="field"><label>ساعت پیشنهادی</label><select id="bookTime" disabled><option value="">اول تاریخ را انتخاب کن</option></select></div></div><p id="availabilityStatus" class="muted">بعد از انتخاب تاریخ، ساعت‌های آزاد نمایش داده می‌شوند.</p><div class="field"><label>توضیحات</label><textarea id="bookNote" placeholder="توضیحات دلخواه"></textarea></div><button onclick="createBooking()">ثبت درخواست نوبت</button><h3 style="margin-top:20px">نوبت‌های من</h3><div id="myBookings"></div></div></section>
  <section id="c-wheel" class="section"><div class="card wheelbox"><h3>گردونه شانس 🎡</h3><p class="muted">هر روز یک بار بچرخون و امتیاز جایزه بگیر.</p><div class="pointer">▼</div><div class="wheel" id="wheel"></div><div class="wheelLabels"><span>۵ امتیاز</span><span>۱۰</span><span>۱۵</span><span>۲۰</span><span>۳۰</span><span>۵۰</span><span>۷۵</span><span>۱۰۰</span></div><button id="spinBtn" onclick="spinWheel()">چرخاندن گردونه</button><p id="spinResult" class="gold"></p><p class="muted" id="spinStatus"></p></div></section>
  <section id="c-rewards" class="section"><div class="card"><h3>فروشگاه جوایز 🎁</h3><div id="rewardsList"></div></div></section>
@@ -152,7 +154,7 @@ input,textarea,select{min-width:0;max-width:100%}
  <div class="tabs" id="adminTabs"><button class="active" data-tab="a-overview">نمای کلی</button><button data-tab="a-customers">مشتریان</button><button data-tab="a-bookings">نوبت‌ها</button><button data-tab="a-gallery">آپلود گالری</button><button data-tab="a-messages">پیام‌ها</button><button data-tab="a-rewards">جوایز</button><button data-tab="a-content">خدمات و اخبار</button><button data-tab="a-settings">تنظیمات</button></div>
  <section id="a-overview" class="section active"><div class="card"><button onclick="manualRefresh()">↻ بارگذاری مجدد اطلاعات و پیام‌ها</button><span id="lastRefresh" class="muted"></span></div><div class="admin-metrics"><div class="stat">کل اعضا<b id="statUsers">0</b></div><div class="stat">مشتریان وفادار<b id="statLoyal">0</b></div><div class="stat">کم‌فعالیت<b id="statInactive">0</b></div><div class="stat">کارت منقضی<b id="statExpired">0</b></div><div class="stat">نوبت‌های در انتظار<b id="statBookings">0</b></div><div class="stat">پیام‌های بی‌پاسخ<b id="statMessages">0</b></div><div class="stat">رسانه‌های گالری<b id="statMedia">0</b></div><div class="stat">کل امتیاز اعضا<b id="statPoints">0</b></div></div><div class="card"><h3>گزارش دعوت‌ها و چک‌این</h3><div id="adminReferralReport" class="muted"></div><div id="adminReferralApprovals" style="margin-top:12px"></div><h3 style="margin-top:15px">راهنمای سریع</h3><p class="muted">برای افزودن نمونه‌کار وارد «آپلود گالری» شو. اطلاعات اعضا، نوبت‌ها، پیام‌ها، خدمات و تنظیمات از پایگاه داده مشترک دریافت و ذخیره می‌شوند.</p><div class="notice">تغییرات خدمات و قیمت آواتار پس از ذخیره در سرور ثبت می‌شوند و برای همه اعضا نمایش داده خواهند شد.</div></div></section>
  <section id="a-customers" class="section"><div class="card"><h3>مدیریت مشتریان</h3><input id="customerSearch" placeholder="جستجوی نام یا کد عضویت" oninput="renderAdminCustomers()"><div id="adminCustomers"></div><hr><h3>افزایش / کسر امتیاز</h3><input id="pointMember" placeholder="کد عضویت"><input id="pointAmount" type="number" placeholder="مقدار امتیاز (برای کسر عدد منفی)"><input id="pointReason" placeholder="علت"><button onclick="changePoints()">ثبت امتیاز</button><hr style="border-color:var(--line);margin:18px 0"><h3>درخواست‌های نشان وفاداری</h3><div id="adminLoyaltyApprovals"></div><hr style="border-color:var(--line);margin:18px 0"><h3>مهر اختصاصی مدیریت SOBI</h3><p class="muted">برای ثبت مهر روی کارت مشتری، کد عضویت و عنوان مهر را وارد کن.</p><input id="stampMemberCode" placeholder="کد عضویت مشتری"><input id="stampCustomTitle" placeholder="عنوان مهر؛ مثلاً VIP ویژه"><button onclick="giveAdminStamp()">ثبت مهر روی کارت مشتری</button><div id="adminStampLog"></div></div></section>
- <section id="a-bookings" class="section"><div class="card"><h3>درخواست‌های نوبت</h3><div id="adminBookings"></div></div></section>
+ <section id="a-bookings" class="section"><div class="card"><h3>ظرفیت روز و مدیریت ساعت‌ها</h3><p class="muted">هر روز ۱۲ ساعت کاری از ۱۰ تا ۲۲؛ ساعت رزروشده قابل بستن نیست.</p><div class="field"><label>تاریخ</label><input id="adminSlotDate" type="date" onchange="loadAdminAvailability()"></div><div class="grid"><div class="stat">کل ساعت‌ها<b id="capacityTotal">۱۲</b></div><div class="stat">رزروشده<b id="capacityBooked">۰</b></div><div class="stat">مسدود<b id="capacityBlocked">۰</b></div><div class="stat">آزاد<b id="capacityFree">۱۲</b></div></div><div id="adminSlotGrid" class="slot-grid" style="margin-top:12px"></div></div><div class="card"><h3>درخواست‌های نوبت</h3><div id="adminBookings"></div></div></section> <section id="a-bookings" class="section"><div class="card"><h3>درخواست‌های نوبت</h3><div id="adminBookings"></div></div></section>
  <section id="a-gallery" class="section"><div class="card"><h3>آپلود عکس و ویدیو از گوشی 📤</h3><p class="muted">چند فایل را با هم انتخاب کن. فرمت‌های عکس و ویدیو پشتیبانی می‌شوند. برای این نسخه فایل‌ها در حافظه همین مرورگر می‌مانند.</p><input id="mediaFiles" type="file" accept="image/*,video/*" multiple><div class="field"><label>عنوان (اختیاری؛ برای همه فایل‌های انتخابی)</label><input id="mediaCaption" placeholder="مثلاً فید و استایل جدید"></div><button onclick="uploadMedia()">افزودن فایل‌های انتخاب‌شده</button><p id="uploadStatus" class="muted"></p><h3 style="margin-top:20px">فایل‌های گالری</h3><div class="gallery" id="adminGallery"></div></div></section>
  <section id="a-messages" class="section"><div class="card"><h3>صندوق پیام مشتریان</h3><button onclick="manualRefresh()">بارگذاری مجدد پیام‌ها</button><div id="adminMessages"></div></div></section>
  <section id="a-rewards" class="section"><div class="card"><h3>مدیریت جوایز</h3><input id="rewardTitle" placeholder="نام جایزه"><input id="rewardPoints" type="number" placeholder="امتیاز موردنیاز"><button onclick="addReward()">افزودن جایزه</button><div id="adminRewards"></div></div></section>
@@ -284,7 +286,7 @@ init();
   data.users.push(u);logPoint(u.id,'هدیه عضویت',u.points);persist();enter(u.id);
  };
  window.claimDailyCheckin=function(){const u=user();if(!u)return;const d=today();if(u.daily===d)return toast('امروز امتیاز چک‌این را گرفته‌ای');u.points=(Number(u.points)||0)+10;u.daily=d;logPoint(u.id,'چک‌این روزانه',10);persist();renderCustomer();toast('۱۰ امتیاز چک‌این دریافت کردی!')};
- window.approveReferral=function(ownerId,inviteeId){const owner=data.users.find(x=>x.id===ownerId),invitee=data.users.find(x=>x.id===inviteeId),r=owner?.referrals?.find(x=>x.user===inviteeId);if(!owner||!invitee||!r||r.status!=='pending')return toast('دعوت قابل تأیید نیست');r.status='approved';owner.points=(Number(owner.points)||0)+50;invitee.points=(Number(invitee.points)||0)+50;logPoint(owner.id,'پاداش دعوت دوست',50);logPoint(invitee.id,'پاداش عضویت با معرف',50);persist();renderAdmin();toast('دعوت تأیید شد؛ ۵۰ امتیاز به هر دو نفر رسید')};
+ window.approveReferral=function(ownerId,inviteeId){const owner=data.users.find(x=>x.id===ownerId),r=owner?.referrals?.find(x=>x.user===inviteeId);if(!owner||!r||r.status!=='pending')return toast('دعوت قابل تأیید نیست');if(!confirm('پس از بررسی مراجعه واقعی مشتری دعوت‌شده، ۱۵۰ امتیاز به معرف داده شود؟'))return;r.status='approved';owner.points=(Number(owner.points)||0)+150;logPoint(owner.id,'پاداش دعوت دوست پس از تأیید مراجعه',150);persist();renderAdmin();toast('دعوت تأیید شد؛ ۱۵۰ امتیاز به معرف رسید')};
  window.copyReferralCode=function(){const u=user();if(!u)return;const t=u.referralCode||referral();if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('کد معرف کپی شد')).catch(()=>toast(t));else toast(t)};
  window.shareReferral=function(){const u=user();if(!u)return;const msg='به باشگاه مشتریان SOBI BARBER بپیوند! کد معرف من: '+u.referralCode; if(navigator.share)navigator.share({title:'SOBI BARBER',text:msg}).catch(()=>{});else window.copyReferralCode()};
  function expiry(u){return u.cardExpiry||''}
@@ -298,11 +300,11 @@ init();
   $('avatarFace').textContent=(catalog.find(x=>x.type==='hair'&&x.value===u.avatar.hair)?.face)||'🧑🏻';
   $('avatarShop').innerHTML=catalog.map(x=>{let owned=u.owned.includes(x.id);return `<div class="shop-item"><div><b>${x.name}</b><br><small>${x.cost} امتیاز</small></div><button ${owned?'class="good" disabled':''} onclick="buyAvatarItem('${x.id}')">${owned?'خریداری‌شده':'خرید'}</button></div>`}).join('');
   $('memberSeal').className='loyalty-seal '+(u.loyaltyApproved?'':'pending');$('memberSeal').textContent=u.loyaltyApproved?'✦ مشتری وفادار تأییدشده':'✧ عضو باشگاه';
-  $('cardPopularity').textContent='شاخص محبوبیت: '+(Number(u.popularity)||0)+'/100';
+  $('cardPopularity').textContent='شاخص محبوبیت: '+(window.getPopularityForAdmin?window.getPopularityForAdmin(u):(Number(u.popularity)||0))+'/100';
   $('cardStamps').innerHTML=(u.stamps||[]).map(x=>`<span class="admin-stamp">✦ ${esc(x.title)}</span>`).join('');
   $('loyaltyRequestStatus').textContent=u.loyaltyApproved?'درخواست تأیید شد؛ نشان روی کارت فعال است.':u.loyaltyRequested?'درخواستت در انتظار بررسی مدیریت است.':'هنوز درخواستی ثبت نکرده‌ای.';
   $('loyaltyRequestBtn').disabled=!!(u.loyaltyApproved||u.loyaltyRequested);
-  $('popularityMetric').textContent=(Number(u.popularity)||0)+'/100';$('stampMetric').textContent=(u.stamps||[]).length;
+  $('popularityMetric').textContent=(window.getPopularityForAdmin?window.getPopularityForAdmin(u):(Number(u.popularity)||0))+'/100';$('stampMetric').textContent=(u.stamps||[]).length;
  }
  window.requestLoyaltyApproval=function(){const u=user();if(!u)return;u.loyaltyRequested=true;persist();renderCustomer();toast('درخواست برای مدیریت ثبت شد')};
  window.buyAvatarItem=function(id){const x=catalog.find(a=>a.id===id),u=user();if(!x||!u)return;u.owned=u.owned||[];if(u.owned.includes(id))return toast('این آیتم را قبلاً خریدی');if(u.points<x.cost)return toast('امتیاز کافی نداری');u.points-=x.cost;u.owned.push(id);u.avatar=u.avatar||{};u.avatar[x.type]=x.value;logPoint(u.id,'خرید '+x.name,-x.cost);persist();renderCustomer();toast('آیتم خریداری شد و به استایلت اضافه شد')};
@@ -973,4 +975,153 @@ window.addEventListener('load',()=>{
  window.renderAdmin=function(){if(typeof previousAdminRender==='function')previousAdminRender();const host=el('adminReferralApprovals');if(!host||!Array.isArray(data.users))return;const pending=[];data.users.forEach(owner=>(owner.referrals||[]).forEach(r=>{if(r&&r.status==='pending')pending.push({owner,invitee:r.user})}));host.innerHTML=pending.length?'<h3>دعوت‌های در انتظار تأیید</h3>'+pending.map(x=>'<div class="listitem"><b>'+String(x.owner.first||'')+' '+String(x.owner.last||'')+'</b><div class="muted">معرف: '+x.owner.id+' • عضو دعوت‌شده: '+x.invitee+'</div><button class="good" onclick="approveReferral(\''+x.owner.id+'\',\''+x.invitee+'\')">تأیید مراجعه و پرداخت پاداش</button></div>').join(''):'<div class="muted">دعوت در انتظار تأییدی وجود ندارد.</div>'};
 })();
 </script>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const rpc=async(name,args={})=>{
+  if(!window.session||!session.access_token)throw new Error('نشست مدیریت منقضی شده؛ دوباره وارد شو.');
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.message||d.error||'عملیات سرور ناموفق بود.');
+  return d;
+ };
+ const rest=async(path,method='GET',body)=>{
+  const headers={apikey:SB_KEY,Authorization:'Bearer '+(session?.access_token||SB_KEY),'Content-Type':'application/json'};
+  const r=await fetch(SB_URL+'/rest/v1/'+path,{method,headers,body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>[]);
+  if(!r.ok)throw new Error(d.message||'دریافت اطلاعات ناموفق بود.');
+  return d;
+ };
+ window.loadCustomerCapacity=async function(){
+  const date=$('customerCapacityDate')?.value,grid=$('customerCapacityGrid');if(!date||!grid)return;
+  grid.textContent='در حال دریافت ظرفیت...';
+  try{
+   const r=await edge('appointment_slots',{date});if(!r.ok)throw new Error(r.error||'خطا در دریافت ظرفیت');
+   const maps=slotMaps(r),booked=maps.booked.size,blocked=maps.blocked.size,free=SOBI_HOURS.length-booked-blocked;
+   $('customerCapacityBooked').textContent=booked.toLocaleString('fa-IR');$('customerCapacityBlocked').textContent=blocked.toLocaleString('fa-IR');$('customerCapacityFree').textContent=free.toLocaleString('fa-IR');
+   grid.innerHTML=SOBI_HOURS.map(t=>{const b=maps.booked.has(t),z=maps.blocked.has(t);return '<div class="slot-chip '+(b?'taken':z?'blocked':'free')+'"><b dir="ltr">'+t+'</b><small>'+(b?'رزرو شده':z?'مسدود':'آزاد')+'</small></div>'}).join('');
+  }catch(e){grid.textContent=e.message||'دریافت ظرفیت ممکن نشد'}
+ };
+ const oldAdminAvailability=window.loadAdminAvailability;
+ window.loadAdminAvailability=async function(){
+  if(oldAdminAvailability)await oldAdminAvailability();
+  const b=adminSlotData?.booked?.size||0,z=adminSlotData?.blocked?.size||0;
+  if($('capacityBooked'))$('capacityBooked').textContent=b.toLocaleString('fa-IR');
+  if($('capacityBlocked'))$('capacityBlocked').textContent=z.toLocaleString('fa-IR');
+  if($('capacityFree'))$('capacityFree').textContent=(SOBI_HOURS.length-b-z).toLocaleString('fa-IR');
+ };
+ const oldSwitch=window.switchTab;
+ window.switchTab=function(group,id){oldSwitch(group,id);if(id==='c-availability')window.loadCustomerCapacity();if(id==='a-bookings')window.loadAdminAvailability()};
+ document.querySelectorAll('.tabs').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;if(b.dataset.tab==='c-availability')window.loadCustomerCapacity();if(b.dataset.tab==='a-bookings')window.loadAdminAvailability()}));
+ const oldCustomer=window.renderCustomer;
+ window.renderCustomer=function(){
+  oldCustomer();
+  const u=typeof user==='function'?user():null;if(!u)return;
+  const joined=u.joinedAt?new Date(u.joinedAt):null,expiry=u.cardExpiry?new Date(u.cardExpiry+'T23:59:59'):null;
+  if($('memberDuration'))$('memberDuration').textContent=joined&&!isNaN(joined)?'عضویت از '+joined.toLocaleDateString('fa-IR')+' • '+Math.max(0,Math.floor((Date.now()-joined.getTime())/86400000)).toLocaleString('fa-IR')+' روز':'مدت عضویت ثبت نشده';
+  if($('memberExpiry'))$('memberExpiry').textContent=expiry&&!isNaN(expiry)?'اعتبار کارت تا '+expiry.toLocaleDateString('fa-IR')+(expiry.getTime()<Date.now()?' • منقضی شده':''):'اعتبار کارت ثبت نشده';
+ };
+ const oldCustomers=window.renderAdminCustomers;
+ window.renderAdminCustomers= function(){
+  const q=($('customerSearch')?.value||'').toLowerCase();
+  const list=(data.users||[]).filter(u=>(u.first+' '+u.last+' '+u.id+' '+u.phone).toLowerCase().includes(q));
+  $('adminCustomers').innerHTML=list.map(u=>'<div class="listitem"><b>'+esc(u.first+' '+u.last)+'</b><p class="muted">کد: '+esc(u.id)+' • '+esc(u.phone||'بدون موبایل')+'<br>امتیاز: '+Number(u.points||0)+' • '+(u.isBlocked?'مسدود':'فعال')+'<br>عضویت از: '+(u.joinedAt?new Date(u.joinedAt).toLocaleDateString('fa-IR'):'—')+' • اعتبار تا: '+(u.cardExpiry||'—')+'</p><div class="grid"><button class="ghost" onclick="document.getElementById(\'pointMember\').value=\''+esc(u.id)+'\'">انتخاب امتیاز</button><button class="'+(u.isBlocked?'good':'danger')+'" onclick="sobiToggleMember(\''+esc(u.id)+'\','+(!u.isBlocked)+')">'+(u.isBlocked?'رفع مسدودی':'مسدود کردن')+'</button></div><div class="grid" style="margin-top:8px"><input type="date" id="expiry_'+esc(u.id)+'" value="'+esc(u.cardExpiry||'')+'"><button onclick="sobiExtendMember(\''+esc(u.id)+'\')">ذخیره اعتبار کارت</button></div></div>').join('')||'<p class="muted">مشتری‌ای پیدا نشد.</p>';
+ };
+ window.sobiToggleMember=async function(code,blocked){
+  if(!confirm(blocked?'این حساب مسدود شود؟':'مسدودی این حساب برداشته شود؟'))return;
+  try{await rpc('club_admin_update_member',{p_member_code:code,p_is_blocked:blocked,p_expires_at:null,p_blocked_reason:blocked?'مسدودشده توسط مدیریت':''});const u=data.users.find(x=>x.id===code);if(u)u.isBlocked=blocked;window.renderAdminCustomers();toast(blocked?'حساب مشتری مسدود شد.':'مسدودی حساب برداشته شد.')}
+  catch(e){toast(e.message||'تغییر وضعیت ناموفق بود')}
+ };
+ window.sobiExtendMember=async function(code){
+  const date=$('expiry_'+code)?.value;if(!date)return toast('تاریخ اعتبار را انتخاب کن.');
+  try{await rpc('club_admin_update_member',{p_member_code:code,p_is_blocked:null,p_expires_at:date,p_blocked_reason:null});const u=data.users.find(x=>x.id===code);if(u)u.cardExpiry=date;window.renderAdminCustomers();toast('اعتبار کارت ذخیره شد.')}
+  catch(e){toast(e.message||'ذخیره اعتبار ناموفق بود')}
+ };
+ window.approveReferral=async function(inviter,invitee){
+  if(!confirm('پس از بررسی اولین مراجعه انجام‌شده، ۱۵۰ امتیاز فقط به معرف داده شود؟'))return;
+  try{
+   const result=await rpc('club_admin_approve_referral',{p_inviter_code:inviter,p_invitee_code:invitee});
+   if(!result?.ok)throw new Error(result?.code==='visit_not_completed'?'هنوز مراجعه انجام‌شده‌ای برای عضو دعوت‌شده ثبت نشده.':result?.code==='already_rewarded'?'پاداش این دعوت قبلاً پرداخت شده است.':'شرایط تأیید دعوت برقرار نیست.');
+   const owner=data.users.find(x=>x.id===inviter);if(owner){owner.points=Number(result.points??owner.points+150);owner.referrals=(owner.referrals||[]).map(x=>x.user===invitee?{...x,status:'approved'}:x)}
+   await window.sobiReloadGalleryAndMembers?.();renderAdmin();toast('۱۵۰ امتیاز به معرف داده شد.');
+  }catch(e){toast(e.message||'تأیید دعوت انجام نشد')}
+ };
+ window.sobiReloadGalleryAndMembers=async function(){
+  try{
+   const flags=await rpc('club_admin_member_flags');
+   (flags||[]).forEach(f=>{const u=data.users.find(x=>x.id===f.member_code);if(u){u.isBlocked=f.is_blocked;u.blockedReason=f.blocked_reason;u.cardExpiry=f.expires_at;u.joinedAt=f.joined_at}});
+   const rows=await rest('gallery?select=id,file_path,file_type,caption,created_at&is_published=eq.true&order=created_at.desc');
+   data.media=(rows||[]).map(g=>({id:g.id,name:g.file_path.split('/').pop(),type:g.file_type,caption:g.caption||'',storagePath:g.file_path,url:SB_URL+'/storage/v1/object/public/barber-gallery/'+g.file_path}));
+   if($('adminGallery'))$('adminGallery').innerHTML=data.media.map((m,i)=>window.sobiMediaCard(m,i,true)).join('')||'<p class="muted">گالری خالی است.</p>';
+   if($('customerGallery'))$('customerGallery').innerHTML=data.media.map((m,i)=>window.sobiMediaCard(m,i,false)).join('')||'<p class="muted">هنوز نمونه‌کاری بارگذاری نشده.</p>';
+   $('statMedia').textContent=data.media.length;
+  }catch(e){console.warn(e)}
+ };
+ const oldMediaCard=window.mediaCard;
+ window.sobiMediaCard=function(m,i,admin){return oldMediaCard(m,i,!!admin)};
+ window.uploadMedia=async function(){
+  const files=[...($('mediaFiles')?.files||[])],caption=$('mediaCaption')?.value.trim()||'',status=$('uploadStatus');if(!files.length)return toast('اول عکس یا ویدیو انتخاب کن.');
+  status.textContent='در حال آپلود امن فایل‌ها...';let done=0;
+  try{
+   for(const f of files){
+    if(!f.type.startsWith('image/')&&!f.type.startsWith('video/'))continue;
+    if(f.size>18*1024*1024)throw new Error('فایل '+f.name+' بیشتر از ۱۸ مگابایت است.');
+    const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=Date.now()+'_'+Math.random().toString(36).slice(2,8)+'_'+safe;
+    const up=await fetch(SB_URL+'/storage/v1/object/barber-gallery/'+encodeURIComponent(path),{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':f.type,'x-upsert':'false'},body:f});
+    const ud=await up.json().catch(()=>({}));if(!up.ok)throw new Error(ud.message||'آپلود فایل ناموفق بود.');
+    await rpc('club_admin_gallery_add',{p_file_path:path,p_file_type:f.type,p_caption:caption});done++;
+   }
+   status.textContent=done+' فایل در گالری مشترک ذخیره شد.';$('mediaFiles').value='';$('mediaCaption').value='';await window.sobiReloadGalleryAndMembers();renderAdmin();toast('گالری برای همه اعضا به‌روزرسانی شد.');
+  }catch(e){status.textContent=e.message||'آپلود ناموفق بود';toast(status.textContent)}
+ };
+ window.deleteMedia=async function(i){
+  const item=data.media[i];if(!item||!confirm('این فایل از گالری همه اعضا حذف شود؟'))return;
+  try{
+   if(item.storagePath){const del=await fetch(SB_URL+'/storage/v1/object/barber-gallery',{method:'DELETE',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[item.storagePath]})});if(!del.ok)throw new Error('حذف فایل از فضای ذخیره‌سازی ناموفق بود.')}
+   await rpc('club_admin_gallery_delete',{p_id:Number(item.id)});
+   await window.sobiReloadGalleryAndMembers();renderAdmin();toast('فایل از گالری مشترک حذف شد.');
+  }catch(e){toast(e.message||'حذف انجام نشد')}
+ };
+ const oldAdmin=window.renderAdmin;
+ window.renderAdmin=function(){oldAdmin();if(!$('adminView')?.classList.contains('hidden')){window.sobiReloadGalleryAndMembers();setTimeout(()=>window.loadAdminAvailability(),150)}};
+ window.addEventListener('load',()=>{
+  const t=localISODate();
+  if($('adminSlotDate')){$('adminSlotDate').min=t;$('adminSlotDate').value=t;window.loadAdminAvailability()}
+  if($('customerCapacityDate')){$('customerCapacityDate').min=t;$('customerCapacityDate').value=t}
+  setTimeout(()=>{if(remoteReady&&!$('adminView')?.classList.contains('hidden'))window.sobiReloadGalleryAndMembers()},1800);
+ });
+})();
+</script>
+
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const rpc=async(name,args={})=>{if(!window.session||!session.access_token)throw new Error('نشست مدیریت منقضی شده؛ دوباره وارد شو.');const r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(args)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.error||'عملیات سرور ناموفق بود.');return d};
+ const rest=async(path)=>{const r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{apikey:SB_KEY}});const d=await r.json().catch(()=>[]);if(!r.ok)throw new Error('دریافت اطلاعات ناموفق بود.');return d};
+ window.sobiLoadPublicGallery=async function(){
+  try{
+   const r=await fetch(SB_URL+'/rest/v1/gallery?select=id,file_path,file_type,caption,created_at&is_published=eq.true&order=created_at.desc',{headers:{apikey:SB_KEY}});
+   const rows=await r.json();if(!r.ok)throw new Error('گالری بارگذاری نشد');
+   data.media=(rows||[]).map(g=>({id:g.id,name:g.file_path.split('/').pop(),type:g.file_type,caption:g.caption||'',storagePath:g.file_path,url:SB_URL+'/storage/v1/object/public/barber-gallery/'+g.file_path}));
+   if($('customerGallery'))$('customerGallery').innerHTML=data.media.map((m,i)=>window.sobiMediaCard(m,i,false)).join('')||'<p class="muted">هنوز نمونه‌کاری بارگذاری نشده.</p>';
+   if(!$('adminView')?.classList.contains('hidden')&&$('adminGallery'))$('adminGallery').innerHTML=data.media.map((m,i)=>window.sobiMediaCard(m,i,true)).join('')||'<p class="muted">گالری خالی است.</p>';
+   if($('statMedia'))$('statMedia').textContent=data.media.length;
+  }catch(e){console.warn(e)}
+ };
+ const oldApply=window.applyRemoteState;
+ window.applyRemoteState=function(result){oldApply(result);window.sobiLoadPublicGallery()};
+ const oldFlags=window.sobiReloadGalleryAndMembers;
+ window.sobiReloadGalleryAndMembers=async function(){
+  await oldFlags();
+  try{
+   const flags=await rpc('club_admin_member_flags');
+   (flags||[]).forEach(f=>{const u=data.users.find(x=>x.id===f.member_code);if(u){u.isBlocked=f.is_blocked;u.blockedReason=f.blocked_reason;u.cardExpiry=f.expires_at;u.joinedAt=f.joined_at}});
+   if(typeof window.renderAdminCustomers==='function')window.renderAdminCustomers();
+  }catch(e){console.warn(e)}
+ };
+})();
+</script>
+
 </body></html>
