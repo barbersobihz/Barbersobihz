@@ -593,6 +593,7 @@ async function edge(action,payload={},authenticated=true){
  if(!response.ok||result.error)throw new Error(result.error||'خطای ارتباط با سرور');
  return result;
 }
+window.sobiEdge=edge;
 function makeLocalState(){
  try{localStorage.setItem('bsclub_data',JSON.stringify(data));}catch(e){}
 }
@@ -871,6 +872,7 @@ function localISODate(){
 }
 let adminSlotData={booked:new Map(),blocked:new Set()};
 function slotMaps(result){return {booked:new Map((result.booked||[]).map(x=>[String(x.booking_time).slice(0,5),x])),blocked:new Set((result.blocked||[]).map(x=>String(x.booking_time).slice(0,5)))}}
+window.sobiSlotMaps=slotMaps;window.sobiHours=SOBI_HOURS;
 async function loadCustomerAvailability(){
  const date=el('bookDate')?.value,select=el('bookTime'),status=el('availabilityStatus');
  if(!date||!select)return;
@@ -894,7 +896,7 @@ async function loadAdminAvailability(){
  grid.textContent='در حال دریافت برنامه...';
  try{
   const result=await edge('appointment_slots',{date});if(!result.ok)throw new Error(result.error||'دریافت برنامه ناموفق بود');
-  adminSlotData=slotMaps(result);
+  adminSlotData=slotMaps(result);window.sobiAdminSlotData=adminSlotData;
   grid.innerHTML=SOBI_HOURS.map(t=>{const booked=adminSlotData.booked.get(t),blocked=adminSlotData.blocked.has(t);const cls=booked?'slot-taken':blocked?'slot-blocked':'slot-free';const label=booked?'رزرو شده • قابل تغییر نیست':blocked?'پذیرش نوبت متوقف است • فعال‌سازی':'پذیرش نوبت فعال است • توقف پذیرش';return '<button type="button" class="slot-btn '+cls+'" data-admin-slot="'+t+'" '+(booked?'disabled':'')+'>'+t+'<small>'+label+'</small></button>'}).join('');
   grid.querySelectorAll('[data-admin-slot]').forEach(btn=>btn.addEventListener('click',async()=>{const t=btn.dataset.adminSlot,blocked=adminSlotData.blocked.has(t);btn.disabled=true;try{await edge('admin_block_slot',{date,time:t,blocked:!blocked});await loadAdminAvailability()}catch(e){toast(e.message||'تغییر ساعت انجام نشد');btn.disabled=false}}));
  }catch(e){grid.textContent=e.message||'خطا در دریافت برنامه'}
@@ -998,20 +1000,20 @@ window.addEventListener('load',()=>{
   const date=$('customerCapacityDate')?.value,grid=$('customerCapacityGrid');if(!date||!grid)return;
   grid.textContent='در حال دریافت ظرفیت...';
   try{
-   const r=await edge('appointment_slots',{date});if(!r.ok)throw new Error(r.error||'خطا در دریافت ظرفیت');
-   const maps=slotMaps(r),booked=maps.booked.size,blocked=maps.blocked.size,free=SOBI_HOURS.length-booked-blocked;
+   const r=await window.sobiEdge('appointment_slots',{date});if(!r.ok)throw new Error(r.error||'خطا در دریافت ظرفیت');
+   const maps=window.sobiSlotMaps(r),hours=window.sobiHours,booked=maps.booked.size,blocked=maps.blocked.size,free=hours.length-booked-blocked;
    $('customerCapacityBooked').textContent=booked.toLocaleString('fa-IR');$('customerCapacityBlocked').textContent=blocked.toLocaleString('fa-IR');$('customerCapacityFree').textContent=free.toLocaleString('fa-IR');
-   grid.innerHTML=SOBI_HOURS.map(t=>{const b=maps.booked.has(t),z=maps.blocked.has(t);return '<div class="slot-chip '+(b?'taken':z?'blocked':'free')+'"><b dir="ltr">'+t+'</b><small>'+(b?'نوبت ثبت شده':z?'ظرفیت ندارد':'قابل رزرو')+'</small></div>'}).join('');
+   grid.innerHTML=hours.map(t=>{const b=maps.booked.has(t),z=maps.blocked.has(t);return '<div class="slot-chip '+(b?'taken':z?'blocked':'free')+'"><b dir="ltr">'+t+'</b><small>'+(b?'نوبت ثبت شده':z?'ظرفیت ندارد':'قابل رزرو')+'</small></div>'}).join('');
   }catch(e){grid.textContent=e.message||'دریافت ظرفیت ممکن نشد'}
  };
  const oldAdminAvailability=window.loadAdminAvailability;
  window.loadAdminAvailability=async function(){
   if(oldAdminAvailability)await oldAdminAvailability();
-  const b=adminSlotData?.booked?.size||0,z=adminSlotData?.blocked?.size||0;
+  const latest=window.sobiAdminSlotData||{booked:new Map(),blocked:new Set()};const b=latest.booked?.size||0,z=latest.blocked?.size||0;
   if($('capacityBooked'))$('capacityBooked').textContent=b.toLocaleString('fa-IR');
   if($('capacityBlocked'))$('capacityBlocked').textContent=z.toLocaleString('fa-IR');
-  if($('capacityTotal'))$('capacityTotal').textContent=SOBI_HOURS.length.toLocaleString('fa-IR');
-  if($('capacityFree'))$('capacityFree').textContent=(SOBI_HOURS.length-b-z).toLocaleString('fa-IR');
+  if($('capacityTotal'))$('capacityTotal').textContent=window.sobiHours.length.toLocaleString('fa-IR');
+  if($('capacityFree'))$('capacityFree').textContent=(window.sobiHours.length-b-z).toLocaleString('fa-IR');
  };
  const oldSwitch=window.switchTab;
  window.switchTab=function(group,id){oldSwitch(group,id);if(id==='c-availability')window.loadCustomerCapacity();if(id==='a-bookings')window.loadAdminAvailability()};
