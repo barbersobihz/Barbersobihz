@@ -121,7 +121,7 @@ input,textarea,select{min-width:0;max-width:100%}
 .simple-leg{position:absolute;z-index:3;top:220px;width:31px;height:52px;background:#222630;border-radius:4px}.leg-left{left:58px}.leg-right{left:93px}
 .simple-shoe{position:absolute;z-index:4;top:264px;width:39px;height:16px;border-radius:7px 12px 5px 5px;background:#b78b49}.shoe-left{left:53px}.shoe-right{left:94px}
 .simple-cap{display:none;position:absolute;z-index:13;top:18px;left:47px;width:86px;height:25px;border-radius:50% 50% 8px 8px;background:#17191f;border-bottom:5px solid #d8b15e}
-</style></head>
+</style><style>.slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.slot-btn{border:1px solid #806c42;border-radius:12px;padding:12px 6px;font-weight:700;min-height:62px}.slot-free{background:#80651f;color:#fff4c9}.slot-taken,.slot-blocked{background:#8c2929;color:#fff;border-color:#c45a5a}.slot-btn small{display:block;font-weight:400;margin-top:4px}@media(min-width:650px){.slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style></head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div></header>
 <div id="authView">
@@ -134,7 +134,7 @@ input,textarea,select{min-width:0;max-width:100%}
  <div class="tabs" id="customerTabs"><button class="active" data-tab="c-home">خانه</button><button data-tab="c-profile">پروفایل</button><button data-tab="c-booking">نوبت‌دهی</button><button data-tab="c-wheel">گردونه شانس 🎡</button><button data-tab="c-rewards">جوایز</button><button data-tab="c-gallery">گالری</button><button data-tab="c-messages">پیام به مدیریت</button><button data-tab="c-history">تاریخچه</button><button data-tab="c-news">اخبار</button></div>
  <section id="c-home" class="section active"><div class="card"><h3>به باشگاه خوش اومدی ✨</h3><p class="muted">با هر مراجعه و فعالیت، امتیاز جمع کن و از جوایز باشگاه استفاده کن.</p><div class="notice">هر روز با ورود به حساب، ۱۰ امتیاز هدیه می‌گیری. گردونه شانس هم روزی یک بار قابل استفاده است.</div></div><div class="card"><h3>خدمات آرایشگاه</h3><div id="customerServices"></div></div><div class="card"><h3>تالار افتخارات 🏆</h3><div id="leaderboard"></div></div></section>
  <section id="c-profile" class="section"><div class="card"><h3>پروفایل من</h3><div class="field"><label>نام</label><input id="editFirst"></div><div class="field"><label>نام خانوادگی</label><input id="editLast"></div><div class="field"><label>موبایل (اختیاری)</label><input id="editPhone"></div><button onclick="updateProfile()">ذخیره تغییرات</button></div><div class="card"><h3>نشان مشتری وفادار ✦</h3><p class="muted">درخواستت برای بررسی به آرایشگر ارسال می‌شود. نشان وفاداری فقط پس از تأیید مدیریت روی کارتت نمایش داده خواهد شد.</p><div id="loyaltyRequestStatus" class="notice">هنوز درخواستی ثبت نکرده‌ای.</div><button id="loyaltyRequestBtn" onclick="requestLoyaltyApproval()" style="width:100%;margin-top:10px">درخواست تأیید مشتری وفادار</button></div></section>
- <section id="c-booking" class="section"><div class="card"><h3>درخواست نوبت 📅</h3><div class="field"><label>خدمت</label><select id="bookService"></select></div><div class="grid"><div class="field"><label>تاریخ</label><input id="bookDate" type="date"></div><div class="field"><label>ساعت پیشنهادی</label><input id="bookTime" type="time"></div></div><div class="field"><label>توضیحات</label><textarea id="bookNote" placeholder="توضیحات دلخواه"></textarea></div><button onclick="createBooking()">ثبت درخواست نوبت</button><h3 style="margin-top:20px">نوبت‌های من</h3><div id="myBookings"></div></div></section>
+ <section id="c-booking" class="section"><div class="card"><h3>درخواست نوبت 📅</h3><div class="field"><label>خدمت</label><select id="bookService"></select></div><div class="grid"><div class="field"><label>تاریخ</label><input id="bookDate" type="date"></div><div class="field"><label>ساعت پیشنهادی</label><select id="bookTime" disabled><option value="">اول تاریخ را انتخاب کن</option></select></div></div><div id="availabilityGrid" class="slot-grid muted">برای دیدن ساعت‌های خالی، تاریخ را انتخاب کن.</div><div class="field"><label>توضیحات</label><textarea id="bookNote" placeholder="توضیحات دلخواه"></textarea></div><button onclick="createBooking()">ثبت درخواست نوبت</button><h3 style="margin-top:20px">نوبت‌های من</h3><div id="myBookings"></div></div></section>
  <section id="c-wheel" class="section"><div class="card wheelbox"><h3>گردونه شانس 🎡</h3><p class="muted">هر روز یک بار بچرخون و امتیاز جایزه بگیر.</p><div class="pointer">▼</div><div class="wheel" id="wheel"></div><div class="wheelLabels"><span>۵ امتیاز</span><span>۱۰</span><span>۱۵</span><span>۲۰</span><span>۳۰</span><span>۵۰</span><span>۷۵</span><span>۱۰۰</span></div><button id="spinBtn" onclick="spinWheel()">چرخاندن گردونه</button><p id="spinResult" class="gold"></p><p class="muted" id="spinStatus"></p></div></section>
  <section id="c-rewards" class="section"><div class="card"><h3>فروشگاه جوایز 🎁</h3><div id="rewardsList"></div></div></section>
  <section id="c-gallery" class="section"><div class="card"><h3>نمونه‌کارها 📸</h3><p class="muted">عکس‌ها و ویدیوهای نمونه‌کار را ببین.</p><div class="gallery" id="customerGallery"></div></div></section>
@@ -150,11 +150,11 @@ input,textarea,select{min-width:0;max-width:100%}
 <div id="adminView" class="hidden">
  <div class="adminHead"><div class="bar"><div><div class="muted">BARBERSOBIHZ • CONTROL CENTER</div><h2>پنل مدیریت</h2></div><button class="ghost" onclick="closeAdmin()">خروج از مدیریت</button></div><p class="muted">مدیریت مشتریان، نوبت‌ها، گالری، پیام‌ها و تنظیمات سایت</p></div>
  <div class="tabs" id="adminTabs"><button class="active" data-tab="a-overview">نمای کلی</button><button data-tab="a-customers">مشتریان</button><button data-tab="a-bookings">نوبت‌ها</button><button data-tab="a-gallery">آپلود گالری</button><button data-tab="a-messages">پیام‌ها</button><button data-tab="a-rewards">جوایز</button><button data-tab="a-content">خدمات و اخبار</button><button data-tab="a-settings">تنظیمات</button></div>
- <section id="a-overview" class="section active"><div class="admin-metrics"><div class="stat">کل اعضا<b id="statUsers">0</b></div><div class="stat">مشتریان وفادار<b id="statLoyal">0</b></div><div class="stat">کم‌فعالیت<b id="statInactive">0</b></div><div class="stat">کارت منقضی<b id="statExpired">0</b></div><div class="stat">نوبت‌های در انتظار<b id="statBookings">0</b></div><div class="stat">پیام‌های بی‌پاسخ<b id="statMessages">0</b></div><div class="stat">رسانه‌های گالری<b id="statMedia">0</b></div><div class="stat">کل امتیاز اعضا<b id="statPoints">0</b></div></div><div class="card"><h3>گزارش دعوت‌ها و چک‌این</h3><div id="adminReferralReport" class="muted"></div><h3 style="margin-top:15px">راهنمای سریع</h3><p class="muted">برای افزودن نمونه‌کار وارد «آپلود گالری» شو. اطلاعات اعضا، نوبت‌ها، پیام‌ها، خدمات و تنظیمات از پایگاه داده مشترک دریافت و ذخیره می‌شوند.</p><div class="notice">تغییرات خدمات و قیمت آواتار پس از ذخیره در سرور ثبت می‌شوند و برای همه اعضا نمایش داده خواهند شد.</div></div></section>
+ <section id="a-overview" class="section active"><div class="card"><button onclick="manualRefresh()">↻ بارگذاری مجدد اطلاعات و پیام‌ها</button><span id="lastRefresh" class="muted"></span></div><div class="admin-metrics"><div class="stat">کل اعضا<b id="statUsers">0</b></div><div class="stat">مشتریان وفادار<b id="statLoyal">0</b></div><div class="stat">کم‌فعالیت<b id="statInactive">0</b></div><div class="stat">کارت منقضی<b id="statExpired">0</b></div><div class="stat">نوبت‌های در انتظار<b id="statBookings">0</b></div><div class="stat">پیام‌های بی‌پاسخ<b id="statMessages">0</b></div><div class="stat">رسانه‌های گالری<b id="statMedia">0</b></div><div class="stat">کل امتیاز اعضا<b id="statPoints">0</b></div></div><div class="card"><h3>گزارش دعوت‌ها و چک‌این</h3><div id="adminReferralReport" class="muted"></div><h3 style="margin-top:15px">راهنمای سریع</h3><p class="muted">برای افزودن نمونه‌کار وارد «آپلود گالری» شو. اطلاعات اعضا، نوبت‌ها، پیام‌ها، خدمات و تنظیمات از پایگاه داده مشترک دریافت و ذخیره می‌شوند.</p><div class="notice">تغییرات خدمات و قیمت آواتار پس از ذخیره در سرور ثبت می‌شوند و برای همه اعضا نمایش داده خواهند شد.</div></div></section>
  <section id="a-customers" class="section"><div class="card"><h3>مدیریت مشتریان</h3><input id="customerSearch" placeholder="جستجوی نام یا کد عضویت" oninput="renderAdminCustomers()"><div id="adminCustomers"></div><hr><h3>افزایش / کسر امتیاز</h3><input id="pointMember" placeholder="کد عضویت"><input id="pointAmount" type="number" placeholder="مقدار امتیاز (برای کسر عدد منفی)"><input id="pointReason" placeholder="علت"><button onclick="changePoints()">ثبت امتیاز</button><hr style="border-color:var(--line);margin:18px 0"><h3>درخواست‌های نشان وفاداری</h3><div id="adminLoyaltyApprovals"></div><hr style="border-color:var(--line);margin:18px 0"><h3>مهر اختصاصی مدیریت SOBI</h3><p class="muted">برای ثبت مهر روی کارت مشتری، کد عضویت و عنوان مهر را وارد کن.</p><input id="stampMemberCode" placeholder="کد عضویت مشتری"><input id="stampCustomTitle" placeholder="عنوان مهر؛ مثلاً VIP ویژه"><button onclick="giveAdminStamp()">ثبت مهر روی کارت مشتری</button><div id="adminStampLog"></div></div></section>
- <section id="a-bookings" class="section"><div class="card"><h3>درخواست‌های نوبت</h3><div id="adminBookings"></div></div></section>
+ <section id="a-bookings" class="section"><div class="card"><h3>مدیریت ظرفیت و ساعت‌های نوبت</h3><p class="muted">زرد: خالی • قرمز: رزرو شده یا بسته‌شده</p><label>تاریخ موردنظر</label><input id="adminSlotDate" type="date"><div id="adminSlotGrid" class="slot-grid"></div></div><div class="card"><h3>درخواست‌های نوبت</h3><div id="adminBookings"></div></div></section>
  <section id="a-gallery" class="section"><div class="card"><h3>آپلود عکس و ویدیو از گوشی 📤</h3><p class="muted">چند فایل را با هم انتخاب کن. فرمت‌های عکس و ویدیو پشتیبانی می‌شوند. برای این نسخه فایل‌ها در حافظه همین مرورگر می‌مانند.</p><input id="mediaFiles" type="file" accept="image/*,video/*" multiple><div class="field"><label>عنوان (اختیاری؛ برای همه فایل‌های انتخابی)</label><input id="mediaCaption" placeholder="مثلاً فید و استایل جدید"></div><button onclick="uploadMedia()">افزودن فایل‌های انتخاب‌شده</button><p id="uploadStatus" class="muted"></p><h3 style="margin-top:20px">فایل‌های گالری</h3><div class="gallery" id="adminGallery"></div></div></section>
- <section id="a-messages" class="section"><div class="card"><h3>صندوق پیام مشتریان</h3><div id="adminMessages"></div></div></section>
+ <section id="a-messages" class="section"><div class="card"><h3>صندوق پیام مشتریان</h3><button onclick="manualRefresh()">بارگذاری مجدد پیام‌ها</button><div id="adminMessages"></div></div></section>
  <section id="a-rewards" class="section"><div class="card"><h3>مدیریت جوایز</h3><input id="rewardTitle" placeholder="نام جایزه"><input id="rewardPoints" type="number" placeholder="امتیاز موردنیاز"><button onclick="addReward()">افزودن جایزه</button><div id="adminRewards"></div></div></section>
  <section id="a-content" class="section"><div class="card"><h3>مدیریت خدمات</h3><input id="serviceTitle" placeholder="نام خدمت"><input id="servicePrice" placeholder="قیمت"><button onclick="addService()">افزودن خدمت</button><div id="adminServices"></div><hr><h3>انتشار اطلاعیه</h3><input id="newsTitle" placeholder="عنوان"><textarea id="newsBody" placeholder="متن اطلاعیه"></textarea><button onclick="addNews()">انتشار خبر</button><div id="adminNews"></div></div></section>
  <section id="a-settings" class="section"><div class="card"><h3>شخصی‌سازی</h3><input id="settingBrand" placeholder="نام برند"><input id="settingSlogan" placeholder="شعار سایت"><label class="muted">رنگ اصلی</label><input id="settingColor" type="color" value="#d8b15e"><button onclick="saveSettings()">ذخیره ظاهر</button><hr><h3>ساعات کاری</h3><input id="settingHours" placeholder="مثلاً شنبه تا پنجشنبه ۱۰ تا ۲۲"><button onclick="saveHours()">ذخیره ساعات</button><hr><h3>امنیت مدیریت</h3><input id="newPassword" type="password" placeholder="رمز جدید مدیر"><button onclick="changePassword()">تغییر رمز</button><hr><h3>پشتیبان‌گیری</h3><button class="ghost" onclick="backup()">خروجی پشتیبان JSON</button><input id="restoreFile" type="file" accept="application/json"><button class="ghost" onclick="restoreBackup()">بازیابی پشتیبان</button></div></section>
@@ -332,6 +332,7 @@ init();
  ];
  const oldCatalog=window.__sobiCatalog||[];const catalog=[...oldCatalog.filter(x=>!extraItems.some(y=>y.id===x.id))];
  extraItems.forEach(it=>{if(!catalog.some(x=>x.id===it.id))catalog.push(it)});
+ window.__sobiCatalog=catalog;window.__sobiExtraItems=extraItems;
  function renderAvatar(u){
    const av=u.avatar||{};
    const hair=av.hair||'classic', beard=av.beard||'trim', clothes=av.clothes||'black', shoes=av.shoes||'classic', accessory=av.accessory||'none';
@@ -380,13 +381,14 @@ init();
    const u=typeof user==='function'?user():null;if(!u)return;
    u.owned=u.owned||[];u.avatar=u.avatar||{hair:'classic',beard:'trim',clothes:'black',shoes:'classic',accessory:'none'};
    renderAvatar(u);
-   const all=[...catalog,...extraItems].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i);
+   const all=[...new Map([...catalog,...extraItems].map(x=>[x.id,x])).values()];
+   if(data.avatarItemPrices)all.forEach(x=>{const v=Number(data.avatarItemPrices[x.id]);if(Number.isInteger(v)&&v>=0)x.cost=v});
    $('avatarShop').innerHTML=all.filter(it=>it.cost>0).map(it=>{const own=u.owned.includes(it.id),equipped=u.avatar[it.type]===it.value;return `<div class="shop-item"><div><b>${it.icon||'✦'} ${it.name}</b><br><small>${it.cost.toLocaleString('fa-IR')} امتیاز • ${it.rarity||'ویژه'}</small></div>${own?`<button class="${equipped?'good':'ghost'}" onclick="equipAvatar('${it.type}','${it.value}')">${equipped?'روی آواتار ✓':'استفاده'}</button>`:`<button onclick="buyAvatarItem('${it.id}')">خرید آیتم</button>`}</div>`}).join('');
-   $('avatarOwnedCount').textContent=u.owned.length+' آیتم در کمد';
+   $('avatarOwnedCount').textContent=u.owned.length+' آیتم و شخصیت در کمد';
  }
  const oldCustomerRenderV2=window.renderCustomer;window.renderCustomer=function(){oldCustomerRenderV2();refreshAvatarAndShop()};
- window.buyAvatarItemV2=function(id){const u=user();if(!u)return;const it=[...catalog,...extraItems].find(x=>x.id===id);if(!it)return;if(u.owned.includes(id))return toast('این آیتم در کمدت هست');if((Number(u.points)||0)<it.cost)return toast('برای خرید این آیتم امتیاز بیشتری لازم داری');u.points-=it.cost;u.owned.push(id);u.avatar=u.avatar||{};u.avatar[it.type]=it.value;logPoint(u.id,'خرید آیتم آواتار: '+it.name,-it.cost);save();renderCustomer();toast('خرید انجام شد؛ آیتم به کمدت اضافه و روی آواتار اعمال شد')};
- const oldEquip=window.equipAvatar;window.equipAvatar=function(type,value){const u=user();if(!u)return;const it=[...catalog,...extraItems].find(x=>x.type===type&&x.value===value);const free={hair:['classic'],beard:['none'],clothes:['basic'],shoes:['classic'],accessory:['none']};if(it&&it.cost>0&&!u.owned.includes(it.id))return toast('اول آیتم را با امتیاز بخر');if(!it&&!(free[type]||[]).includes(value)){if(oldEquip)return oldEquip(type,value);return}u.avatar=u.avatar||{};u.avatar[type]=value;save();renderCustomer();toast('استایل آواتار تغییر کرد')};
+ window.buyAvatarItemV2=function(id){const u=user();if(!u)return;const it=[...catalog,...extraItems].slice().reverse().find(x=>x.id===id);if(!it)return;if(u.owned.includes(id))return toast('این آیتم در کمدت هست');if((Number(u.points)||0)<it.cost)return toast('برای خرید این آیتم امتیاز بیشتری لازم داری');u.points-=it.cost;u.owned.push(id);u.avatar=u.avatar||{};u.avatar[it.type]=it.value;logPoint(u.id,'خرید آیتم آواتار: '+it.name,-it.cost);save();renderCustomer();toast('خرید انجام شد؛ آیتم به کمدت اضافه و روی آواتار اعمال شد')};
+ const oldEquip=window.equipAvatar;window.equipAvatar=function(type,value){const u=user();if(!u)return;const it=[...catalog,...extraItems].slice().reverse().find(x=>x.type===type&&x.value===value);const free={hair:['classic'],beard:['none'],clothes:['basic'],shoes:['classic'],accessory:['none']};if(it&&it.cost>0&&!u.owned.includes(it.id))return toast('اول آیتم را با امتیاز بخر');if(!it&&!(free[type]||[]).includes(value)){if(oldEquip)return oldEquip(type,value);return}u.avatar=u.avatar||{};u.avatar[type]=value;save();renderCustomer();toast('استایل آواتار تغییر کرد')};
  if(typeof current!=='undefined'&&current&&typeof user==='function'&&user())window.renderCustomer();
  // Existing members can set a password on their first login with their membership code.
  const authCard=$('authView')?.querySelector('.card');if(authCard){const hint=document.createElement('p');hint.className='hint';hint.textContent='حساب‌های قدیمی که رمز عبور نداشته‌اند باید توسط مدیریت برای ورود جدید بازیابی شوند.';authCard.appendChild(hint)}
@@ -763,8 +765,105 @@ async function restoreSession(){
  }
 }
 async function refreshSharedState(){if(!remoteReady||!session?.access_token||document.hidden||saving||saveTimer)return;try{const result=await edge('load');if(!result?.ok)return;applyingRemote=true;if(result.is_admin){if(el('adminView')?.classList.contains('hidden'))return;data={...defaults,...(result.data||{})};renderAdmin()}else if(current&&!el('customerView')?.classList.contains('hidden')){const state=result.data||{},shared=result.shared||{},member=result.member||{},previous=data.users?.[0]||{},remoteUser={...previous,...member,...(state.user||{}),id:member.id||state.user?.id||current,points:Number(member.points??state.user?.points??previous.points??0)};data={...data,...shared,...state};data.users=[remoteUser];data.bookings=Array.isArray(state.bookings)?state.bookings:[];data.messages=Array.isArray(state.messages)?state.messages:[];data.history=Array.isArray(state.history)?state.history:[];renderCustomer()}}catch(e){console.warn('SOBI refresh failed',e)}finally{applyingRemote=false}}
-window.buyAvatarItem=async function(id){const item=[...(window.__sobiCatalog||[]),...(window.__sobiExtraItems||[])].find(x=>x.id===id),u=typeof user==='function'?user():null;if(!item||!u)return;u.owned=u.owned||[];if(u.owned.includes(id))return toast('این آیتم را قبلاً خریدی');if(Number(u.points||0)<item.cost)return toast('امتیاز کافی نداری؛ برای خرید این آیتم '+item.cost.toLocaleString('fa-IR')+' امتیاز لازم است.');try{const debit=await edge('debit',{amount:item.cost});if(!debit.ok)throw new Error(debit.error||'کسر امتیاز انجام نشد');u.points=Number(debit.points);u.owned.push(id);u.avatar=u.avatar||{};u.avatar[item.type]=item.value;logPoint(u.id,'خرید '+item.name,-item.cost);makeLocalState();await edge('save',{data});renderCustomer();toast('آیتم خریداری شد و در حساب ذخیره شد')}catch(e){toast(e.message||'خرید انجام نشد؛ دوباره تلاش کن')}};
-window.buyAvatarPersona=async function(id){const p=(window.__sobiPersonas||[]).find(x=>x.id===id),u=typeof user==='function'?user():null;if(!p||!u||p.id==='starter')return;u.owned=u.owned||[];const key='persona_'+p.id;if(u.owned.includes(key))return toast('این آواتار را قبلاً خریدی');if(Number(u.points||0)<p.cost)return toast('امتیاز کافی نداری؛ '+p.cost.toLocaleString('fa-IR')+' امتیاز لازم است.');try{const debit=await edge('debit',{amount:p.cost});if(!debit.ok)throw new Error(debit.error||'کسر امتیاز انجام نشد');u.points=Number(debit.points);u.owned.push(key);u.avatar=u.avatar||{};u.avatar.persona=p.id;logPoint(u.id,'خرید '+p.name,-p.cost);makeLocalState();await edge('save',{data});renderCustomer();toast(p.name+' خریداری و در حساب ذخیره شد')}catch(e){toast(e.message||'خرید انجام نشد؛ دوباره تلاش کن')}};
+
+window.buyAvatarItem=async function(id){
+ const item=[...(window.__sobiCatalog||[]),...(window.__sobiExtraItems||[])].slice().reverse().find(x=>x.id===id),u=typeof user==='function'?user():null;
+ if(!item||!u)return;
+ if((u.owned||[]).includes(id))return toast('این آیتم را قبلاً خریدی');
+ const price=Number(item.cost)||0;
+ if(Number(u.points||0)<price)return toast('امتیاز کافی نداری؛ برای خرید این آیتم '+price.toLocaleString('fa-IR')+' امتیاز لازم است.');
+ try{
+  const result=await edge('avatar_purchase',{item_id:id,amount:price,avatar_type:item.type,avatar_value:item.value,display_name:item.name});
+  if(!result.ok)throw new Error(result.message||'خرید انجام نشد');
+  await loadFromServer();toast('آیتم خریداری شد و در کمدت ذخیره شد');
+ }catch(e){toast(e.message||'خرید انجام نشد؛ دوباره تلاش کن')}
+};
+window.buyAvatarPersona=async function(id){
+ const p=(window.__sobiPersonas||[]).find(x=>x.id===id),u=typeof user==='function'?user():null;
+ if(!p||!u||p.id==='starter')return;
+ const key='persona_'+p.id;
+ if((u.owned||[]).includes(key))return toast('این آواتار را قبلاً خریدی');
+ const price=Number(p.cost)||0;
+ if(Number(u.points||0)<price)return toast('امتیاز کافی نداری؛ '+price.toLocaleString('fa-IR')+' امتیاز لازم است.');
+ try{
+  const result=await edge('avatar_purchase',{item_id:key,amount:price,avatar_type:'persona',avatar_value:p.id,display_name:p.name});
+  if(!result.ok)throw new Error(result.message||'خرید انجام نشد');
+  await loadFromServer();toast(p.name+' خریداری و فعال شد');
+ }catch(e){toast(e.message||'خرید انجام نشد؛ دوباره تلاش کن')}
+};
+
+const SOBI_HOURS=Array.from({length:12},(_,i)=>String(i+10).padStart(2,'0')+':00');
+let customerSlotData={booked:[],blocked:[]},adminSlotData={booked:[],blocked:[]};
+function localISODate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function slotMaps(result){return {booked:new Map((result.booked||[]).map(x=>[String(x.booking_time).slice(0,5),x])),blocked:new Set((result.blocked||[]).map(x=>String(x.booking_time).slice(0,5)))}}
+async function loadCustomerAvailability(){
+ const date=el('bookDate')?.value,grid=el('availabilityGrid'),select=el('bookTime');if(!date||!grid||!select)return;
+ grid.textContent='در حال دریافت ساعت‌های خالی...';select.innerHTML='<option value="">در حال بارگذاری...</option>';select.disabled=true;
+ try{
+  const result=await edge('appointment_slots',{date});if(!result.ok)throw new Error(result.error||'دریافت ساعت‌ها ناموفق بود');
+  customerSlotData=slotMaps(result);let available=[];
+  grid.innerHTML=SOBI_HOURS.map(t=>{const booked=customerSlotData.booked.get(t),blocked=customerSlotData.blocked.has(t);if(booked||blocked)return '<div class="slot-btn slot-taken">'+t+'<small>'+(booked?'رزرو شده':'بسته توسط مدیریت')+'</small></div>';available.push(t);return '<button type="button" class="slot-btn slot-free" data-slot="'+t+'">'+t+'<small>خالی • انتخاب</small></button>'}).join('');
+  select.innerHTML='<option value="">انتخاب ساعت خالی</option>'+available.map(t=>'<option value="'+t+'">'+t+'</option>').join('');select.disabled=!available.length;
+  grid.querySelectorAll('[data-slot]').forEach(btn=>btn.addEventListener('click',()=>{select.value=btn.dataset.slot;grid.querySelectorAll('[data-slot]').forEach(x=>x.style.outline='none');btn.style.outline='2px solid #fff'}));
+  if(!available.length)grid.insertAdjacentHTML('beforeend','<p class="muted">برای این روز ساعت آزادی باقی نمانده است.</p>');
+ }catch(e){grid.textContent=e.message||'خطا در دریافت ساعت‌ها';select.innerHTML='<option value="">بارگذاری ناموفق</option>'}
+}
+async function loadAdminAvailability(){
+ const date=el('adminSlotDate')?.value,grid=el('adminSlotGrid');if(!date||!grid)return;
+ grid.textContent='در حال دریافت برنامه...';
+ try{
+  const result=await edge('appointment_slots',{date});if(!result.ok)throw new Error(result.error||'دریافت برنامه ناموفق بود');
+  adminSlotData=slotMaps(result);
+  grid.innerHTML=SOBI_HOURS.map(t=>{const booked=adminSlotData.booked.get(t),blocked=adminSlotData.blocked.has(t);const cls=booked?'slot-taken':blocked?'slot-blocked':'slot-free';const label=booked?'رزرو: '+(booked.service_name||'مشتری'):blocked?'بسته • بازکردن':'خالی • بستن';return '<button type="button" class="slot-btn '+cls+'" data-admin-slot="'+t+'" '+(booked?'disabled':'')+'>'+t+'<small>'+label+'</small></button>'}).join('');
+  grid.querySelectorAll('[data-admin-slot]').forEach(btn=>btn.addEventListener('click',async()=>{const t=btn.dataset.adminSlot,blocked=adminSlotData.blocked.has(t);btn.disabled=true;try{await edge('admin_block_slot',{date,time:t,blocked:!blocked});await loadAdminAvailability()}catch(e){toast(e.message||'تغییر ساعت انجام نشد');btn.disabled=false}}));
+ }catch(e){grid.textContent=e.message||'خطا در دریافت برنامه'}
+}
+window.manualRefresh=async function(){
+ const adminVisible=el('adminView')&&!el('adminView').classList.contains('hidden');
+ const active=adminVisible?(document.querySelector('#adminTabs button.active')?.dataset.tab||'a-overview'):(document.querySelector('#customerTabs button.active')?.dataset.tab||'c-home');
+ try{
+  const r=await edge('load');if(!r.ok)throw new Error(r.error||'بارگذاری ناموفق بود');applyRemoteState(r);
+  if(r.is_admin){switchTab('adminTabs',active);if(el('adminSlotDate')&&!el('adminSlotDate').value)el('adminSlotDate').value=localISODate();await loadAdminAvailability();if(el('lastRefresh'))el('lastRefresh').textContent=' • آخرین بروزرسانی: '+new Date().toLocaleTimeString('fa-IR')}
+  else{switchTab('customerTabs',active);await loadCustomerAvailability()}
+  toast('اطلاعات از دیتابیس دوباره دریافت شد')
+ }catch(e){toast(e.message||'بارگذاری اطلاعات ناموفق بود')}
+};
+window.createBooking=async function(){
+ const service=data.services[Number(el('bookService')?.value)],date=el('bookDate')?.value,time=el('bookTime')?.value,note=el('bookNote')?.value||'';
+ if(!service||!date||!time)return toast('خدمت، تاریخ و یک ساعت زردرنگ را انتخاب کن');
+ try{
+  const result=await edge('appointment_create',{service:service.name,date,time,note});
+  if(!result.ok)throw new Error(result.message||'ثبت نوبت انجام نشد');
+  await loadFromServer();await loadCustomerAvailability();if(el('bookNote'))el('bookNote').value='';
+  toast('درخواست نوبت ثبت شد؛ این ساعت برای دیگران بسته شد.')
+ }catch(e){toast(e.message||'ثبت نوبت انجام نشد');await loadCustomerAvailability()}
+};
+window.sendMessage=async function(){
+ const box=el('messageText'),message=box?.value.trim()||'';if(!message)return toast('اول پیامت رو بنویس');
+ try{const saved=await edge('message_send',{message,client_message_id:'m'+Date.now()});if(!saved.ok)throw new Error(saved.error||'ذخیره پیام ناموفق بود');if(box)box.value='';await loadFromServer();switchTab('customerTabs','c-messages');toast('پیامت در صندوق مدیریت ثبت شد')}
+ catch(e){toast(e.message||'ارسال پیام ناموفق بود')}
+};
+window.bookingStatus=async function(id,status){
+ const b=(data.bookings||[]).find(x=>String(x.id)===String(id));if(!b)return;
+ try{if(b.source==='database')await edge('admin_appointment_status',{id:Number(id),status});else{b.status=status;const saved=await edge('save',{data});if(!saved.ok)throw new Error(saved.error||'ذخیره وضعیت ناموفق بود')}
+ await manualRefresh();toast('وضعیت نوبت بروزرسانی شد')
+ }catch(e){toast(e.message||'تغییر وضعیت نوبت انجام نشد')}
+};
+window.reply=async function(id){
+ const m=(data.messages||[]).find(x=>String(x.id)===String(id));if(!m)return;
+ const reply=el('reply'+id)?.value.trim()||'';
+ try{const saved=await edge('admin_message_reply',{id:Number(id),reply});if(!saved.ok)throw new Error(saved.error||'ذخیره پاسخ ناموفق بود');await manualRefresh();toast('پاسخ برای مشتری ذخیره شد')}
+ catch(e){toast(e.message||'ارسال پاسخ انجام نشد')}
+};
+const oldRefreshSharedState=refreshSharedState;
+refreshSharedState=async function(){await oldRefreshSharedState();if(!el('adminView')?.classList.contains('hidden'))await loadAdminAvailability()};
+window.addEventListener('load',()=>{
+ const today=localISODate(),bd=el('bookDate'),ad=el('adminSlotDate');
+ if(bd){bd.min=today;if(!bd.value)bd.value=today;bd.addEventListener('change',loadCustomerAvailability)}
+ if(ad){ad.min=today;if(!ad.value)ad.value=today;ad.addEventListener('change',loadAdminAvailability)}
+ setTimeout(()=>{if(remoteReady){if(!el('adminView')?.classList.contains('hidden'))loadAdminAvailability();else if(!el('customerView')?.classList.contains('hidden'))loadCustomerAvailability()}},1400);
+});
+
 window.addEventListener('load',()=>{restoreSession();setInterval(refreshSharedState,10000)});
 })();
 </script>
