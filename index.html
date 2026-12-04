@@ -869,6 +869,7 @@ function localISODate(){
  const get=t=>parts.find(p=>p.type===t)?.value||'00';
  return get('year')+'-'+get('month')+'-'+get('day');
 }
+let adminSlotData={booked:new Map(),blocked:new Set()};
 function slotMaps(result){return {booked:new Map((result.booked||[]).map(x=>[String(x.booking_time).slice(0,5),x])),blocked:new Set((result.blocked||[]).map(x=>String(x.booking_time).slice(0,5)))}}
 async function loadCustomerAvailability(){
  const date=el('bookDate')?.value,select=el('bookTime'),status=el('availabilityStatus');
@@ -1125,4 +1126,15 @@ window.addEventListener('load',()=>{
 })();
 </script>
 
+<script>
+/* Remove duplicate home buttons inside each navigation bar. */
+document.querySelectorAll('.tabs').forEach(function(nav){
+ var seenHome=false;
+ nav.querySelectorAll('button[data-tab]').forEach(function(btn){
+  if((btn.textContent||'').trim()==='خانه'){
+   if(seenHome)btn.remove();else seenHome=true;
+  }
+ });
+});
+</script>
 </body></html>
