@@ -537,6 +537,9 @@ const SB_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 const SB_API=SB_URL+'/functions/v1/club-api';
 const SESSION_KEY='sobi_supabase_session_v1';
 let session=null,remoteReady=false,saving=false,saveAgain=false,saveTimer=null,applyingRemote=false;
+// Expose the private session safely for legacy classic-script handlers.
+Object.defineProperty(window,'session',{configurable:true,get(){return session},set(value){session=value}});
+
 const el=id=>document.getElementById(id);
 const showError=e=>toast((e&&e.message)||'ارتباط با سرور برقرار نشد؛ دوباره تلاش کن.');
 async function requestAuth(email,password){
@@ -663,7 +666,7 @@ async function pushSave(){
  }
 };
 window.logout=function(){
- session=null;remoteReady=false;current='';
+ session=null;window.session=null;remoteReady=false;current='';
  localStorage.removeItem(SESSION_KEY);
  localStorage.removeItem('bsclub_current');
  el('customerView')?.classList.add('hidden');
@@ -678,18 +681,32 @@ window.closeAdmin=function(){
  }
 };
 window.sobiAdminLogin=async function(){
- if(!session?.access_token){
-  const email=prompt('ایمیل حساب مدیر را وارد کن:','sobhanhajizadeh84@gmail.com');
-  if(email===null)return;
-  const password=prompt('رمز عبور حساب مدیر در Supabase را وارد کن:');
-  if(password===null)return;
-  if(!email.trim()||!password)throw new Error('ایمیل و رمز عبور حساب مدیر لازم است.');
-  await requestAuth(email.trim(),password);
+ // A saved customer session is not an administrator session. Verify its role first.
+ if(session?.access_token){
+  try{
+   const existing=await edge('load');
+   if(existing?.ok&&existing.is_admin){applyRemoteState(existing);return}
+  }catch(e){console.warn('Saved session is not an admin session:',e)}
  }
- const result=await edge('load');
- if(!result?.ok)throw new Error(result?.error||'ورود سرور ناموفق بود؛ دوباره وارد شو.');
- if(!result.is_admin)throw new Error('این حساب در فهرست مدیران مجاز نیست. با حساب مدیر وارد شو.');
- applyRemoteState(result);
+ const email=prompt('ایمیل حساب مدیر را وارد کن:','sobhanhajizadeh84@gmail.com');
+ if(email===null)return;
+ const password=prompt('رمز عبور حساب مدیر در Supabase را وارد کن:');
+ if(password===null)return;
+ if(!email.trim()||!password)throw new Error('ایمیل و رمز عبور حساب مدیر لازم است.');
+ // Clear the previous customer token before creating an admin session.
+ session=null;window.session=null;remoteReady=false;
+ localStorage.removeItem(SESSION_KEY);
+ try{
+  await requestAuth(email.trim(),password);
+  const result=await edge('load');
+  if(!result?.ok)throw new Error(result?.error||'دریافت اطلاعات مدیریت ناموفق بود.');
+  if(!result.is_admin)throw new Error('این حساب در فهرست مدیران مجاز نیست. با حساب مدیر وارد شو.');
+  applyRemoteState(result);
+ }catch(e){
+  session=null;window.session=null;window.session=null;remoteReady=false;
+  localStorage.removeItem(SESSION_KEY);
+  throw e;
+ }
 };
 window.openAdmin=async function(){
  const pin=prompt('رمز ورود مدیریت را وارد کن:');
@@ -776,7 +793,7 @@ async function restoreSession(){
  try{
   const raw=localStorage.getItem(SESSION_KEY);
   if(!raw)return;
-  session=JSON.parse(raw);
+  session=JSON.parse(raw);window.session=session;
   if(!session?.access_token)return;
   await loadFromServer();
  }catch(e){
@@ -885,7 +902,12 @@ window.addEventListener('load',()=>{
  setTimeout(()=>{if(remoteReady){if(!el('adminView')?.classList.contains('hidden'))loadAdminAvailability();else if(!el('customerView')?.classList.contains('hidden'))loadCustomerAvailability()}},1400);
 });
 
-window.addEventListener('load',()=>{restoreSession();setInterval(refreshSharedState,10000)});
+window.addEventListener('load',()=>{
+ const adminButton=document.querySelector('button[title="ورود مدیریت"]');
+ if(adminButton)adminButton.onclick=()=>window.openAdmin();
+ restoreSession();
+ setInterval(refreshSharedState,10000);
+});
 })();
 </script>
 </body></html>
