@@ -176,34 +176,50 @@ input,textarea,select{min-width:0;max-width:100%}
 
 
 <style id="sobi-card-final-layout-fix">
-/* Final loyalty-card layout: hide technical labels and keep visible details in their own zone. */
-.sobi-card-front{position:absolute;isolation:isolate;}
-.sobi-card-meta{display:none!important;}
-.sobi-card-holder{right:7%!important;left:43%!important;top:22%!important;width:50%!important;max-width:none!important;min-width:0!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:right!important;z-index:3!important;}
-.sobi-card-stats{right:43%!important;left:auto!important;top:39%!important;bottom:10%!important;width:50%!important;max-width:50%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;gap:5px!important;align-content:stretch!important;z-index:3!important;min-width:0!important;}
-.sobi-card-stats span{min-width:0!important;min-height:0!important;display:flex!important;justify-content:center!important;align-items:center!important;padding:5px 3px!important;gap:3px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:clamp(8px,1.8vw,10px)!important;}
-.sobi-card-stats b{display:block!important;max-width:100%!important;font-size:clamp(9px,2vw,12px)!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;}
-.sobi-card-footer{z-index:1!important;bottom:2%!important;right:7%!important;max-width:86%;white-space:nowrap;}
+/* Stable card layout: use independent grid areas instead of overlapping absolute positions. */
+.sobi-card-scene{width:100%;max-width:560px;margin:12px auto;perspective:1200px;-webkit-perspective:1200px;}
+.sobi-card-3d{position:relative;width:100%;aspect-ratio:1.58;min-height:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .8s ease;}
+.sobi-card-scene.flipped .sobi-card-3d{transform:rotateY(180deg);-webkit-transform:rotateY(180deg);}
+.sobi-card-face{position:absolute;inset:0;box-sizing:border-box;overflow:hidden;border-radius:20px;padding:clamp(10px,2.5vw,17px);backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.sobi-card-front{display:grid!important;grid-template-columns:minmax(0,36%) minmax(0,64%);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:clamp(6px,1.5vw,12px);row-gap:clamp(5px,1.2vw,9px);align-items:center;isolation:isolate;}
+.sobi-card-front:before{content:none!important;}
+.sobi-card-front .sobi-card-brand{grid-column:1/-1;grid-row:1;position:relative!important;inset:auto!important;justify-self:end;max-width:75%;white-space:nowrap;z-index:3;font-size:clamp(11px,2.8vw,17px)!important;line-height:1.2;}
+.sobi-card-front .sobi-card-crown{position:absolute!important;top:9px!important;left:12px!important;right:auto!important;z-index:3;font-size:clamp(20px,5vw,30px)!important;}
+.sobi-card-front .sobi-card-holder{grid-column:2;grid-row:2;position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;justify-self:stretch;text-align:right!important;white-space:normal!important;overflow-wrap:anywhere!important;z-index:2;font-size:clamp(13px,3.3vw,19px)!important;line-height:1.35!important;}
+.sobi-card-front .sobi-card-portrait{grid-column:1;grid-row:2/5;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0;max-width:100%;display:flex!important;align-items:center;justify-content:center;overflow:hidden;z-index:1;filter:drop-shadow(0 5px 7px #0008);}
+.sobi-card-front .sobi-card-portrait svg{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;}
+.sobi-card-front .sobi-card-stats{grid-column:2;grid-row:3;position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;height:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr);gap:clamp(4px,1vw,8px)!important;margin:0!important;align-content:stretch;z-index:2;}
+.sobi-card-front .sobi-card-stats span{display:flex;min-width:0;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:clamp(4px,1vw,8px)!important;border:1px solid #b48c4a66;border-radius:10px;background:#d8b15e0d;color:#c9aa70;text-align:center;font-size:clamp(8px,1.7vw,11px)!important;line-height:1.25;white-space:normal;overflow-wrap:anywhere;}
+.sobi-card-front .sobi-card-stats b{display:block;max-width:100%;color:#f4d58e;font-size:clamp(9px,2vw,13px)!important;line-height:1.2;white-space:normal;overflow-wrap:anywhere;}
+.sobi-card-front .sobi-card-meta{display:none!important;}
+.sobi-card-front .sobi-card-footer{grid-column:2;grid-row:4;position:relative!important;inset:auto!important;justify-self:end;max-width:100%;z-index:2;font-size:clamp(6px,1.35vw,8px)!important;letter-spacing:1px!important;line-height:1.2;white-space:nowrap;}
+/* Back face has its own centered vertical flow; QR and note never overlap. */
+.sobi-card-back{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,2vw,12px);transform:rotateY(180deg);-webkit-transform:rotateY(180deg);padding:18px!important;}
+.sobi-card-back .sobi-card-brand{position:relative!important;inset:auto!important;max-width:100%;text-align:center;line-height:1.2;}
+.sobi-card-back .sobi-card-qr{position:relative;flex:0 0 auto;width:clamp(112px,32%,160px);height:clamp(112px,32%,160px);min-width:0;min-height:0;padding:7px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;}
+.sobi-card-back .sobi-card-qr img,.sobi-card-back .sobi-card-qr canvas{display:block;max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain;}
+.sobi-card-back .sobi-card-backnote{position:relative;max-width:90%;font-size:clamp(9px,2vw,11px);line-height:1.6;text-align:center;overflow-wrap:anywhere;}
+.sobi-card-back .sobi-card-footer{position:absolute!important;right:7%!important;bottom:3%!important;left:7%!important;text-align:center;font-size:7px;letter-spacing:1.3px;white-space:nowrap;}
 @media(max-width:480px){
- .sobi-card-scene{width:100%!important;max-width:100%!important;}
- .sobi-card-3d{aspect-ratio:1.38!important;}
- .sobi-card-face{padding:clamp(9px,3vw,14px)!important;border-radius:17px!important;}
- .sobi-card-brand{top:7%!important;right:7%!important;max-width:53%!important;font-size:clamp(10px,2.8vw,14px)!important;}
- .sobi-card-crown{top:5%!important;left:5%!important;font-size:clamp(21px,5vw,28px)!important;}
- .sobi-card-portrait{left:4%!important;top:22%!important;width:35%!important;height:65%!important;}
- .sobi-card-holder{top:22%!important;left:42%!important;right:6%!important;width:52%!important;font-size:clamp(12px,3.2vw,16px)!important;}
- .sobi-card-stats{top:39%!important;left:42%!important;right:6%!important;width:52%!important;max-width:52%!important;bottom:11%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;}
- .sobi-card-stats span{font-size:clamp(8px,2vw,10px)!important;padding:4px 2px!important;}
- .sobi-card-stats b{font-size:clamp(9px,2.2vw,11px)!important;}
- .sobi-card-footer{font-size:clamp(5px,1.35vw,7px)!important;letter-spacing:.7px!important;}
+ .sobi-card-3d{aspect-ratio:1.42;}
+ .sobi-card-face{border-radius:16px!important;padding:9px!important;}
+ .sobi-card-front{grid-template-columns:minmax(0,34%) minmax(0,66%);column-gap:6px;row-gap:5px;}
+ .sobi-card-front .sobi-card-crown{top:7px!important;left:8px!important;}
+ .sobi-card-front .sobi-card-brand{font-size:clamp(10px,2.7vw,14px)!important;}
+ .sobi-card-front .sobi-card-holder{font-size:clamp(12px,3.1vw,16px)!important;}
+ .sobi-card-front .sobi-card-stats{gap:4px!important;}
+ .sobi-card-front .sobi-card-stats span{font-size:clamp(7px,1.9vw,9px)!important;padding:3px 2px!important;}
+ .sobi-card-front .sobi-card-stats b{font-size:clamp(8px,2vw,10px)!important;}
+ .sobi-card-front .sobi-card-footer{font-size:6px!important;letter-spacing:.6px!important;}
+ .sobi-card-back .sobi-card-qr{width:clamp(105px,34%,140px);height:clamp(105px,34%,140px);}
 }
 @media(max-width:340px){
- .sobi-card-3d{aspect-ratio:1.28!important;}
- .sobi-card-holder{font-size:11px!important;}
- .sobi-card-stats{top:37%!important;bottom:10%!important;gap:3px!important;}
- .sobi-card-stats span{font-size:7px!important;padding:3px 1px!important;}
- .sobi-card-stats b{font-size:8px!important;}
+ .sobi-card-3d{aspect-ratio:1.3;}
+ .sobi-card-front{grid-template-columns:minmax(0,32%) minmax(0,68%);}
+ .sobi-card-front .sobi-card-stats span{font-size:7px!important;}
+ .sobi-card-front .sobi-card-stats b{font-size:8px!important;}
 }
+@media(prefers-reduced-motion:reduce){.sobi-card-3d{transition:none!important;}}
 </style>
 </head>
 <body><div class="wrap">
