@@ -1048,7 +1048,29 @@ async function restoreSession(){
   localStorage.removeItem(SESSION_KEY);
  }
 }
-async function refreshSharedState(){if(!remoteReady||!session?.access_token||document.hidden||saving||saveTimer)return;try{const result=await edge('load');if(!result?.ok)return;applyingRemote=true;if(result.is_admin){if(el('adminView')?.classList.contains('hidden'))return;data={...defaults,...(result.data||{})};renderAdmin()}else if(current&&!el('customerView')?.classList.contains('hidden')){const state=result.data||{},shared=result.shared||{},member=result.member||{},previous=data.users?.[0]||{},remoteUser={...previous,...member,...(state.user||{}),id:member.id||state.user?.id||current,points:Number(member.points??state.user?.points??previous.points??0)};data={...data,...shared,...state};data.users=[remoteUser];data.bookings=Array.isArray(state.bookings)?state.bookings:[];data.messages=Array.isArray(state.messages)?state.messages:[];data.history=Array.isArray(state.history)?state.history:[];renderCustomer()}}catch(e){console.warn('SOBI refresh failed',e)}finally{applyingRemote=false}}
+async function refreshSharedState(){
+ if(!remoteReady||!session?.access_token||document.hidden||saving||saveTimer)return;
+ try{
+  const result=await edge('load');if(!result?.ok)return;
+  applyingRemote=true;
+  if(result.is_admin){
+   if(el('adminView')?.classList.contains('hidden'))return;
+   data={...defaults,...(result.data||{})};renderAdmin();
+  }else if(current&&!el('customerView')?.classList.contains('hidden')){
+   const state=result.data||{},shared=result.shared||{},member=result.member||{},previous=data.users?.[0]||{};
+   const remoteUser={...previous,...member,...(state.user||{}),id:member.id||state.user?.id||current,points:Number(member.points??state.user?.points??previous.points??0)};
+   /* Keep the customer DOM stable during background polling.
+      The previous renderCustomer() rebuilt the whole page every 10s,
+      shifting the card, leaderboard and avatar section while scrolling. */
+   data={...data,...shared,...state};
+   data.users=[remoteUser];
+   data.bookings=Array.isArray(state.bookings)?state.bookings:[];
+   data.messages=Array.isArray(state.messages)?state.messages:[];
+   data.history=Array.isArray(state.history)?state.history:[];
+  }
+ }catch(e){console.warn('SOBI refresh failed',e)}
+ finally{applyingRemote=false}
+}
 
 window.buyAvatarItem=async function(id){
  const item=[...(window.__sobiCatalog||[]),...(window.__sobiExtraItems||[])].slice().reverse().find(x=>x.id===id),u=typeof user==='function'?user():null;
@@ -1382,7 +1404,10 @@ window.sobiLoadLeaderboardPeriod=async function(period='month'){
   const payload=period==='week'?{week:new Date().toISOString().slice(0,10)}:{month:new Date().toISOString().slice(0,7)+'-01'};
   const r=await edge(action,payload);
   if(!r.ok)throw Error(r.error||'جدول رتبه‌بندی دریافت نشد');
-  const rows=r.leaderboard||[],label=period==='week'?'هفتگی':'ماهانه';
+  const rows=(r.leaderboard||[]).filter(x=>{
+    const first=String(x.display_name||'').trim().split(/\\s+/)[0].toLocaleLowerCase();
+    return first!=='saba' && first!=='صبا';
+   }),label=period==='week'?'هفتگی':'ماهانه';
   host.innerHTML='<div class="notice">رتبه‌بندی '+label+' • فقط نام کوچک نمایش داده می‌شود. ترتیب بر اساس مراجعه، محبوبیت و امتیاز است.</div>'+
    (rows.length?rows.slice(0,10).map((x,i)=>'<div class="listitem sobi-rank-row"><div class="sobi-rank-person">'+(x.avatar_url?'<img class="sobi-rank-avatar" src="'+escR(x.avatar_url)+'" alt="پروفایل" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;sobi-rank-avatar sobi-rank-fallback&quot;>👤</span>\'">':'<span class="sobi-rank-avatar sobi-rank-fallback">👤</span>')+'<div><b>'+(['🥇','🥈','🥉'][i]||'🏅')+' '+escR(String(x.display_name||'عضو').trim().split(/\s+/)[0])+'</b><div class="muted">رتبه '+faN(x.rank||i+1)+'</div></div></div><span class="gold sobi-rank-stats">'+faN(x.points||0)+' امتیاز<br>'+faN(x.visits||0)+' مراجعه • محبوبیت '+faN(x.popularity||0)+'</span></div>').join(''):'<p class="muted">هنوز اطلاعاتی برای این بازه ثبت نشده است.</p>');
  }catch(e){host.innerHTML='<p class="muted">'+escR(e.message||'رتبه‌بندی فعلاً در دسترس نیست.')+'</p>'}
