@@ -219,6 +219,106 @@ input,textarea,select{min-width:0;max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.sobi-card-3d{transition:none!important}}
 </style>
+
+<style id="sobi-card-horizontal-right-layout">
+/* Final requested arrangement: portrait left, all card details aligned horizontally on the right.
+   Card dimensions, artwork, flip interaction and QR markup remain unchanged. */
+.sobi-card-front{
+  direction:ltr!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,34%) minmax(0,66%)!important;
+  grid-template-rows:16% 15% minmax(0,1fr) 18% 9%!important;
+  column-gap:clamp(5px,1.2vw,9px)!important;
+  row-gap:3px!important;
+  align-items:center!important;
+}
+.sobi-card-front .sobi-card-brand{
+  grid-column:2!important;grid-row:1!important;
+  justify-self:end!important;text-align:right!important;
+  direction:ltr!important;max-width:100%!important;
+}
+.sobi-card-front .sobi-card-holder{
+  grid-column:2!important;grid-row:2!important;
+  justify-self:stretch!important;width:100%!important;
+  text-align:right!important;direction:rtl!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.sobi-card-front .sobi-card-portrait{
+  grid-column:1!important;grid-row:2/5!important;
+  position:relative!important;inset:auto!important;
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;
+}
+.sobi-card-front .sobi-card-portrait svg{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+}
+.sobi-card-front .sobi-card-stats{
+  grid-column:2!important;grid-row:3!important;
+  position:relative!important;inset:auto!important;
+  width:100%!important;max-width:100%!important;height:100%!important;
+  min-width:0!important;margin:0!important;
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  grid-auto-flow:column!important;
+  gap:clamp(2px,.55vw,5px)!important;
+  align-items:stretch!important;direction:rtl!important;
+}
+.sobi-card-front .sobi-card-stats span{
+  display:flex!important;min-width:0!important;min-height:0!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;padding:3px 1px!important;
+  text-align:center!important;direction:rtl!important;
+  white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;
+  font-size:clamp(6px,1.35vw,9px)!important;line-height:1.2!important;
+}
+.sobi-card-front .sobi-card-stats b{
+  display:block!important;max-width:100%!important;
+  font-size:clamp(7px,1.65vw,11px)!important;line-height:1.2!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.sobi-card-front .sobi-card-meta{
+  grid-column:2!important;grid-row:4!important;
+  position:relative!important;inset:auto!important;
+  width:100%!important;min-width:0!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(4px,1vw,8px)!important;align-items:center!important;
+  direction:rtl!important;text-align:right!important;
+}
+.sobi-card-front .sobi-card-meta span{
+  display:block!important;min-width:0!important;
+  text-align:right!important;direction:rtl!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  font-size:clamp(6px,1.3vw,8px)!important;line-height:1.2!important;
+}
+.sobi-card-front .sobi-card-meta b{
+  display:block!important;margin:2px 0 0!important;min-width:0!important;
+  font-size:clamp(7px,1.6vw,10px)!important;line-height:1.2!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.sobi-card-front .sobi-card-footer{
+  grid-column:2!important;grid-row:5!important;
+  position:relative!important;inset:auto!important;
+  justify-self:end!important;max-width:100%!important;
+  white-space:nowrap!important;
+}
+.sobi-card-front .sobi-card-crown{z-index:4!important}
+@media(max-width:480px){
+  .sobi-card-front{
+    grid-template-columns:minmax(0,34%) minmax(0,66%)!important;
+    column-gap:4px!important;row-gap:2px!important;
+  }
+  .sobi-card-front .sobi-card-stats{gap:2px!important}
+  .sobi-card-front .sobi-card-stats span{font-size:6px!important;padding:2px 0!important}
+  .sobi-card-front .sobi-card-stats b{font-size:7px!important}
+  .sobi-card-front .sobi-card-meta span{font-size:6px!important}
+  .sobi-card-front .sobi-card-meta b{font-size:7px!important}
+}
+</style>
+
 </head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div></header>
