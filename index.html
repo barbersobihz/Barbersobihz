@@ -2113,7 +2113,7 @@ window.sobiSeedPuzzlePhotos=async function(){const st=$p('puzzleSeedStatus');if(
   return true;
  }
  function tones(kind){
-  if(!ctx||!master||!enabled||ctx.state!=='running'||level()<=0)return;
+  if(!ctx||!master||!enabled||ctx.state==='closed'||level()<=0)return;
   master.gain.setTargetAtTime(level(),ctx.currentTime,.02);
   function tone(freq,delay,duration,wave='sine',gain=.24,slide=0){
    const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
@@ -2131,10 +2131,13 @@ window.sobiSeedPuzzlePhotos=async function(){const st=$p('puzzleSeedStatus');if(
   else if(kind==='error'){tone(240,0,.12,'sawtooth',.2,-70)}
   else tone(480,0,.065,'sine',.22);
  }
- async function play(kind){
+ function play(kind){
   if(!enabled||level()<=0)return;
   const now=Date.now();if(now-lastAt<45)return;lastAt=now;
-  if(await resume())tones(kind);
+  // Resume and schedule oscillators synchronously in the trusted gesture.
+  if(!boot()||!ctx)return;
+  try{if(ctx.state!=='running'){const p=ctx.resume();if(p&&typeof p.catch==='function')p.catch(()=>{});}}catch(e){}
+  if(ctx.state!=='closed')tones(kind);
  }
  toggle.addEventListener('click',()=>{
   enabled=!enabled;try{localStorage.setItem('sobiClubSoundEnabled',enabled?'1':'0')}catch(e){}
