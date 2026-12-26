@@ -549,7 +549,7 @@ input,textarea,select{min-width:0;max-width:100%}
 </div></section>
 <section id="a-raffles" class="section"><div class="card"><h3>ساخت قرعه‌کشی جدید ✂️</h3><div class="field"><label>عنوان قرعه‌کشی</label><input id="raffleTitle" placeholder="مثلاً قرعه‌کشی ویژه پایان ماه"></div><div class="field"><label>جایزه</label><input id="rafflePrize" placeholder="مثلاً یک اصلاح رایگان VIP"></div><div class="field"><label>زمان پایان و اجرای قرعه‌کشی</label><input id="raffleDrawAt" type="datetime-local"></div><div class="field"><label>شرکت‌کنندگان</label><select id="raffleScope"><option value="all">تمام اعضای فعال</option><option value="selected">فقط اعضای انتخاب‌شده</option></select></div><div class="field hidden" id="raffleCodesWrap"><label>کد اعضای منتخب (هر کد در یک خط)</label><textarea id="raffleCodes" placeholder="BS1234&#10;BS5678"></textarea></div><button onclick="sobiCreateRaffle()">ایجاد و فعال‌سازی قرعه‌کشی</button><p class="muted">زمان باید حداقل یک دقیقه در آینده باشد. برای اعضای منتخب، کدهای واردشده در فهرست انتظار بررسی قرار می‌گیرند.</p></div><div class="card"><h3>مدیریت قرعه‌کشی‌ها</h3><button class="ghost" onclick="sobiLoadAdminRaffles()">↻ بروزرسانی</button><div id="adminRaffles"><p class="muted">برای مشاهده فهرست، بروزرسانی را بزن.</p></div><div id="adminRaffleEntries"></div></div></section>
  <section id="a-bookings" class="section"><div class="card"><h3>تنظیم ظرفیت نوبت‌دهی روز 📅</h3><p class="muted">برای هر تاریخ، هر ۱۲ ساعت از ۱۰ تا ۲۲ به‌صورت پیش‌فرض قابل رزرو است. اگر روی یک ساعت «توقف پذیرش» بزنی، مشتری دیگر نمی‌تواند برای آن ساعت نوبت ثبت کند. ساعت رزروشده قابل غیرفعال‌کردن نیست.</p><div class="field"><label>تاریخ</label><input id="adminSlotDate" type="date" onchange="loadAdminAvailability()"></div><div class="grid"><div class="stat">کل ساعت‌ها<b id="capacityTotal">۱۲</b></div><div class="stat">رزروشده<b id="capacityBooked">۰</b></div><div class="stat">بدون ظرفیت<b id="capacityBlocked">۰</b></div><div class="stat">آزاد<b id="capacityFree">۱۲</b></div></div><div id="adminSlotGrid" class="slot-grid" style="margin-top:12px"></div></div><div class="card"><h3>درخواست‌های فعال نوبت</h3><p class="muted">فقط نوبت‌های در انتظار تأیید در این فهرست نمایش داده می‌شوند.</p><div id="adminBookings"></div></div><div class="card"><h3>بایگانی نوبت‌ها</h3><p class="muted">نوبت‌های تأییدشده، انجام‌شده و لغوشده اینجا نگهداری می‌شوند و از فهرست اصلی جدا هستند.</p><div id="adminBookingsArchive"></div></div></section>
- <section id="a-puzzle" class="section"><div class="card"><h3>مدیریت مراحل پازل 🧩</h3><p class="muted">از این بخش می‌توانی مرحله‌های ثبت‌شده و مرحله‌های پیش‌فرضِ کدنویسی‌شده را ویرایش کنی. تنظیمات فعلی مرحله‌ها بدون تغییر باقی می‌مانند؛ فقط با زدن ذخیره، همان مرحله‌ای که انتخاب کرده‌ای به‌روزرسانی می‌شود.</p><button onclick="sobiSeedPuzzlePhotos()">بارگذاری ۷ عکس ارسالی به مراحل اولیه</button><p id="puzzleSeedStatus" class="muted"></p><hr><h4>افزودن یا ویرایش مرحله</h4><div class="grid"><div class="field"><label>شماره مرحله (از صفر)</label><input id="pzLevel" type="number" min="0" value="0"></div><div class="field"><label>تعداد قطعه</label><input id="pzPieces" type="number" min="4" value="20"></div><div class="field"><label>امتیاز</label><input id="pzReward" type="number" min="1" value="100"></div></div><div class="field"><label>عنوان مرحله</label><input id="pzTitle" placeholder="مثلاً شروع مسیر Sobi"></div><div class="field"><label>توضیح</label><input id="pzDescription" placeholder="توضیح کوتاه مرحله"></div><div class="field"><label>تصویر مرحله</label><input id="pzImage" type="file" accept="image/jpeg,image/png,image/webp"></div><button onclick="sobiAdminSavePuzzle()">ذخیره مرحله و تصویر</button><div id="puzzleAdminLevels"></div></div><div class="card"><h3>پیشرفت مشتری‌ها</h3><button class="ghost" onclick="sobiAdminPuzzleLoad()">بروزرسانی</button><div id="puzzleAdminPlayers"></div></div></section>\n<section id="a-gallery" class="section"><div class="card"><h3>آپلود عکس و ویدیو از گوشی 📤</h3><p class="muted">چند فایل را با هم انتخاب کن. فرمت‌های عکس و ویدیو پشتیبانی می‌شوند. برای این نسخه فایل‌ها در حافظه همین مرورگر می‌مانند.</p><input id="mediaFiles" type="file" accept="image/*,video/*" multiple><div class="field"><label>عنوان (اختیاری؛ برای همه فایل‌های انتخابی)</label><input id="mediaCaption" placeholder="مثلاً فید و استایل جدید"></div><button onclick="uploadMedia()">افزودن فایل‌های انتخاب‌شده</button><p id="uploadStatus" class="muted"></p><h3 style="margin-top:20px">فایل‌های گالری</h3><div class="gallery" id="adminGallery"></div></div></section>
+ <section id="a-puzzle" class="section"><div class="card"><h3>مدیریت مراحل پازل 🧩</h3><p class="muted">از این بخش می‌توانی مرحله‌های ثبت‌شده و مرحله‌های پیش‌فرضِ کدنویسی‌شده را ویرایش کنی. تنظیمات فعلی مرحله‌ها بدون تغییر باقی می‌مانند؛ فقط با زدن ذخیره، همان مرحله‌ای که انتخاب کرده‌ای به‌روزرسانی می‌شود.</p><button onclick="sobiSeedPuzzlePhotos()">بارگذاری ۷ عکس ارسالی به مراحل اولیه</button><p id="puzzleSeedStatus" class="muted"></p><hr><h4>افزودن یا ویرایش مرحله</h4><div class="grid"><div class="field"><label>شماره مرحله (از صفر)</label><input id="pzLevel" type="number" min="0" value="0"></div><div class="field"><label>تعداد قطعه</label><input id="pzPieces" type="number" min="4" value="20"></div><div class="field"><label>امتیاز</label><input id="pzReward" type="number" min="1" value="100"></div></div><div class="field"><label>عنوان مرحله</label><input id="pzTitle" placeholder="مثلاً شروع مسیر Sobi"></div><div class="field"><label>توضیح</label><input id="pzDescription" placeholder="توضیح کوتاه مرحله"></div><div class="field"><label>تصویر مرحله</label><input id="pzImage" type="file" accept="image/jpeg,image/png,image/webp"></div><button onclick="sobiAdminSavePuzzle()">ذخیره مرحله و تصویر</button><div id="puzzleAdminLevels"></div></div><div class="card"><h3>پیشرفت مشتری‌ها</h3><button class="ghost" onclick="sobiAdminPuzzleLoad()">بروزرسانی</button><div id="puzzleAdminPlayers"></div></div></section>\n<section id="a-gallery" class="section"><div class="card"><h3>آپلود عکس و ویدیو از گوشی 📤</h3><p class="muted">چند عکس یا ویدیو را انتخاب کن؛ فایل‌ها در فضای ذخیره‌سازی مشترک ثبت می‌شوند و برای همه اعضا نمایش داده خواهند شد. حداکثر حجم هر فایل ۱۸ مگابایت است.</p><input id="mediaFiles" type="file" accept="image/*,video/*" multiple><div class="field"><label>عنوان (اختیاری؛ برای همه فایل‌های انتخابی)</label><input id="mediaCaption" placeholder="مثلاً فید و استایل جدید"></div><button onclick="uploadMedia()">افزودن فایل‌های انتخاب‌شده</button><p id="uploadStatus" class="muted"></p><h3 style="margin-top:20px">فایل‌های گالری</h3><div class="gallery" id="adminGallery"></div></div></section>
  <section id="a-messages" class="section"><div class="card"><h3>صندوق پیام مشتریان</h3><button onclick="manualRefresh()">بارگذاری مجدد پیام‌ها</button><div id="adminMessages"></div></div></section>
  
  <section id="a-wallet" class="section"><div class="card"><h3>مرکز کنترل کیف پول SOBI 🪙</h3><p class="muted">کنترل ظاهر گرافیکی، بخش‌های قابل مشاهده، دارایی‌ها، نرخ‌ها و درخواست‌های تسویه از همین‌جا انجام می‌شود.</p><button onclick="sobiAdminWalletLoad()">بارگذاری تنظیمات و درخواست‌ها</button><div id="sobiAdminDesignSettings" class="sobi-admin-wallet-design"><p class="muted">برای دریافت تنظیمات، بارگذاری را بزن.</p></div><h3 style="margin-top:22px">مدیریت دارایی‌ها و قوانین خرید</h3><div id="sobiAdminAssetSettings"></div><h3 style="margin-top:20px">درخواست‌های برداشت مشتریان</h3><p class="sobi-danger-note">تأیید این درخواست فقط ثبت تأیید مدیریت است؛ انتقال وجه بانکی باید جداگانه توسط مدیریت انجام شود. فقط پس از انجام واقعی انتقال، گزینه تأیید را بزن.</p><div id="sobiAdminPayouts"></div></div></section>
@@ -1502,19 +1502,50 @@ window.addEventListener('load',()=>{
  const oldMediaCard=window.mediaCard;
  window.sobiMediaCard=function(m,i,admin){return oldMediaCard(m,i,!!admin)};
  window.uploadMedia=async function(){
-  const files=[...($('mediaFiles')?.files||[])],caption=$('mediaCaption')?.value.trim()||'',status=$('uploadStatus');if(!files.length)return toast('اول عکس یا ویدیو انتخاب کن.');
-  status.textContent='در حال آپلود امن فایل‌ها...';let done=0;
+  const input=$('mediaFiles'),files=[...(input?.files||[])],caption=$('mediaCaption')?.value.trim()||'',status=$('uploadStatus');
+  const button=document.querySelector('#a-gallery button[onclick="uploadMedia()"]');
+  if(!files.length)return toast('اول عکس یا ویدیو انتخاب کن.');
+  if(!session?.access_token||!remoteReady)return toast('نشست مدیریت معتبر نیست؛ یک‌بار خارج شو و دوباره وارد پنل مدیریت شو.');
+  const valid=files.filter(f=>f.type.startsWith('image/')||f.type.startsWith('video/'));
+  if(!valid.length)return toast('فقط فایل عکس یا ویدیو انتخاب کن.');
+  const tooLarge=valid.find(f=>f.size>18*1024*1024);
+  if(tooLarge)return toast('حجم فایل '+tooLarge.name+' بیشتر از ۱۸ مگابایت است.');
+  let done=0;const uploaded=[];
+  if(button){button.disabled=true;button.dataset.oldText=button.textContent;button.textContent='در حال آپلود...'}
+  const timedFetch=async(url,options,ms,label)=>{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
+   try{return await fetch(url,{...options,signal:controller.signal})}
+   catch(e){if(e.name==='AbortError')throw new Error(label+' بیش از حد طول کشید؛ اتصال اینترنت را بررسی کن و دوباره تلاش کن.');throw e}
+   finally{clearTimeout(timer)}
+  };
+  status.textContent='آماده‌سازی آپلود امن...';
   try{
-   for(const f of files){
-    if(!f.type.startsWith('image/')&&!f.type.startsWith('video/'))continue;
-    if(f.size>18*1024*1024)throw new Error('فایل '+f.name+' بیشتر از ۱۸ مگابایت است.');
-    const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=Date.now()+'_'+Math.random().toString(36).slice(2,8)+'_'+safe;
-    const up=await fetch(SB_URL+'/storage/v1/object/barber-gallery/'+encodeURIComponent(path),{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':f.type,'x-upsert':'false'},body:f});
-    const ud=await up.json().catch(()=>({}));if(!up.ok)throw new Error(ud.message||'آپلود فایل ناموفق بود.');
-    await rpc('club_admin_gallery_add',{p_file_path:path,p_file_type:f.type,p_caption:caption});done++;
+   for(let n=0;n<valid.length;n++){
+    const file=valid[n],safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100),path=Date.now()+'_'+Math.random().toString(36).slice(2,9)+'_'+safe;
+    status.textContent='در حال آپلود فایل '+(n+1)+' از '+valid.length+'؛ لطفاً صفحه را نبند...';
+    const up=await timedFetch(SB_URL+'/storage/v1/object/barber-gallery/'+encodeURIComponent(path),{
+     method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type,'x-upsert':'false'},body:file
+    },90000,'آپلود فایل');
+    const ud=await up.json().catch(()=>({}));
+    if(!up.ok)throw new Error(ud.message||ud.error||('ذخیره فایل '+file.name+' ناموفق بود (HTTP '+up.status+').'));
+    uploaded.push(path);
+    status.textContent='فایل '+(n+1)+' آپلود شد؛ در حال ثبت در گالری...';
+    const rpcResponse=await timedFetch(SB_URL+'/rest/v1/rpc/club_admin_gallery_add',{
+     method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_file_path:path,p_file_type:file.type,p_caption:caption})
+    },45000,'ثبت اطلاعات گالری');
+    const rd=await rpcResponse.json().catch(()=>({}));
+    if(!rpcResponse.ok||rd?.ok===false)throw new Error(rd.message||rd.error||('ثبت فایل در گالری ناموفق بود (HTTP '+rpcResponse.status+').'));
+    done++;
    }
-   status.textContent=done+' فایل در گالری مشترک ذخیره شد.';$('mediaFiles').value='';$('mediaCaption').value='';await window.sobiReloadGalleryAndMembers();renderAdmin();toast('گالری برای همه اعضا به‌روزرسانی شد.');
-  }catch(e){status.textContent=e.message||'آپلود ناموفق بود';toast(status.textContent)}
+   status.textContent=done+' فایل با موفقیت در گالری مشترک ذخیره شد.';
+   input.value='';$('mediaCaption').value='';
+   await window.sobiReloadGalleryAndMembers();renderAdmin();toast('نمونه‌کارها برای همه اعضا به‌روزرسانی شدند.');
+  }catch(e){
+   status.textContent=(e?.message||'آپلود ناموفق بود')+(done?'؛ '+done+' فایل با موفقیت ثبت شده‌اند. برای فایل باقی‌مانده دوباره تلاش کن.':'');
+   toast(status.textContent);
+  }finally{
+   if(button){button.disabled=false;button.textContent=button.dataset.oldText||'افزودن فایل‌های انتخاب‌شده';delete button.dataset.oldText}
+  }
  };
  window.deleteMedia=async function(i){
   const item=data.media[i];if(!item||!confirm('این فایل از گالری همه اعضا حذف شود؟'))return;
@@ -2039,16 +2070,40 @@ window.sobiPuzzleToggle=async(id,active)=>{try{await edgeP('puzzle_admin',{mode:
 window.sobiAdminSavePuzzle=async function(){const file=$p('pzImage')?.files?.[0];if(!file)return window.toast?.('تصویر مرحله را انتخاب کن.');if(file.size>5*1024*1024)return window.toast?.('حجم تصویر بیشتر از ۵ مگابایت است.');const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=async()=>{try{const c=document.createElement('canvas'),scale=Math.min(1,900/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);await edgeP('puzzle_admin',{mode:'upload',level_index:Number($p('pzLevel').value),pieces:Number($p('pzPieces').value),reward_points:Number($p('pzReward').value),title:$p('pzTitle').value,description:$p('pzDescription').value,image_data:c.toDataURL('image/jpeg',.62)});window.toast?.('مرحله ذخیره شد.');sobiAdminPuzzleLoad()}catch(e){window.toast?.(e.message||'ذخیره تصویر ناموفق بود.')}};img.src=reader.result};reader.readAsDataURL(file)};
 window.sobiSeedPuzzlePhotos=async function(){const st=$p('puzzleSeedStatus');if(st)st.textContent='در حال بارگذاری ۷ عکس…';try{for(let i=0;i<puzzleSeed.length;i++){const cfg=builtins[i];await edgeP('puzzle_admin',{mode:'upload',level_index:i,pieces:cfg.pieces,reward_points:cfg.reward,title:cfg.title,description:'مرحله '+(i+1)+' از پازل Sobi Barber',image_data:'data:image/jpeg;base64,'+puzzleSeed[i]});if(st)st.textContent='عکس '+(i+1)+' از ۷ بارگذاری شد…'}if(st)st.textContent='هر ۷ تصویر و مرحله با موفقیت ثبت شد.';sobiAdminPuzzleLoad()}catch(e){if(st)st.textContent=e.message||'بارگذاری ناموفق بود.'}};
 
-// --- Sobi Barber sound system (Web Audio; no external audio files required) ---
+// --- Sobi Barber sound system (iOS-safe Web Audio; no external audio files required) ---
 (function(){
  const toggle=document.getElementById('sobiSoundToggle'),volume=document.getElementById('sobiSoundVolume');
  if(!toggle||!volume)return;
- let enabled=true,ctx=null,master=null,lastAt=0;
- try{enabled=localStorage.getItem('sobiClubSoundEnabled')!=='0';const v=localStorage.getItem('sobiClubSoundVolume');if(v!==null)volume.value=String(Math.max(0,Math.min(100,Number(v)||0)))}catch(e){}
- function paint(){toggle.textContent=enabled?'🔊 صدا روشن':'🔇 صدا خاموش';toggle.setAttribute('aria-pressed',String(enabled));toggle.classList.toggle('good',enabled)}
- function boot(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=(Number(volume.value)||0)/100*.22;master.connect(ctx.destination)}
- function tone(freq,delay,duration,wave='sine',gain=.22,slide=0){if(!ctx||!master||!enabled)return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();o.type=wave;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(master);o.start(t);o.stop(t+duration+.025)}
- function play(kind){if(!enabled)return;boot();if(!ctx)return;if(ctx.state==='suspended')ctx.resume().catch(()=>{});const now=Date.now();if(now-lastAt<48)return;lastAt=now;master.gain.setTargetAtTime((Number(volume.value)||0)/100*.22,ctx.currentTime,.025);
+ let enabled=true,ctx=null,master=null,lastAt=0,resumePromise=null;
+ try{
+  enabled=localStorage.getItem('sobiClubSoundEnabled')!=='0';
+  const saved=localStorage.getItem('sobiClubSoundVolume');
+  if(saved!==null){const n=Number(saved);volume.value=String(Number.isFinite(n)?Math.max(0,Math.min(100,n)):70)}
+  else if(!volume.value)volume.value='70';
+ }catch(e){}
+ const level=()=>Math.max(0,Math.min(100,Number(volume.value)||0))/100*.22;
+ function paint(){toggle.textContent=enabled?'🔊 صدا روشن':'🔇 صدا خاموش';toggle.setAttribute('aria-pressed',String(enabled));toggle.classList.toggle('good',enabled);toggle.title=enabled?'خاموش‌کردن صدا':'روشن‌کردن صدا'}
+ function boot(){
+  if(ctx)return true;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  try{ctx=new AC();master=ctx.createGain();master.gain.value=level();master.connect(ctx.destination);return true}catch(e){ctx=null;master=null;return false}
+ }
+ function resume(){
+  if(!boot()||!ctx||ctx.state!=='suspended')return Promise.resolve();
+  if(resumePromise)return resumePromise;
+  resumePromise=ctx.resume().catch(()=>{}).finally(()=>{resumePromise=null});
+  return resumePromise;
+ }
+ function tones(kind){
+  if(!ctx||!master||!enabled||ctx.state!=='running'||level()<=0)return;
+  master.gain.setTargetAtTime(level(),ctx.currentTime,.025);
+  function tone(freq,delay,duration,wave='sine',gain=.15,slide=0){
+   const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
+   o.type=wave;o.frequency.setValueAtTime(freq,t);
+   if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),t+duration);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),t+.012);
+   g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(master);o.start(t);o.stop(t+duration+.025);
+  }
   if(kind==='tab'){tone(560,0,.07,'sine',.12);tone(820,.055,.09,'sine',.1)}
   else if(kind==='puzzle'){tone(420,0,.055,'triangle',.13);tone(590,.045,.07,'triangle',.1)}
   else if(kind==='game'){tone(700,0,.06,'square',.075);tone(980,.04,.08,'sine',.12)}
@@ -2056,15 +2111,43 @@ window.sobiSeedPuzzlePhotos=async function(){const st=$p('puzzleSeedStatus');if(
   else if(kind==='wheel'){tone(260,0,.055,'triangle',.12,260);tone(420,.065,.07,'triangle',.12,300)}
   else if(kind==='card'){tone(370,0,.1,'sine',.12);tone(740,.09,.13,'sine',.1)}
   else if(kind==='error'){tone(240,0,.12,'sawtooth',.09,-70)}
-  else {tone(480,0,.065,'sine',.11)}
+  else tone(480,0,.065,'sine',.11);
  }
- toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('sobiClubSoundEnabled',enabled?'1':'0')}catch(e){}paint();if(enabled)play('success')});
- volume.addEventListener('input',()=>{try{localStorage.setItem('sobiClubSoundVolume',volume.value)}catch(e){}if(ctx&&master)master.gain.setTargetAtTime((Number(volume.value)||0)/100*.22,ctx.currentTime,.03)});
- document.addEventListener('pointerdown',()=>{if(enabled){boot();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})}},{once:true,passive:true});
- document.addEventListener('click',e=>{const el=e.target.closest('button,[role="button"],.puzzle-tile,.loyalty-card,.flip-card');if(!el||el===toggle||el.disabled||el.matches('input,textarea,select'))return;let kind='click';if(el.matches('[data-tab]'))kind='tab';else if(el.closest('#puzzleBoard')||/puzzle/i.test(el.id||''))kind='puzzle';else if(/wheel|spin|گردونه/i.test((el.id||'')+' '+(el.textContent||'')))kind='wheel';else if(/tap|game|بازی|تاچ/i.test((el.id||'')+' '+(el.textContent||'')))kind='game';else if(/card|کارت|flip/i.test((el.id||'')+' '+(el.className||'')))kind='card';play(kind)},true);
- document.addEventListener('sobi:sound-success',()=>play('success'));document.addEventListener('sobi:sound-error',()=>play('error'));paint();
-})();
-
+ async function play(kind){
+  if(!enabled||level()<=0)return;
+  const now=Date.now();if(now-lastAt<45)return;lastAt=now;
+  await resume();tones(kind);
+ }
+ toggle.addEventListener('click',()=>{
+  enabled=!enabled;try{localStorage.setItem('sobiClubSoundEnabled',enabled?'1':'0')}catch(e){}
+  paint();if(enabled)play('success');
+ });
+ volume.addEventListener('input',()=>{
+  try{localStorage.setItem('sobiClubSoundVolume',String(volume.value))}catch(e){}
+  if(master&&ctx)master.gain.setTargetAtTime(level(),ctx.currentTime,.03);
+ });
+ // Resume audio on every genuine user gesture: iOS may suspend WebAudio after tab/background changes.
+ const unlock=()=>{if(enabled&&level()>0)resume()};
+ document.addEventListener('pointerdown',unlock,{passive:true});
+ document.addEventListener('touchend',unlock,{passive:true});
+ document.addEventListener('keydown',unlock);
+ window.addEventListener('pageshow',unlock);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlock()});
+ document.addEventListener('click',e=>{
+  const el=e.target.closest('button,[role="button"],.puzzle-tile,.loyalty-card,.flip-card');
+  if(!el||el===toggle||el.disabled||el.matches('input,textarea,select'))return;
+  let kind='click';
+  if(el.matches('[data-tab]'))kind='tab';
+  else if(el.closest('#puzzleBoard')||/puzzle/i.test(el.id||''))kind='puzzle';
+  else if(/wheel|spin|گردونه/i.test((el.id||'')+' '+(el.textContent||'')))kind='wheel';
+  else if(/tap|game|بازی|تاچ/i.test((el.id||'')+' '+(el.textContent||'')))kind='game';
+  else if(/card|کارت|flip/i.test((el.id||'')+' '+(el.className||'')))kind='card';
+  play(kind);
+ },true);
+ document.addEventListener('sobi:sound-success',()=>play('success'));
+ document.addEventListener('sobi:sound-error',()=>play('error'));
+ paint();
+})(); 
 // --- Admin puzzle editor: includes existing DB levels and code-defined defaults ---
 window.__sobiPuzzleAdminLevels=[];
 window.__sobiPuzzleEdit=function(levelIndex){
