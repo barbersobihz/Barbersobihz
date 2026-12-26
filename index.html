@@ -1045,6 +1045,11 @@ function applyRemoteState(result){
  renderCustomer();
  window.bonus(remoteUser);
  switchTab('customerTabs','c-home');
+ // Load booking availability only after the authenticated member profile is ready.
+ // The previous page-load retries could all run before slow 3G session restoration finished.
+ const bookingDate=el('bookDate');
+ if(bookingDate&&!bookingDate.value){const today=localISODate();bookingDate.min=today;bookingDate.value=today;}
+ if(typeof loadCustomerAvailability==='function')loadCustomerAvailability();
  toast('ورود انجام شد؛ اطلاعات عضویت از سرور دریافت شد.');
 }
 async function loadFromServer(){
@@ -1397,7 +1402,7 @@ window.addEventListener('load',()=>{
  const adminButton=document.querySelector('button[title="ورود مدیریت"]');
  if(adminButton)adminButton.onclick=()=>window.openAdmin();
  restoreSession();
- setInterval(refreshSharedState,10000);
+ setInterval(refreshSharedState,45000);
 });
 })();
 </script>
