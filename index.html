@@ -2144,12 +2144,23 @@ window.sobiSeedPuzzlePhotos=async function(){const st=$p('puzzleSeedStatus');if(
   try{localStorage.setItem('sobiClubSoundVolume',String(volume.value))}catch(e){}
   if(master&&ctx&&ctx.state==='running')master.gain.setTargetAtTime(level(),ctx.currentTime,.03);
  });
- // Create and resume AudioContext directly inside the first real user gesture.
- const unlock=()=>{if(enabled&&level()>0)resume()};
- document.addEventListener('pointerdown',unlock,{passive:true});
- document.addEventListener('touchend',unlock,{passive:true});
- document.addEventListener('keydown',unlock);
+ // iOS Safari / Instagram / Telegram in-app browser audio unlock.
+ // Call AudioContext.resume synchronously from trusted user gestures.
+ const unlock=()=>{
+  if(!enabled||level()<=0)return;
+  if(!boot()||!ctx)return;
+  try{
+   if(ctx.state!=='running'){
+    const p=ctx.resume();
+    if(p&&typeof p.catch==='function')p.catch(()=>{});
+   }
+  }catch(e){}
+ };
+ ['pointerdown','touchstart','touchend','click','keydown'].forEach(type=>{
+  document.addEventListener(type,unlock,{capture:true,passive:true});
+ });
  window.addEventListener('pageshow',unlock);
+ window.addEventListener('focus',unlock);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlock()});
  document.addEventListener('click',e=>{
   const el=e.target.closest('button,[role="button"],.puzzle-tile,.loyalty-card,.flip-card');
