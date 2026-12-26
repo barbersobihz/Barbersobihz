@@ -2085,7 +2085,7 @@ window.sobiPuzzleToggle=async(id,active)=>{try{await edgeP('puzzle_admin',{mode:
 window.sobiAdminSavePuzzle=async function(){const file=$p('pzImage')?.files?.[0];if(!file)return window.toast?.('تصویر مرحله را انتخاب کن.');if(file.size>5*1024*1024)return window.toast?.('حجم تصویر بیشتر از ۵ مگابایت است.');const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=async()=>{try{const c=document.createElement('canvas'),scale=Math.min(1,900/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);await edgeP('puzzle_admin',{mode:'upload',level_index:Number($p('pzLevel').value),pieces:Number($p('pzPieces').value),reward_points:Number($p('pzReward').value),title:$p('pzTitle').value,description:$p('pzDescription').value,image_data:c.toDataURL('image/jpeg',.62)});window.toast?.('مرحله ذخیره شد.');sobiAdminPuzzleLoad()}catch(e){window.toast?.(e.message||'ذخیره تصویر ناموفق بود.')}};img.src=reader.result};reader.readAsDataURL(file)};
 window.sobiSeedPuzzlePhotos=async function(){const st=$p('puzzleSeedStatus');if(st)st.textContent='در حال بارگذاری ۷ عکس…';try{for(let i=0;i<puzzleSeed.length;i++){const cfg=builtins[i];await edgeP('puzzle_admin',{mode:'upload',level_index:i,pieces:cfg.pieces,reward_points:cfg.reward,title:cfg.title,description:'مرحله '+(i+1)+' از پازل Sobi Barber',image_data:'data:image/jpeg;base64,'+puzzleSeed[i]});if(st)st.textContent='عکس '+(i+1)+' از ۷ بارگذاری شد…'}if(st)st.textContent='هر ۷ تصویر و مرحله با موفقیت ثبت شد.';sobiAdminPuzzleLoad()}catch(e){if(st)st.textContent=e.message||'بارگذاری ناموفق بود.'}};
 
-// --- Sobi Barber sound system (iOS-safe Web Audio; no external audio files required) ---
+// --- Sobi Barber sound system (iOS Safari + interrupted AudioContext recovery) ---
 (function(){
  const toggle=document.getElementById('sobiSoundToggle'),volume=document.getElementById('sobiSoundVolume');
  if(!toggle||!volume)return;
@@ -2096,42 +2096,45 @@ window.sobiSeedPuzzlePhotos=async function(){const st=$p('puzzleSeedStatus');if(
   if(saved!==null){const n=Number(saved);volume.value=String(Number.isFinite(n)?Math.max(0,Math.min(100,n)):70)}
   else if(!volume.value)volume.value='70';
  }catch(e){}
- const level=()=>Math.max(0,Math.min(100,Number(volume.value)||0))/100*.22;
+ const level=()=>Math.max(0,Math.min(100,Number(volume.value)||0))/100*.65;
  function paint(){toggle.textContent=enabled?'🔊 صدا روشن':'🔇 صدا خاموش';toggle.setAttribute('aria-pressed',String(enabled));toggle.classList.toggle('good',enabled);toggle.title=enabled?'خاموش‌کردن صدا':'روشن‌کردن صدا'}
  function boot(){
   if(ctx)return true;
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
-  try{ctx=new AC();master=ctx.createGain();master.gain.value=level();master.connect(ctx.destination);return true}catch(e){ctx=null;master=null;return false}
+  try{ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);return true}catch(e){ctx=null;master=null;return false}
  }
- function resume(){
-  if(!boot()||!ctx||ctx.state!=='suspended')return Promise.resolve();
-  if(resumePromise)return resumePromise;
-  resumePromise=ctx.resume().catch(()=>{}).finally(()=>{resumePromise=null});
-  return resumePromise;
+ async function resume(){
+  if(!boot()||!ctx)return false;
+  if(ctx.state!=='running'){
+   if(resumePromise)return resumePromise;
+   resumePromise=ctx.resume().then(()=>ctx.state==='running').catch(()=>false).finally(()=>{resumePromise=null});
+   return resumePromise;
+  }
+  return true;
  }
  function tones(kind){
   if(!ctx||!master||!enabled||ctx.state!=='running'||level()<=0)return;
-  master.gain.setTargetAtTime(level(),ctx.currentTime,.025);
-  function tone(freq,delay,duration,wave='sine',gain=.15,slide=0){
+  master.gain.setTargetAtTime(level(),ctx.currentTime,.02);
+  function tone(freq,delay,duration,wave='sine',gain=.24,slide=0){
    const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
    o.type=wave;o.frequency.setValueAtTime(freq,t);
    if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),t+duration);
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),t+.012);
    g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(master);o.start(t);o.stop(t+duration+.025);
   }
-  if(kind==='tab'){tone(560,0,.07,'sine',.12);tone(820,.055,.09,'sine',.1)}
-  else if(kind==='puzzle'){tone(420,0,.055,'triangle',.13);tone(590,.045,.07,'triangle',.1)}
-  else if(kind==='game'){tone(700,0,.06,'square',.075);tone(980,.04,.08,'sine',.12)}
-  else if(kind==='success'){tone(523,0,.13,'sine',.16);tone(659,.12,.14,'sine',.16);tone(784,.25,.22,'sine',.18)}
-  else if(kind==='wheel'){tone(260,0,.055,'triangle',.12,260);tone(420,.065,.07,'triangle',.12,300)}
-  else if(kind==='card'){tone(370,0,.1,'sine',.12);tone(740,.09,.13,'sine',.1)}
-  else if(kind==='error'){tone(240,0,.12,'sawtooth',.09,-70)}
-  else tone(480,0,.065,'sine',.11);
+  if(kind==='tab'){tone(560,0,.07,'sine',.24);tone(820,.055,.09,'sine',.2)}
+  else if(kind==='puzzle'){tone(420,0,.055,'triangle',.25);tone(590,.045,.07,'triangle',.2)}
+  else if(kind==='game'){tone(700,0,.06,'square',.17);tone(980,.04,.08,'sine',.25)}
+  else if(kind==='success'){tone(523,0,.13,'sine',.26);tone(659,.12,.14,'sine',.26);tone(784,.25,.22,'sine',.28)}
+  else if(kind==='wheel'){tone(260,0,.055,'triangle',.23,260);tone(420,.065,.07,'triangle',.23,300)}
+  else if(kind==='card'){tone(370,0,.1,'sine',.24);tone(740,.09,.13,'sine',.2)}
+  else if(kind==='error'){tone(240,0,.12,'sawtooth',.2,-70)}
+  else tone(480,0,.065,'sine',.22);
  }
  async function play(kind){
   if(!enabled||level()<=0)return;
   const now=Date.now();if(now-lastAt<45)return;lastAt=now;
-  await resume();tones(kind);
+  if(await resume())tones(kind);
  }
  toggle.addEventListener('click',()=>{
   enabled=!enabled;try{localStorage.setItem('sobiClubSoundEnabled',enabled?'1':'0')}catch(e){}
@@ -2139,9 +2142,9 @@ window.sobiSeedPuzzlePhotos=async function(){const st=$p('puzzleSeedStatus');if(
  });
  volume.addEventListener('input',()=>{
   try{localStorage.setItem('sobiClubSoundVolume',String(volume.value))}catch(e){}
-  if(master&&ctx)master.gain.setTargetAtTime(level(),ctx.currentTime,.03);
+  if(master&&ctx&&ctx.state==='running')master.gain.setTargetAtTime(level(),ctx.currentTime,.03);
  });
- // Resume audio on every genuine user gesture: iOS may suspend WebAudio after tab/background changes.
+ // Create and resume AudioContext directly inside the first real user gesture.
  const unlock=()=>{if(enabled&&level()>0)resume()};
  document.addEventListener('pointerdown',unlock,{passive:true});
  document.addEventListener('touchend',unlock,{passive:true});
