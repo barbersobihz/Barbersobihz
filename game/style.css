@@ -12,3 +12,11 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
 .score-submit input:focus{border-color:#d8b46a;box-shadow:0 0 0 2px #d8b46a22}
 .score-submit small{font-size:10px;line-height:1.8;color:#a99f90}
 .score-submit button{justify-self:stretch;min-height:40px}
+
+.public-leaderboard{margin-top:18px;padding:14px;border:1px solid #d8b46a55;border-radius:14px;background:linear-gradient(145deg,#211c14,#10100f);text-align:right}
+.leaderboard-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#f2d99e;font-size:13px;font-weight:800}
+.leaderboard-heading small{font-size:10px;color:#a99f90;font-weight:500}
+.public-leaderboard ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.public-leaderboard li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#ffffff08;color:#e9dfce;font-size:11px}
+.public-leaderboard li b{color:#e8c77d;white-space:nowrap}
+.public-leaderboard p{margin:9px 0 0;color:#9f9586;font-size:10px;line-height:1.7}
