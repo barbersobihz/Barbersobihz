@@ -7,7 +7,7 @@ let renderer,scene,camera,clock,customer,clipper,hairBits=[],clippings=[],hairGr
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
 let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();
-let audioContext=null,clipperOsc=null,clipperGain=null;
+let audioContext=null,clipperOsc=null,clipperGain=null,lastHapticAt=0;
 async function loadRemoteGameContent(){
  try{
   const headers={apikey:GAME_KEY};
@@ -235,8 +235,8 @@ function gameLoop(){
   updateHud();if(game.mood>=100){if(!game.walkoutAt)game.walkoutAt=Date.now();else if(Date.now()-game.walkoutAt>=2200){finish('walkout');return;}}else game.walkoutAt=0;if(game.time<=0)finish('time');
  },1000);
 }
-function finish(reason='time'){if(!game.running)return;game.running=false;clearInterval(loopId);clipper.visible=false;$('pauseBtn').disabled=true;if(reason==='walkout'&&customer){customer.position.y=-.28;customer.rotation.z=.12;}const clean=game.trim;const total=hairBits.length;const completion=Math.round(clean/Math.max(1,total)*100);const zoneRates=Object.keys(hairZoneTotals).map(zone=>hairZoneTotals[zone]?Math.min(1,(game.zones[zone]||0)/hairZoneTotals[zone]):0);const highestZone=Math.max(0,...zoneRates);const balance=highestZone?Math.round(Math.min(...zoneRates)/highestZone*100):0;const quality=Math.round(completion*(.65+.35*balance/100));let title='استاد، مشتری زنده موند!';let msg='یه اصلاح معمولی بود… البته مشتری نظر دیگه‌ای داره.';if(reason==='walkout'){title='مشتری قهر کرد و رفت!';msg='درجه جنون پر شد؛ مشتری دیگه طاقت نیاورد!';}else if(quality>65&&game.mood<55){title='استاد، ترکوندی!';msg='مشتری هم راضیه؛ این یکی رو باید قاب کرد.';}else if(game.mood>78){title='داداش، آروم‌تر! 😅';msg='مشتری از صندلی بلند شد، ولی حداقل خاطره ساختی.';}else if(completion<12){title='هنوز شروع نکرده بودی؟';msg='مشتری اومد با مو رفت، با مو هم برگشت!';}
-$('resultTitle').textContent=title;$('resultText').textContent=msg;$('finalScore').textContent=fa(game.score);$('resultText').textContent=msg+' درصد کوتاهی: '+fa(completion)+'٪ | توازن چهار ناحیه: '+fa(balance)+'٪ | کیفیت اصلاح: '+fa(quality)+'٪';$('finalMood').textContent=fa(game.mood)+'٪';$('finalTime').textContent=fa(game.elapsed);$('result').hidden=false;$('touchHint').textContent='';}
+function finish(reason='time'){if(!game.running)return;game.running=false;clearInterval(loopId);clipper.visible=false;$('pauseBtn').disabled=true;game.drag=false;activePointerId=null;lastStrokePoint=null;if(navigator.vibrate)navigator.vibrate(0);if(reason==='walkout'&&customer){customer.position.y=-.28;customer.rotation.z=.12;}const clean=game.trim;const total=hairBits.length;const completion=Math.round(clean/Math.max(1,total)*100);const zoneRates=Object.keys(hairZoneTotals).map(zone=>hairZoneTotals[zone]?Math.min(1,(game.zones[zone]||0)/hairZoneTotals[zone]):0);const highestZone=Math.max(0,...zoneRates);const balance=highestZone?Math.round(Math.min(...zoneRates)/highestZone*100):0;const quality=Math.round(completion*(.65+.35*balance/100));let title='استاد، مشتری زنده موند!';let msg='یه اصلاح معمولی بود… البته مشتری نظر دیگه‌ای داره.';if(reason==='walkout'){title='مشتری قهر کرد و رفت!';msg='درجه جنون پر شد؛ مشتری دیگه طاقت نیاورد!';}else if(quality>65&&game.mood<55){title='استاد، ترکوندی!';msg='مشتری هم راضیه؛ این یکی رو باید قاب کرد.';}else if(game.mood>78){title='داداش، آروم‌تر! 😅';msg='مشتری از صندلی بلند شد، ولی حداقل خاطره ساختی.';}else if(completion<12){title='هنوز شروع نکرده بودی؟';msg='مشتری اومد با مو رفت، با مو هم برگشت!';}
+$('resultTitle').textContent=title;$('resultText').textContent=msg;$('finalScore').textContent=fa(game.score);$('resultText').textContent=msg+' درصد کوتاهی: '+fa(completion)+'٪ | توازن چهار ناحیه: '+fa(balance)+'٪ | کیفیت اصلاح: '+fa(quality)+'٪';$('finalMood').textContent=fa(game.mood)+'٪';$('finalTime').textContent=fa(game.elapsed);$('result').hidden=false;$('touchHint').textContent='';$('result').setAttribute('tabindex','-1');$('result').focus({preventScroll:true});}
 const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster(),trimPlane=new THREE.Plane(new THREE.Vector3(0,0,1),-1.12),trimPoint=new THREE.Vector3();
 function trimAt(e){
  if(!game.running||game.paused||!renderer)return;
@@ -270,7 +270,10 @@ function trimAt(e){
     bit.userData.shaved=true;addStubblePatch(bit);bit.userData.cutFrom=bit.scale.clone();bit.userData.cutTargetScale=new THREE.Vector3(.08,.001,.08);bit.userData.cutStartedAt=performance.now();bit.userData.cutDuration=190;spawnClippings(world);game.trim++;game.zones[bit.userData.zone]=(game.zones[bit.userData.zone]||0)+1;
     const zoneRates=Object.keys(hairZoneTotals).map(zone=>hairZoneTotals[zone]?(game.zones[zone]||0)/hairZoneTotals[zone]:0);const highestZone=Math.max(0,...zoneRates),zoneBalance=highestZone?Math.min(...zoneRates)/highestZone:0;
     const combo=Math.min(5,1+Math.floor(game.trim/12));game.score+=Math.round((2+Math.min(2,zoneBalance*2))*combo);
-    playTrimSound();game.mood=Math.max(0,game.mood-0.55);
+    playTrimSound();
+    // Light, throttled haptics for supported mobile browsers.
+    if(navigator.vibrate&&Date.now()-lastHapticAt>95){navigator.vibrate(7);lastHapticAt=Date.now();}
+    game.mood=Math.max(0,game.mood-0.55);
     if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»','«این دفعه انگار بلدی استاد!»'][Math.floor(Math.random()*4)]);
     updateHud();
    }
