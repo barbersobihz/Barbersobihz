@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function notice(t,error=false){status.textContent=t;status.classList.toggle('error',error)}
 async function api(path,method='GET',body){const r=await fetch(URL+'/rest/v1/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:method==='GET'?'':'return=representation'},...(body?{body:JSON.stringify(body)}:{})});const raw=await r.text();let data;try{data=raw?JSON.parse(raw):null}catch{data=raw}if(!r.ok)throw new Error(data?.message||data?.hint||'خطای ارتباط با پایگاه داده ('+r.status+')');return data}
 async function init(){try{const sess=JSON.parse(localStorage.getItem('sobi_supabase_session_v1')||'null');if(!sess?.access_token)throw new Error('ابتدا از صفحه اصلی باشگاه مشتریان وارد حساب مدیریت شو، سپس این صفحه را باز کن.');token=sess.access_token;
- const u=await fetch(URL+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+token}});if(!u.ok)throw new Error('نشست ورود منقضی شده؛ دوباره وارد شو.');const verifiedUser=await u.json();
+ const u=await fetch(URL+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+token}});if(!u.ok)throw new Error('نشست ورود منقضی شده؛ دوباره وارد شو.');const verifiedUser=await u.json();adminUserId=verifiedUser.id||'';
  const admins=await api('admin_users?select=user_id&user_id=eq.'+encodeURIComponent(verifiedUser.id||''));if(!admins?.length)throw new Error('این حساب دسترسی مدیریت ندارد.');
  $('adminApp').hidden=false;await loadAll();notice('اتصال امن مدیریت برقرار شد.');}catch(e){notice(e.message,true)}}
 async function loadAll(){const [settings,characters,dialogues,events,scores]=await Promise.all([
