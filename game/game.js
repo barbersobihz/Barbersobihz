@@ -111,7 +111,7 @@ function randomizeCustomer(){
   {hair:0x4b3021,shirt:0x3b2525,skin:0xc58c68,dialogue:'«من خودم دقیق می‌دونم چی می‌خوام… فکر کنم!»'}
  ];
  const look=looks[Math.floor(Math.random()*looks.length)];
- if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>(!d.character_id||d.character_id===picked.id)&&d.active!==false);const chosen=pickDialogue(linesFor);if(chosen){say(chosen.line_text);playVoice(chosen.audio_path);}else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
+ if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>d.character_id===picked.id&&d.active!==false);const chosen=pickDialogue(linesFor);if(chosen){say(chosen.line_text);playVoice(chosen.audio_path);}else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
  currentCharacterId=picked?.id||null;const visual=picked?.visual_key||'';
  const palette={standard:{hair:0x201713,shirt:0x263c40,skin:0xb97852},bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
