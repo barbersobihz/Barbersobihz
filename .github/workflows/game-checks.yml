@@ -58,7 +58,7 @@ jobs:
           assert.match(game, /function getCutScale/, 'Selected guard must affect cut length');
           assert.match(game, /verticalBlend=THREE\.MathUtils\.smoothstep/, 'Fade transition must vary with hair height');
           assert.match(game, /lastCutRatio/, 'Hair region must retain its simulated cut ratio');
-          assert.match(game, /targetScale\.y<=bit\.userData\.baseScale\.y\*\.34/, 'Shorter passes must reveal gradual stubble');
+          assert.match(game, /targetScale\.y<=bit\.userData\.baseScale\.y\*\.42/, 'Shorter passes must reveal gradual stubble');
           assert.match(game, /function updateClipperGuardVisual/, 'Selected guard must be visible on clipper model');
           assert.match(game, /for\(let i=0;i<1050;i\+\+\)/, 'Scalp texture grain detail missing');
           assert.match(game, /tone\.addColorStop\(1/, 'Scalp tonal gradient missing');
@@ -74,6 +74,8 @@ jobs:
           assert.match(game, /const dx=bit\.position\.x\/\.93/, 'Stubble must project through the scalp cap transform');
           assert.match(game, /stubbleApplied=true/, 'A trimmed tuft must not paint duplicate stubble patches');
           assert.match(game, /stubbleRatio=ratio/, 'Stubble density must track the latest haircut length');
+          assert.match(game, /const seed=\(bit\.id\*9301\+i\*49297\+233280\)%233280/, 'Stubble texture pattern must be deterministic');
+          assert.match(game, /delete b\.userData\.stubbleRatio/, 'Stubble ratio must reset between customers');
           assert.match(game, /ratio>=previous-\.08\)return/, 'Repeated passes must deepen stubble progressively');
           assert.match(game, /targetScale\.y<=bit\.userData\.baseScale\.y\*\.42/, 'Stubble must begin before a full skin shave');
           assert.match(game, /b\.userData\.stubbleApplied=false/, 'New customer must reset tuft stubble state');
