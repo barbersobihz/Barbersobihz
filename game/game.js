@@ -152,7 +152,7 @@ function randomizeCustomer(){
  const palette={standard:{hair:0x201713,shirt:0x263c40,skin:0xb97852},bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
  if(faceDetails)updateCharacterDetails(visual);
- if(hairGroup)hairBits.forEach(m=>m.material.color.setHex(chosenLook.hair));if(hairCap){hairCap.material.map?.dispose();hairCap.material.map=createStubbleMap(chosenLook.skin);hairCap.material.color.setHex(0xffffff);hairCap.material.needsUpdate=true;}if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:visual==='bandari'?1.06:visual==='rushed'?.97:1);customer.position.y=visual==='kid'?.02:0;customer.rotation.x=visual==='rushed'?.035:0;}
+ if(hairGroup)hairBits.forEach(m=>m.material.color.setHex(chosenLook.hair));if(hairCap){hairCap.material.map?.dispose();hairCap.material.map=createStubbleMap(chosenLook.skin);hairCap.material.color.setHex(0xffffff);hairCap.material.needsUpdate=true;}if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:visual==='bandari'?1.06:visual==='rushed'?.97:1);customer.position.y=visual==='kid'?.02:0;customer.rotation.set(visual==='rushed'?.035:0,0,0);}
  if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(chosenLook.shirt);armGroups.forEach(a=>a.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(chosenLook.skin)}));
  if(head?.children[0]?.material?.color)head.children[0].material.color.setHex(chosenLook.skin);
  if(!picked)say(look.dialogue);
@@ -199,7 +199,7 @@ async function start(){
    $('intro').hidden=false;$('result').hidden=true;return;
   }
   const cfg=remoteSettings.config||{};
-  game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
+  eventMotionType='';eventMotionUntil=0;game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
   resetStubble();
   hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;delete b.userData.cutTarget;delete b.userData.cutStartedAt;delete b.userData.cutFrom;delete b.userData.cutTargetScale;if(b.userData.baseScale)b.scale.copy(b.userData.baseScale);});
   randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;
