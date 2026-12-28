@@ -60,7 +60,7 @@ function addStubblePatch(bit){
  const angle=hairCap.rotation.x,ca=Math.cos(angle),sa=Math.sin(angle);
  const localY=ca*dy+sa*dz,localZ=-sa*dy+ca*dz;
  const radial=Math.max(.0001,Math.hypot(dx,localY,localZ));
- const phi=Math.atan2(localZ,-dx),u=((phi/(Math.PI*2))%1+1)%1;
+ const phi=Math.atan2(localZ,-dx),u=(1-((phi/(Math.PI*2))%1+1)%1)%1;
  const theta=Math.acos(Math.max(-1,Math.min(1,localY/radial)));
  const x=u*256,y=Math.max(0,Math.min(255,theta/Math.PI*256));
  const density=ratio<=.12?34:ratio<=.22?27:18;
