@@ -62,7 +62,7 @@ function addStubblePatch(bit){
  const radial=Math.max(.0001,Math.hypot(dx,localY,localZ));
  const phi=Math.atan2(localZ,-dx),u=(1-((phi/(Math.PI*2))%1+1)%1)%1;
  const theta=Math.acos(Math.max(-1,Math.min(1,localY/radial)));
- const x=u*256,y=Math.max(0,Math.min(255,theta/Math.PI*256));
+ const x=u*256,y=Math.max(0,Math.min(255,(1-theta/Math.PI)*256));
  const density=ratio<=.12?34:ratio<=.22?27:18;
  for(let i=0;i<density;i++){const seed=(bit.id*9301+i*49297+233280)%233280,rand=seed/233280,a=rand*Math.PI*2,spread=ratio<=.12?6.1:ratio<=.22?5.7:5.2,r=Math.sqrt(((seed*9301)%233280)/233280)*spread,alpha=ratio<=.12?.48:ratio<=.22?.39:.29,dot=.48+rand*.48;ctx.fillStyle=i%4===0?'rgba(255,225,195,.16)':'rgba(42,27,22,'+alpha+')';ctx.beginPath();ctx.arc((x+Math.cos(a)*r+256)%256,y+Math.sin(a)*r,dot,0,Math.PI*2);ctx.fill();}
  bit.userData.stubbleApplied=true;bit.userData.stubbleRatio=ratio;map.needsUpdate=true;
