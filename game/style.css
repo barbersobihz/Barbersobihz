@@ -5,3 +5,10 @@
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 button:disabled{cursor:not-allowed;filter:saturate(.55)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.score-submit{display:grid;gap:8px;max-width:440px;margin:18px auto 14px;padding:14px;border:1px solid #d8b46a44;border-radius:14px;background:#09090955;text-align:right}
+.score-submit label{font-size:12px;color:#e7d7b7}
+.score-submit input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #ffffff2a;border-radius:9px;background:#ffffff0a;color:#fff;font:500 13px Vazirmatn,Tahoma;outline:none}
+.score-submit input:focus{border-color:#d8b46a;box-shadow:0 0 0 2px #d8b46a22}
+.score-submit small{font-size:10px;line-height:1.8;color:#a99f90}
+.score-submit button{justify-self:stretch;min-height:40px}
