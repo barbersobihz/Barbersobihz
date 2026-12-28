@@ -8,6 +8,7 @@ const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishab
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
 let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();
 let audioContext=null,clipperOsc=null,clipperGain=null,lastHapticAt=0,voiceAudio=null;
+let selectedGuard=0,clipperLeverOpen=false;
 async function loadRemoteGameContent(){
  try{
   const headers={apikey:GAME_KEY};
@@ -132,7 +133,7 @@ function updateCharacterDetails(visual){
  let activePixelRatio=renderer.getPixelRatio();const resize=()=>{const w=Math.max(1,sceneEl.clientWidth),h=Math.max(1,sceneEl.clientHeight),nextPixelRatio=Math.min(devicePixelRatio,w<600?1.35:1.7);if(Math.abs(nextPixelRatio-activePixelRatio)>.01){activePixelRatio=nextPixelRatio;renderer.setPixelRatio(activePixelRatio);}renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(sceneEl);resize();
  clock=new THREE.Clock();$('scene').querySelector('.loading').style.display='none';animate();
 }
-function animate(){requestAnimationFrame(animate);if(!renderer)return;const t=clock.getElapsedTime();if(customer){const active=game.running&&!game.paused;const eventMotion=active&&Date.now()<eventMotionUntil;const mood=game.mood/100;const personality=currentPersonality;head.rotation.y=eventMotion&&eventMotionType==='shake'?Math.sin(t*27)*.24:active?Math.sin(t*personality.tempo)*personality.idle:Math.sin(t*.6)*.025;head.rotation.z=eventMotion&&eventMotionType==='shake'?Math.sin(t*31)*.09:eventMotion&&eventMotionType==='pose'?.13:active?Math.sin(t*2.2)*(.018+mood*.035):0;head.rotation.x=eventMotion&&eventMotionType==='sneeze'?-0.22+Math.sin(t*34)*.08:eventMotion&&eventMotionType==='flinch'?-0.12+Math.sin(t*25)*.045:eventMotion&&eventMotionType==='reach'?.045:0;customer.position.y=active?Math.sin(t*(personality.tempo+.5))*(visual==='kid'?.032:.018):0;customer.rotation.y=eventMotion&&eventMotionType==='turn'?Math.sin(t*9)*.18:eventMotion&&eventMotionType==='dance'?Math.sin(t*8)*.11:eventMotion&&eventMotionType==='pose'?Math.sin(t*3)*.035:0;if(faceMouth)faceMouth.scale.y=1+mood*2.4;if(faceMouth)faceMouth.rotation.z=mood>.72?Math.sin(t*18)*.18:0;const angry=Math.max(0,(game.mood-42)/58);faceBrows.forEach((b,i)=>{b.rotation.z=(i===0?1:-1)*angry*.32+(eventMotion&&eventMotionType==='shake'?Math.sin(t*22+i)*.08:0);b.position.y=.3-angry*.035;});const eventBlink=eventMotion&&eventMotionType==='blink';const naturalBlink=Math.sin(t*2.7)>.985;faceEyes.forEach(e=>{const closed=eventBlink?Math.sin(t*46)>0:naturalBlink;e.scale.y=closed?.12:1;});armGroups.forEach((a,i)=>{a.rotation.z=eventMotion&&eventMotionType==='shake'?(i?-.35:.35):eventMotion&&eventMotionType==='flinch'?(i?-.48:.48)+Math.sin(t*24+i)*.06:eventMotion&&eventMotionType==='reach'?(i?-.72:.12):eventMotion&&eventMotionType==='dance'?Math.sin(t*8+i)*.3:eventMotion&&eventMotionType==='pose'?(i?-.58:.58):Math.sin(t*(personality.tempo+.3)+i)*personality.idle*.34;});}renderer.toneMappingExposure=1.15;for(let i=clippings.length-1;i>=0;i--){const fleck=clippings[i];fleck.userData.life-=1/60;fleck.userData.velocity.y-=1.25/60;fleck.position.addScaledVector(fleck.userData.velocity,1/60);fleck.rotation.x+=.08;fleck.rotation.y+=.11;if(fleck.userData.life<=0){scene.remove(fleck);fleck.geometry.dispose();fleck.material.dispose();clippings.splice(i,1);}}for(const bit of hairBits){if(bit.userData.cutStartedAt!==undefined){const p=Math.min(1,(performance.now()-bit.userData.cutStartedAt)/(bit.userData.cutDuration||180));const ease=1-Math.pow(1-p,3),from=bit.userData.cutFrom||bit.userData.baseScale,target=bit.userData.cutTargetScale||shavedHairScale;bit.scale.set(from.x+(target.x-from.x)*ease,from.y+(target.y-from.y)*ease,from.z+(target.z-from.z)*ease);if(p>=1){bit.visible=false;delete bit.userData.cutStartedAt;}}}if(clipper?.visible){clipperTarget.set(game.clipX,game.clipY,1.1);clipper.position.lerp(clipperTarget,.28);clipper.rotation.z=-.5+Math.sin(t*24)*.06;}renderer.render(scene,camera);}
+function animate(){requestAnimationFrame(animate);if(!renderer)return;const t=clock.getElapsedTime();if(customer){const active=game.running&&!game.paused;const eventMotion=active&&Date.now()<eventMotionUntil;const mood=game.mood/100;const personality=currentPersonality;head.rotation.y=eventMotion&&eventMotionType==='shake'?Math.sin(t*27)*.24:active?Math.sin(t*personality.tempo)*personality.idle:Math.sin(t*.6)*.025;head.rotation.z=eventMotion&&eventMotionType==='shake'?Math.sin(t*31)*.09:eventMotion&&eventMotionType==='pose'?.13:active?Math.sin(t*2.2)*(.018+mood*.035):0;head.rotation.x=eventMotion&&eventMotionType==='sneeze'?-0.22+Math.sin(t*34)*.08:eventMotion&&eventMotionType==='flinch'?-0.12+Math.sin(t*25)*.045:eventMotion&&eventMotionType==='reach'?.045:0;customer.position.y=active?Math.sin(t*(personality.tempo+.5))*(visual==='kid'?.032:.018):0;customer.rotation.y=eventMotion&&eventMotionType==='turn'?Math.sin(t*9)*.18:eventMotion&&eventMotionType==='dance'?Math.sin(t*8)*.11:eventMotion&&eventMotionType==='pose'?Math.sin(t*3)*.035:0;if(faceMouth)faceMouth.scale.y=1+mood*2.4;if(faceMouth)faceMouth.rotation.z=mood>.72?Math.sin(t*18)*.18:0;const angry=Math.max(0,(game.mood-42)/58);faceBrows.forEach((b,i)=>{b.rotation.z=(i===0?1:-1)*angry*.32+(eventMotion&&eventMotionType==='shake'?Math.sin(t*22+i)*.08:0);b.position.y=.3-angry*.035;});const eventBlink=eventMotion&&eventMotionType==='blink';const naturalBlink=Math.sin(t*2.7)>.985;faceEyes.forEach(e=>{const closed=eventBlink?Math.sin(t*46)>0:naturalBlink;e.scale.y=closed?.12:1;});armGroups.forEach((a,i)=>{a.rotation.z=eventMotion&&eventMotionType==='shake'?(i?-.35:.35):eventMotion&&eventMotionType==='flinch'?(i?-.48:.48)+Math.sin(t*24+i)*.06:eventMotion&&eventMotionType==='reach'?(i?-.72:.12):eventMotion&&eventMotionType==='dance'?Math.sin(t*8+i)*.3:eventMotion&&eventMotionType==='pose'?(i?-.58:.58):Math.sin(t*(personality.tempo+.3)+i)*personality.idle*.34;});}renderer.toneMappingExposure=1.15;for(let i=clippings.length-1;i>=0;i--){const fleck=clippings[i];fleck.userData.life-=1/60;fleck.userData.velocity.y-=1.25/60;fleck.position.addScaledVector(fleck.userData.velocity,1/60);fleck.rotation.x+=.08;fleck.rotation.y+=.11;if(fleck.userData.life<=0){scene.remove(fleck);fleck.geometry.dispose();fleck.material.dispose();clippings.splice(i,1);}}for(const bit of hairBits){if(bit.userData.cutStartedAt!==undefined){const p=Math.min(1,(performance.now()-bit.userData.cutStartedAt)/(bit.userData.cutDuration||180));const ease=1-Math.pow(1-p,3),from=bit.userData.cutFrom||bit.userData.baseScale,target=bit.userData.cutTargetScale||shavedHairScale;bit.scale.set(from.x+(target.x-from.x)*ease,from.y+(target.y-from.y)*ease,from.z+(target.z-from.z)*ease);if(p>=1){bit.userData.cutting=false;if(bit.userData.shaved)bit.visible=false;delete bit.userData.cutStartedAt;}}}if(clipper?.visible){clipperTarget.set(game.clipX,game.clipY,1.1);clipper.position.lerp(clipperTarget,.28);clipper.rotation.z=-.5+Math.sin(t*24)*.06;}renderer.render(scene,camera);}
 function weightedPick(items,weightOf=x=>Number(x.weight)||1){
  const valid=items.filter(x=>Number(weightOf(x))>0);if(!valid.length)return null;
  const total=valid.reduce((n,x)=>n+Number(weightOf(x)),0);let roll=Math.random()*total;
@@ -203,7 +204,7 @@ async function start(){
   const cfg=remoteSettings.config||{};
   eventMotionType='';eventMotionUntil=0;game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
   resetStubble();
-  hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;delete b.userData.cutTarget;delete b.userData.cutStartedAt;delete b.userData.cutFrom;delete b.userData.cutTargetScale;if(b.userData.baseScale)b.scale.copy(b.userData.baseScale);});
+  hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;b.userData.trimmed=false;b.userData.cutting=false;delete b.userData.cutTarget;delete b.userData.cutStartedAt;delete b.userData.cutFrom;delete b.userData.cutTargetScale;if(b.userData.baseScale)b.scale.copy(b.userData.baseScale);});
   randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;
   $('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';
   $('touchHint').textContent='ماشین اصلاح رو روی موها بکش';
@@ -274,6 +275,19 @@ $('submitScoreBtn').addEventListener('click',submitFinishedScore);
 function finish(reason='time'){if(!game.running)return;game.running=false;clearInterval(loopId);clipper.visible=false;$('pauseBtn').disabled=true;game.drag=false;activePointerId=null;lastStrokePoint=null;if(navigator.vibrate)navigator.vibrate(0);if(reason==='walkout'&&customer){customer.position.y=-.28;customer.rotation.z=.12;}const clean=game.trim;const total=hairBits.length;const completion=Math.round(clean/Math.max(1,total)*100);const zoneRates=Object.keys(hairZoneTotals).map(zone=>hairZoneTotals[zone]?Math.min(1,(game.zones[zone]||0)/hairZoneTotals[zone]):0);const highestZone=Math.max(0,...zoneRates);const balance=highestZone?Math.round(Math.min(...zoneRates)/highestZone*100):0;const quality=Math.round(completion*(.65+.35*balance/100));let title='استاد، مشتری زنده موند!';let msg='یه اصلاح معمولی بود… البته مشتری نظر دیگه‌ای داره.';if(reason==='walkout'){title='مشتری قهر کرد و رفت!';msg='درجه جنون پر شد؛ مشتری دیگه طاقت نیاورد!';}else if(quality>65&&game.mood<55){title='استاد، ترکوندی!';msg='مشتری هم راضیه؛ این یکی رو باید قاب کرد.';}else if(game.mood>78){title='داداش، آروم‌تر! 😅';msg='مشتری از صندلی بلند شد، ولی حداقل خاطره ساختی.';}else if(completion<12){title='هنوز شروع نکرده بودی؟';msg='مشتری اومد با مو رفت، با مو هم برگشت!';}
 $('resultTitle').textContent=title;$('resultText').textContent=msg;$('finalScore').textContent=fa(game.score);$('resultText').textContent=msg+' درصد کوتاهی: '+fa(completion)+'٪ | توازن چهار ناحیه: '+fa(balance)+'٪ | کیفیت اصلاح: '+fa(quality)+'٪';$('finalMood').textContent=fa(game.mood)+'٪';$('finalTime').textContent=fa(game.elapsed);$('result').hidden=false;scoreSubmissionPending=false;scoreSubmitted=false;$('playerAlias').value='';$('submitScoreBtn').disabled=false;$('submitScoreBtn').textContent='ثبت امتیاز برای بررسی مدیریت';$('scoreSubmitStatus').textContent='امتیاز پس از بررسی مدیریت در جدول عمومی نمایش داده می‌شود.';$('touchHint').textContent='';$('result').setAttribute('tabindex','-1');$('result').focus({preventScroll:true});}
 const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster(),trimPlane=new THREE.Plane(new THREE.Vector3(0,0,1),-1.12),trimPoint=new THREE.Vector3(),clipperTarget=new THREE.Vector3(),trimCandidates=[],trimHits=[],trimProjected=new THREE.Vector3(),trimWorldPoint=new THREE.Vector3(),shavedHairScale=new THREE.Vector3(.08,.001,.08);
+const guardLengthRatios={'0':.055,'0.5':.20,'1':.29,'1.5':.36,'2':.43,'3':.55,'4':.64,'6':.76,'8':.86};
+function getCutScale(bit){
+ const guardKey=String(selectedGuard),baseRatio=guardLengthRatios[guardKey]??.055;
+ const ratio=Math.min(.94,baseRatio+(clipperLeverOpen?(selectedGuard===0?.085:.025):0));
+ const base=bit.userData.baseScale;
+ return new THREE.Vector3(base.x*Math.max(.12,ratio),base.y*ratio,base.z*Math.max(.12,ratio));
+}
+function updateToolReadout(){
+ const readout=$('toolReadout'),lever=$('leverBtn');
+ if(lever){lever.textContent=clipperLeverOpen?'باز · نیم‌میلی‌متر بلندتر':'بسته · نزدیک صفر';lever.setAttribute('aria-pressed',String(clipperLeverOpen));}
+ if(readout)readout.textContent='گارد '+String(selectedGuard).replace('.', '٫')+' · اهرم '+(clipperLeverOpen?'باز':'بسته')+' · طول برش شبیه‌سازی‌شده';
+}
+
 function trimAt(e){
  if(!game.running||game.paused||!renderer)return;
  const rect=renderer.domElement.getBoundingClientRect();
@@ -287,7 +301,7 @@ function trimAt(e){
  let nearest=null,nearestD=radius2;
  const projected=trimProjected;
  for(const tuft of hairBits){
-  if(!tuft.visible||tuft.userData.shaved)continue;
+  if(!tuft.visible||tuft.userData.shaved||tuft.userData.cutting)continue;
   tuft.getWorldPosition(projected);projected.project(camera);
   if(projected.z < -1 || projected.z > 1)continue;
   const sx=rect.left+(projected.x+1)*.5*rect.width;
@@ -303,16 +317,23 @@ function trimAt(e){
   const hit=trimHits[0],bit=hit.object;
   {
    const world=hit.point;game.clipX=world.x;game.clipY=world.y;
-   if(!bit.userData.shaved){
-    bit.userData.shaved=true;addStubblePatch(bit);bit.userData.cutFrom=bit.userData.baseScale;bit.userData.cutTargetScale=shavedHairScale;bit.userData.cutStartedAt=performance.now();bit.userData.cutDuration=190;spawnClippings(world);game.trim++;game.zones[bit.userData.zone]=(game.zones[bit.userData.zone]||0)+1;
-    const zoneRates=Object.keys(hairZoneTotals).map(zone=>hairZoneTotals[zone]?(game.zones[zone]||0)/hairZoneTotals[zone]:0);const highestZone=Math.max(0,...zoneRates),zoneBalance=highestZone?Math.min(...zoneRates)/highestZone:0;
-    const combo=Math.min(5,1+Math.floor(game.trim/12));game.score+=Math.round((2+Math.min(2,zoneBalance*2))*combo);
+   const targetScale=getCutScale(bit);
+   if(!bit.userData.shaved&&!bit.userData.cutting&&bit.scale.y>targetScale.y+.002){
+    const firstTrim=!bit.userData.trimmed;
+    bit.userData.cutting=true;bit.userData.trimmed=true;
+    bit.userData.cutFrom=bit.scale.clone();bit.userData.cutTargetScale=targetScale;bit.userData.cutStartedAt=performance.now();bit.userData.cutDuration=190;
+    if(targetScale.y<=bit.userData.baseScale.y*.07){bit.userData.shaved=true;addStubblePatch(bit);}
+    spawnClippings(world);
+    if(firstTrim){
+     game.trim++;game.zones[bit.userData.zone]=(game.zones[bit.userData.zone]||0)+1;
+     const zoneRates=Object.keys(hairZoneTotals).map(zone=>hairZoneTotals[zone]?(game.zones[zone]||0)/hairZoneTotals[zone]:0);const highestZone=Math.max(0,...zoneRates),zoneBalance=highestZone?Math.min(...zoneRates)/highestZone:0;
+     const combo=Math.min(5,1+Math.floor(game.trim/12));game.score+=Math.round((2+Math.min(2,zoneBalance*2))*combo);
+     game.mood=Math.max(0,game.mood-0.55);
+     if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»','«این دفعه انگار بلدی استاد!»'][Math.floor(Math.random()*4)]);
+     updateHud();
+    }
     playTrimSound();
-    // Light, throttled haptics for supported mobile browsers.
     if(navigator.vibrate&&Date.now()-lastHapticAt>95){navigator.vibrate(7);lastHapticAt=Date.now();}
-    game.mood=Math.max(0,game.mood-0.55);
-    if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»','«این دفعه انگار بلدی استاد!»'][Math.floor(Math.random()*4)]);
-    updateHud();
    }
    game.shaveCooldown=Date.now();
   }
@@ -340,6 +361,15 @@ function setPaused(paused,message=true){
 }
 $('pauseBtn').addEventListener('click',()=>setPaused(!game.paused));
 $('soundBtn').addEventListener('click',()=>{game.sound=!game.sound;if(game.sound)initAudio();else if(voiceAudio){voiceAudio.pause();voiceAudio.currentTime=0;} $('soundBtn').textContent=game.sound?'♫ صدا روشن':'♫ صدا خاموش';$('soundBtn').setAttribute('aria-pressed',String(game.sound));});
+document.querySelectorAll('.guard-btn').forEach(button=>{
+ button.addEventListener('click',()=>{
+  selectedGuard=Number(button.dataset.guard);
+  document.querySelectorAll('.guard-btn').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+  updateToolReadout();
+ });
+});
+$('leverBtn')?.addEventListener('click',()=>{clipperLeverOpen=!clipperLeverOpen;updateToolReadout();});
+updateToolReadout();
 async function makeShareCard(){const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#33291b');bg.addColorStop(.55,'#171512');bg.addColorStop(1,'#090909');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);ctx.strokeStyle='#d8b46a';ctx.lineWidth=5;ctx.strokeRect(38,38,1004,1274);ctx.strokeStyle='#d8b46a66';ctx.lineWidth=2;ctx.strokeRect(58,58,964,1234);ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#f2d99e';ctx.font='700 42px Vazirmatn,Tahoma,sans-serif';ctx.fillText('SOBI BARBER  💈',540,160);ctx.fillStyle='#fff7e8';ctx.font='900 66px Vazirmatn,Tahoma,sans-serif';ctx.fillText('داداش فقط یه کوچولو!',540,310);ctx.fillStyle='#d8b46a';ctx.font='600 32px Vazirmatn,Tahoma,sans-serif';ctx.fillText($('resultTitle').textContent,540,420);ctx.fillStyle='#fff';ctx.font='800 160px Vazirmatn,Tahoma,sans-serif';ctx.fillText(fa(game.score),540,680);ctx.fillStyle='#d8b46a';ctx.font='600 38px Vazirmatn,Tahoma,sans-serif';ctx.fillText('امتیاز من',540,750);ctx.fillStyle='#f7eddb';ctx.font='500 34px Vazirmatn,Tahoma,sans-serif';ctx.fillText('جنون مشتری: '+fa(game.mood)+'٪',540,880);ctx.fillText('درصد کوتاهی: '+fa(Math.round(game.trim/Math.max(1,hairBits.length)*100))+'٪',540,950);ctx.fillStyle='#bdb09a';ctx.font='500 28px Vazirmatn,Tahoma,sans-serif';ctx.fillText('تو می‌تونی بهتر بزنی؟',540,1110);ctx.fillStyle='#d8b46a';ctx.font='700 26px Arial,sans-serif';ctx.fillText('barbersobihz.github.io/Barbersobihz/',540,1190);return new Promise(resolve=>canvas.toBlob(resolve,'image/png',.94));}
 $('shareBtn').addEventListener('click',async()=>{if(remoteSettings.config?.share_enabled===false){say('اشتراک‌گذاری نتیجه فعلاً غیرفعال است.');return;}const shareText='من توی «داداش فقط یه کوچولو!» از Sobi Barber امتیاز '+game.score+' گرفتم! تو می‌تونی بهتر بزنی؟ 💈';try{const blob=await makeShareCard();if(!blob)throw new Error('ساخت کارت نتیجه ناموفق بود');const file=new File([blob],'sobi-barber-result.png',{type:'image/png'});const preview=$('sharePreview');preview.src=URL.createObjectURL(blob);preview.hidden=false;if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({title:'نتیجه بازی Sobi Barber',text:shareText,files:[file]});}else if(navigator.share){await navigator.share({title:'Sobi Barber',text:shareText,url:location.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(shareText+' '+location.href);$('shareBtn').textContent='متن چالش کپی شد ✓';}}catch(e){if(e.name!=='AbortError')say('کارت نتیجه آماده شد؛ اگر اشتراک‌گذاری باز نشد از متن چالش استفاده کن.');}});
 function trimStroke(e){
