@@ -3,7 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const $ = id => document.getElementById(id);
 const fa = n => String(Math.round(n)).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const sceneEl=$('scene');
-let renderer,scene,camera,clock,customer,clipper,hairBits=[],clippings=[],hairGroup,hairCap,head,faceMouth,faceEyes=[],faceBrows=[],armGroups=[],hairZoneTotals={front:0,back:0,left:0,right:0},currentCharacterId=null,eventMotionUntil=0,eventMotionType='',game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
+let renderer,scene,camera,clock,customer,clipper,hairBits=[],clippings=[],hairGroup,hairCap,head,faceMouth,faceEyes=[],faceBrows=[],faceDetails=null,armGroups=[],hairZoneTotals={front:0,back:0,left:0,right:0},currentCharacterId=null,eventMotionUntil=0,eventMotionType='',game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
 let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();
@@ -100,6 +100,24 @@ function init3D(){
  for(const x of [-.27,.27]){const eye=addMesh(head,new THREE.SphereGeometry(.105,16,12),white,[x,.12,.62]);faceEyes.push(eye);addMesh(head,new THREE.SphereGeometry(.05,12,10),iris,[x,.12,.71]);const brow=addMesh(head,new THREE.BoxGeometry(.22,.045,.06),dark,[x,.3,.61]);faceBrows.push(brow);}
  addMesh(head,new THREE.ConeGeometry(.12,.27,4),skin,[0,-.03,.67],[.8,1,.7]).rotation.x=Math.PI;
  faceMouth=addMesh(head,new THREE.BoxGeometry(.27,.045,.05),dark,[0,-.35,.62]);
+faceDetails=new THREE.Group();head.add(faceDetails);
+function updateCharacterDetails(visual){
+ while(faceDetails.children.length){const child=faceDetails.children[0];faceDetails.remove(child);if(child.geometry)child.geometry.dispose();if(child.material)child.material.dispose();}
+ const metal=makeMat(0xb99a61,.35);
+ if(visual==='bandari'||visual==='standard'){
+  const m=makeMat(visual==='bandari'?0x211713:0x3a241b);
+  addMesh(faceDetails,new THREE.SphereGeometry(.13,14,10),m,[-.105,-.23,.635],[1.25,.58,.55]);
+  addMesh(faceDetails,new THREE.SphereGeometry(.13,14,10),m,[.105,-.23,.635],[1.25,.58,.55]);
+  if(visual==='bandari')addMesh(faceDetails,new THREE.SphereGeometry(.105,12,8),m,[0,-.3,.62],[.72,.55,.45]);
+ }else if(visual==='picky'||visual==='perfectionist'){
+  for(const x of [-.27,.27]){const ring=addMesh(faceDetails,new THREE.TorusGeometry(.145,.018,8,24),metal,[x,.12,.65]);ring.scale.y=.82;}
+  addMesh(faceDetails,new THREE.BoxGeometry(.13,.025,.025),metal,[0,.12,.65]);
+  for(const x of [-.44,.44])addMesh(faceDetails,new THREE.BoxGeometry(.05,.025,.025),metal,[x,.12,.62]);
+ }else if(visual==='kid'){
+  const freckle=makeMat(0x9b5844);
+  for(const x of [-.38,-.31,-.24,.24,.31,.38])addMesh(faceDetails,new THREE.SphereGeometry(.018,8,6),freckle,[x,-.13+Math.abs(x)*.08,.65]);
+ }
+}
  // hair cap and clumps
  hairGroup=new THREE.Group();head.add(hairGroup);hairGroup.position.y=.38;
  const hairMat=makeMat(0x211a17,.92);
@@ -133,6 +151,7 @@ function randomizeCustomer(){
  currentCharacterId=picked?.id||null;const visual=picked?.visual_key||'';
  const palette={standard:{hair:0x201713,shirt:0x263c40,skin:0xb97852},bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
+ if(faceDetails)updateCharacterDetails(visual);
  if(hairGroup)hairBits.forEach(m=>m.material.color.setHex(chosenLook.hair));if(hairCap){hairCap.material.map?.dispose();hairCap.material.map=createStubbleMap(chosenLook.skin);hairCap.material.color.setHex(0xffffff);hairCap.material.needsUpdate=true;}if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:visual==='bandari'?1.06:visual==='rushed'?.97:1);customer.position.y=visual==='kid'?.02:0;customer.rotation.x=visual==='rushed'?.035:0;}
  if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(chosenLook.shirt);armGroups.forEach(a=>a.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(chosenLook.skin)}));
  if(head?.children[0]?.material?.color)head.children[0].material.color.setHex(chosenLook.skin);
