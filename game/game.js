@@ -3,7 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const $ = id => document.getElementById(id);
 const fa = n => String(Math.round(n)).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const sceneEl=$('scene');
-let renderer,scene,camera,clock,customer,clipper,hairBits=[],hairGroup,hairCap,head,faceMouth,faceEyes=[],faceBrows=[],armGroups=[],currentCharacterId=null,eventMotionUntil=0,eventMotionType='',game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0};
+let renderer,scene,camera,clock,customer,clipper,hairBits=[],hairGroup,hairCap,head,faceMouth,faceEyes=[],faceBrows=[],armGroups=[],currentCharacterId=null,eventMotionUntil=0,eventMotionType='',game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
 let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();
@@ -125,7 +125,7 @@ function say(s){$('dialogue').textContent=s;}
 function initAudio(){if(!game.sound)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioContext)audioContext=new Ctx();if(audioContext.state==='suspended')audioContext.resume();}catch(e){}}
 function playTrimSound(){if(!game.sound)return;initAudio();if(!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sawtooth';o.frequency.value=105+Math.random()*35;g.gain.setValueAtTime(.0001,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.018,audioContext.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.075);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.08);}catch(e){}}
 function playVoice(path){if(!game.sound||!path)return;const audio=new Audio(path);audio.volume=.72;audio.play().catch(()=>{});}
-async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteLoadFailed||!remoteContentReady){say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');$('intro').hidden=false;$('result').hidden=true;return;}if(remoteSettings.enabled===false){say('بازی فعلاً توسط مدیریت غیرفعال شده است.');$('intro').hidden=false;$('result').hidden=true;return;}const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
+async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteLoadFailed||!remoteContentReady){say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');$('intro').hidden=false;$('result').hidden=true;return;}if(remoteSettings.enabled===false){say('بازی فعلاً توسط مدیریت غیرفعال شده است.');$('intro').hidden=false;$('result').hidden=true;return;}const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
 let loopId=null,eventCooldowns={},lastCharacterId=null,recentDialogueIds=[];
 function pickDialogue(pool){const usable=pool.filter(d=>d.active!==false);if(!usable.length)return null;let fresh=usable.filter(d=>!recentDialogueIds.includes(d.id));if(!fresh.length){recentDialogueIds=[];fresh=usable;}const chosen=weightedPick(fresh,d=>d.weight);if(chosen){recentDialogueIds.push(chosen.id);if(recentDialogueIds.length>Math.min(6,usable.length))recentDialogueIds.shift();}return chosen;}
 function chooseEvent(){
@@ -182,8 +182,9 @@ function trimAt(e){
   if(Date.now()-game.shaveCooldown>32){
    const world=hit.point;game.clipX=world.x;game.clipY=world.y;
    if(!bit.userData.shaved){
-    bit.userData.shaved=true;bit.visible=false;game.trim++;
-    const combo=Math.min(5,1+Math.floor(game.trim/12));game.score+=2*combo;
+    bit.userData.shaved=true;bit.visible=false;game.trim++;game.zones[bit.userData.zone]=(game.zones[bit.userData.zone]||0)+1;
+    const zoneAvg=game.trim/4,zoneBalance=zoneAvg?Math.min(...Object.values(game.zones))/zoneAvg:1;
+    const combo=Math.min(5,1+Math.floor(game.trim/12));game.score+=Math.round((2+Math.min(2,zoneBalance*2))*combo);
     playTrimSound();game.mood=Math.max(0,game.mood-0.55);
     if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»','«این دفعه انگار بلدی استاد!»'][Math.floor(Math.random()*4)]);
     updateHud();
