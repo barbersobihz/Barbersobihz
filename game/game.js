@@ -176,7 +176,23 @@ function trimAt(e){
  pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
  pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
  raycaster.setFromCamera(pointer,camera);
- const hits=raycaster.intersectObjects(hairBits.filter(b=>b.visible),false);
+ const visibleHair=hairBits.filter(b=>b.visible&&!b.userData.shaved);
+ let hits=raycaster.intersectObjects(visibleHair,false);
+ // The stylized hair tufts have tiny gaps. If a fast finger stroke crosses a gap,
+ // choose only a nearby visible tuft in screen space rather than dropping the stroke.
+ if(!hits.length&&visibleHair.length){
+  const radius=Math.max(16,Math.min(28,rect.width*.045)),radius2=radius*radius;
+  let nearest=null,nearestD=radius2;
+  const projected=new THREE.Vector3();
+  for(const tuft of visibleHair){
+   tuft.getWorldPosition(projected);projected.project(camera);
+   const sx=rect.left+(projected.x+1)*.5*rect.width;
+   const sy=rect.top+(1-projected.y)*.5*rect.height;
+   const dx=sx-e.clientX,dy=sy-e.clientY,d2=dx*dx+dy*dy;
+   if(d2<nearestD){nearestD=d2;nearest=tuft;}
+  }
+  if(nearest){const point=nearest.getWorldPosition(new THREE.Vector3());hits=[{object:nearest,point}];}
+ }
  if(hits.length){
   const hit=hits[0],bit=hit.object;
   {
