@@ -73,6 +73,8 @@ jobs:
           assert.match(game, /ctx\.putImageData\(pixels,0,0\)/, 'New customer must restore full scalp base texture');
           assert.match(game, /const capScale=hairCap\.scale,capPosition=hairCap\.position/, 'Stubble projection must use the current customer scalp transform');
           assert.match(game, /const angle=hairCap\.rotation\.x/, 'Stubble projection must account for scalp rotation');
+          assert.match(game, /u=\(1-\(\(phi\/\(Math\.PI\*2\)\)%1\+1\)%1\)%1/, 'Stubble horizontal UV must match sphere texture orientation');
+          assert.match(game, /\(1-theta\/Math\.PI\)\*256/, 'Stubble vertical UV must match sphere texture orientation');
           assert.match(game, /spread=ratio<=\.12\?6\.1:ratio<=\.22\?5\.7:5\.2/, 'Stubble spread must vary with cut length');
           assert.match(game, /stubbleApplied=true/, 'A trimmed tuft must not paint duplicate stubble patches');
           assert.match(game, /stubbleRatio=ratio/, 'Stubble density must track the latest haircut length');
