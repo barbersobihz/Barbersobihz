@@ -85,7 +85,7 @@ function init3D(){
  hairGroup=new THREE.Group();head.add(hairGroup);hairGroup.position.y=.38;
  const hairMat=makeMat(0x211a17,.92);
  hairCap=addMesh(hairGroup,new THREE.SphereGeometry(.68,32,20,0,Math.PI*2,0,Math.PI*.56),skin,[0,.1,-.02],[.93,.78,.9]);hairCap.rotation.x=-.1;
- for(let i=0;i<132;i++){const a=Math.random()*Math.PI*2,r=.12+Math.random()*.49,x=Math.cos(a)*r,y=.16+Math.random()*.34,z=Math.sin(a)*r*.7;const bit=addMesh(hairGroup,new THREE.SphereGeometry(.075+Math.random()*.035,8,7),hairMat,[x,y,z],[1,.78,1]);bit.userData.shaved=false;hairBits.push(bit);}
+ for(let i=0;i<132;i++){const a=i*2.399963229728653,r=.07+Math.sqrt((i+.5)/132)*.53,x=Math.cos(a)*r,z=Math.sin(a)*r*.72,y=.13+Math.sqrt(Math.max(0,1-(r/.68)**2))*.25+(Math.random()-.5)*.025;const bit=addMesh(hairGroup,new THREE.SphereGeometry(.078+Math.random()*.018,9,8),hairMat,[x,y,z],[1,.82,1]);bit.userData.shaved=false;hairBits.push(bit);}
  // barber cape and articulated arms
  addMesh(customer,new THREE.ConeGeometry(.95,.9,32,1,true),makeMat(0x171719),[0,1.72,.03],[1,.8,1]);
  for(const side of [-1,1]){const arm=new THREE.Group();arm.position.set(side*.62,2.08,.08);customer.add(arm);const upper=addMesh(arm,new THREE.CapsuleGeometry(.105,.46,4,8),skin,[side*.08,-.23,.02]);upper.rotation.z=side*.24;addMesh(arm,new THREE.SphereGeometry(.13,12,10),skin,[side*.16,-.52,.06]);armGroups.push(arm);}
