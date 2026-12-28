@@ -102,8 +102,7 @@ function weightedPick(items,weightOf=x=>Number(x.weight)||1){
  for(const item of valid){roll-=Number(weightOf(item));if(roll<=0)return item;}return valid[valid.length-1];
 }
 function randomizeCustomer(){
- const remoteNames=remoteCharacters.filter(c=>c.character_role==='customer'&&c.active!==false);
- const picked=remoteNames.length?remoteNames[Math.floor(Math.random()*remoteNames.length)]:null;
+ const remoteNames=remoteCharacters.filter(c=>c.character_role==='customer'&&c.active!==false);let available=remoteNames.filter(c=>c.id!==lastCharacterId);if(!available.length)available=remoteNames;const picked=available.length?available[Math.floor(Math.random()*available.length)]:null;lastCharacterId=picked?.id||null;
  const looks=[
   {hair:0x201713,shirt:0x263c40,skin:0xb97852,dialogue:'«داداش فقط یه کوچولو مرتب کن!»'},
   {hair:0x30251d,shirt:0x35402d,skin:0xd09a70,dialogue:'«استاد عجله دارم، ولی تمیز دربیاریا!»'},
@@ -111,11 +110,11 @@ function randomizeCustomer(){
   {hair:0x4b3021,shirt:0x3b2525,skin:0xc58c68,dialogue:'«من خودم دقیق می‌دونم چی می‌خوام… فکر کنم!»'}
  ];
  const look=looks[Math.floor(Math.random()*looks.length)];
- if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>(!d.character_id||d.character_id===picked.id)&&d.active!==false);const chosen=weightedPick(linesFor,d=>d.weight);if(chosen)say(chosen.line_text);else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
+ if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>(!d.character_id||d.character_id===picked.id)&&d.active!==false);const chosen=weightedPick(linesFor,d=>d.weight);if(chosen){say(chosen.line_text);playVoice(chosen.audio_path);}else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
  currentCharacterId=picked?.id||null;const visual=picked?.visual_key||'';
- const palette={bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
+ const palette={standard:{hair:0x201713,shirt:0x263c40,skin:0xb97852},bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
- if(hairGroup)hairBits.forEach(m=>m.material.color.setHex(chosenLook.hair));if(hairCap)hairCap.material.color.setHex(chosenLook.skin);if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:1);customer.position.y=visual==='kid'?.02:0;}
+ if(hairGroup)hairBits.forEach(m=>m.material.color.setHex(chosenLook.hair));if(hairCap)hairCap.material.color.setHex(chosenLook.skin);if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:visual==='bandari'?1.06:visual==='rushed'?.97:1);customer.position.y=visual==='kid'?.02:0;customer.rotation.x=visual==='rushed'?.035:0;}
  if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(chosenLook.shirt);armGroups.forEach(a=>a.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(chosenLook.skin)}));
  if(head?.children[0]?.material?.color)head.children[0].material.color.setHex(chosenLook.skin);
  if(!picked)say(look.dialogue);
@@ -124,11 +123,12 @@ function updateHud(){ $('timer').textContent=fa(game.time);$('score').textConten
 function say(s){$('dialogue').textContent=s;}
 function initAudio(){if(!game.sound)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioContext)audioContext=new Ctx();if(audioContext.state==='suspended')audioContext.resume();}catch(e){}}
 function playTrimSound(){if(!game.sound)return;initAudio();if(!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sawtooth';o.frequency.value=105+Math.random()*35;g.gain.setValueAtTime(.0001,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.018,audioContext.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.075);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.08);}catch(e){}}
+function playVoice(path){if(!game.sound||!path)return;const audio=new Audio(path);audio.volume=.72;audio.play().catch(()=>{});}
 async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteLoadFailed||!remoteContentReady){say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');$('intro').hidden=false;$('result').hidden=true;return;}if(remoteSettings.enabled===false){say('بازی فعلاً توسط مدیریت غیرفعال شده است.');$('intro').hidden=false;$('result').hidden=true;return;}const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
-let loopId=null,eventCooldowns={};
+let loopId=null,eventCooldowns={},lastCharacterId=null;
 function chooseEvent(){
  const now=Date.now();
- const eligible=(remoteEvents.length?remoteEvents:events).filter(ev=>{const meta=ev.metadata||{};const minTime=Number(meta.min_elapsed_seconds||0);const maxTime=Number(meta.max_elapsed_seconds||9999);const only=Array.isArray(meta.character_slugs)?meta.character_slugs:[];return ev.active!==false&&game.elapsed>=minTime&&game.elapsed<=maxTime&&(!only.length||only.includes(remoteCharacters.find(c=>c.id===currentCharacterId)?.slug))&&now-(eventCooldowns[ev.slug||ev.t]||0)>=Number(ev.cooldown_seconds??ev.cooldown??12)*1000;});
+ const eligible=(remoteEvents.length?remoteEvents:events).filter(ev=>{const meta=ev.metadata||{};const minTime=Number(meta.min_elapsed_seconds||0);const maxTime=Number(meta.max_elapsed_seconds||9999);const only=Array.isArray(meta.character_slugs)?meta.character_slugs:[];const slug=remoteCharacters.find(c=>c.id===currentCharacterId)?.slug;const charOK=!only.length||only.includes(slug);const windowOK=game.elapsed>=minTime&&game.elapsed<=maxTime;const cooled=now-(eventCooldowns[ev.slug||ev.t]||0)>=Number(ev.cooldown_seconds??ev.cooldown??12)*1000;const rarity=String(ev.rarity||'common').toLowerCase();const rarityChance=rarity==='legendary'?.08:rarity==='rare'?.22:rarity==='uncommon'?.55:1;return ev.active!==false&&charOK&&windowOK&&cooled&&Math.random()<rarityChance;});
  if(!eligible.length)return null;
  const ev=weightedPick(eligible,x=>x.probability??1);
  if(!ev)return null;
@@ -147,12 +147,12 @@ function gameLoop(){
    if(ev){say(ev.t);if(/head[_-]?move|sneeze|complaint/.test(String(ev.slug||''))){eventMotionType='shake';eventMotionUntil=Date.now()+1050;}else if(/phone|mom[_-]?call|door_call|second-customer/.test(String(ev.slug||''))){eventMotionType='turn';eventMotionUntil=Date.now()+1250;}else if(/dance/.test(String(ev.slug||''))){eventMotionType='dance';eventMotionUntil=Date.now()+1800;}game.mood=Math.max(0,Math.min(100,game.mood+Number(ev.m||0)));game.score=Math.max(0,game.score+Number(ev.score||0));eventShown=true;}
    game.lastEvent=Date.now();
   }
-  if(!eventShown&&Math.random()<.13){const pool=remoteDialogues.filter(d=>d.active!==false&&(!d.character_id||d.character_id===currentCharacterId));const next=weightedPick(pool,d=>d.weight);if(next)say(next.line_text);else if(lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);}
+  if(!eventShown&&Math.random()<.13){const pool=remoteDialogues.filter(d=>d.active!==false&&(!d.character_id||d.character_id===currentCharacterId));const next=weightedPick(pool,d=>d.weight);if(next){say(next.line_text);playVoice(next.audio_path);}else if(lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);}
   updateHud();if(game.time<=0)finish();
  },1000);
 }
-function finish(){game.running=false;clearInterval(loopId);clipper.visible=false;$('pauseBtn').disabled=true;const clean=game.trim;let title='استاد، مشتری زنده موند!';let msg='یه اصلاح معمولی بود… البته مشتری نظر دیگه‌ای داره.';if(clean>38&&game.mood<55){title='استاد، ترکوندی!';msg='مشتری هم راضیه؛ این یکی رو باید قاب کرد.';}else if(game.mood>78){title='داداش، آروم‌تر! 😅';msg='مشتری از صندلی بلند شد، ولی حداقل خاطره ساختی.';}else if(clean<15){title='هنوز شروع نکرده بودی؟';msg='مشتری اومد با مو رفت، با مو هم برگشت!';}
-$('resultTitle').textContent=title;$('resultText').textContent=msg;$('finalScore').textContent=fa(game.score);$('finalMood').textContent=fa(game.mood)+'٪';$('finalTime').textContent=fa(game.elapsed);$('result').hidden=false;$('touchHint').textContent='';}
+function finish(){game.running=false;clearInterval(loopId);clipper.visible=false;$('pauseBtn').disabled=true;const clean=game.trim;const total=hairBits.length;const completion=Math.round(clean/Math.max(1,total)*100);let title='استاد، مشتری زنده موند!';let msg='یه اصلاح معمولی بود… البته مشتری نظر دیگه‌ای داره.';if(completion>65&&game.mood<55){title='استاد، ترکوندی!';msg='مشتری هم راضیه؛ این یکی رو باید قاب کرد.';}else if(game.mood>78){title='داداش، آروم‌تر! 😅';msg='مشتری از صندلی بلند شد، ولی حداقل خاطره ساختی.';}else if(completion<12){title='هنوز شروع نکرده بودی؟';msg='مشتری اومد با مو رفت، با مو هم برگشت!';}
+$('resultTitle').textContent=title;$('resultText').textContent=msg;$('finalScore').textContent=fa(game.score);$('resultText').textContent=msg+' درصد کوتاهی: '+fa(completion)+'٪';$('finalMood').textContent=fa(game.mood)+'٪';$('finalTime').textContent=fa(game.elapsed);$('result').hidden=false;$('touchHint').textContent='';}
 const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster(),trimPlane=new THREE.Plane(new THREE.Vector3(0,0,1),-1.12),trimPoint=new THREE.Vector3();
 function trimAt(e){
  if(!game.running||game.paused||!renderer)return;
