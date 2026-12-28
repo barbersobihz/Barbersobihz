@@ -6,6 +6,7 @@ const sceneEl=$('scene');
 let renderer,scene,camera,clock,customer,clipper,hairBits=[],hairGroup,head,game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0};
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
+let remoteContentReady=false;
 async function loadRemoteGameContent(){
  try{
   const headers={apikey:GAME_KEY};
@@ -20,8 +21,7 @@ async function loadRemoteGameContent(){
   remoteCharacters=await c.json();remoteDialogues=await d.json();remoteEvents=await e.json();
   const cfg=remoteSettings.config||{};
   if(Number(cfg.round_seconds)>0)game.time=Number(cfg.round_seconds);
-  if(Array.isArray(remoteDialogues)&&remoteDialogues.length)lines.splice(0,lines.length,...remoteDialogues.map(x=>x.line_text));
-  if(Array.isArray(remoteEvents)&&remoteEvents.length)events.splice(0,events.length,...remoteEvents.map(x=>({t:x.message,m:Number(x.mood_delta)||0,probability:Number(x.probability)||5,cooldown:Number(x.cooldown_seconds)||12,score:Number(x.score_delta)||0,slug:x.slug})));
+  remoteContentReady=true;
  }catch(err){console.warn('Using local game content:',err.message)}
 }
 const lines=[
@@ -93,8 +93,13 @@ function init3D(){
  clock=new THREE.Clock();$('scene').querySelector('.loading').style.display='none';animate();
 }
 function animate(){requestAnimationFrame(animate);if(!renderer)return;const t=clock.getElapsedTime();if(customer){head.rotation.y=game.running&&!game.paused?Math.sin(t*1.4)*.07:Math.sin(t*.6)*.025;head.rotation.z=game.running&&!game.paused?Math.sin(t*2.2)*.018:0;customer.position.y=game.running&&!game.paused?Math.sin(t*2)*.018:0;}if(clipper?.visible){clipper.position.lerp(new THREE.Vector3(game.clipX,game.clipY,1.1),.28);clipper.rotation.z=-.5+Math.sin(t*24)*.06;}renderer.render(scene,camera);}
+function weightedPick(items,weightOf=x=>Number(x.weight)||1){
+ const valid=items.filter(x=>Number(weightOf(x))>0);if(!valid.length)return null;
+ const total=valid.reduce((n,x)=>n+Number(weightOf(x)),0);let roll=Math.random()*total;
+ for(const item of valid){roll-=Number(weightOf(item));if(roll<=0)return item;}return valid[valid.length-1];
+}
 function randomizeCustomer(){
- const remoteNames=remoteCharacters.filter(c=>c.character_role==='customer');
+ const remoteNames=remoteCharacters.filter(c=>c.character_role==='customer'&&c.active!==false);
  const picked=remoteNames.length?remoteNames[Math.floor(Math.random()*remoteNames.length)]:null;
  const looks=[
   {hair:0x201713,shirt:0x263c40,skin:0xb97852,dialogue:'«داداش فقط یه کوچولو مرتب کن!»'},
@@ -103,10 +108,13 @@ function randomizeCustomer(){
   {hair:0x4b3021,shirt:0x3b2525,skin:0xc58c68,dialogue:'«من خودم دقیق می‌دونم چی می‌خوام… فکر کنم!»'}
  ];
  const look=looks[Math.floor(Math.random()*looks.length)];
- if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>d.character_id===picked.id);if(linesFor.length)say(linesFor[Math.floor(Math.random()*linesFor.length)].line_text);else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
- if(hairGroup)hairGroup.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(look.hair)});
- if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(look.shirt);
- if(head?.children[0]?.material?.color)head.children[0].material.color.setHex(look.skin);
+ if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>d.character_id===picked.id&&d.active!==false);const chosen=weightedPick(linesFor,d=>d.weight);if(chosen)say(chosen.line_text);else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
+ const visual=picked?.visual_key||'';
+ const palette={bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
+ const chosenLook=palette[visual]||look;
+ if(hairGroup)hairGroup.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(chosenLook.hair)});
+ if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(chosenLook.shirt);
+ if(head?.children[0]?.material?.color)head.children[0].material.color.setHex(chosenLook.skin);
  if(!picked)say(look.dialogue);
 }
 function updateHud(){ $('timer').textContent=fa(game.time);$('score').textContent=fa(game.score);$('moodValue').textContent=fa(game.mood)+'٪';$('moodBar').style.width=game.mood+'%';}
@@ -115,11 +123,12 @@ function start(){const cfg=remoteSettings.config||{};game={...game,running:true,
 let loopId=null,eventCooldowns={};
 function chooseEvent(){
  const now=Date.now();
- const eligible=events.filter(ev=>now-(eventCooldowns[ev.slug]||0)>=Number(ev.cooldown||12)*1000);
+ const eligible=(remoteEvents.length?remoteEvents:events).filter(ev=>ev.active!==false&&now-(eventCooldowns[ev.slug||ev.t]||0)>=Number(ev.cooldown_seconds??ev.cooldown??12)*1000);
  if(!eligible.length)return null;
- const ev=eligible[Math.floor(Math.random()*eligible.length)];
- if(Math.random()*100>Number(ev.probability??100))return null;
- eventCooldowns[ev.slug||ev.t]=now;return ev;
+ const ev=weightedPick(eligible,x=>x.probability??1);
+ if(!ev)return null;
+ eventCooldowns[ev.slug||ev.t]=now;
+ return {t:ev.message||ev.t||ev.title,m:Number(ev.mood_delta??ev.m)||0,score:Number(ev.score_delta??ev.score)||0,slug:ev.slug||ev.t};
 }
 function gameLoop(){
  if(loopId)clearInterval(loopId);eventCooldowns={};
@@ -133,7 +142,7 @@ function gameLoop(){
    if(ev){say(ev.t);game.mood=Math.max(0,Math.min(100,game.mood+Number(ev.m||0)));game.score=Math.max(0,game.score+Number(ev.score||0));eventShown=true;}
    game.lastEvent=Date.now();
   }
-  if(!eventShown&&Math.random()<.13&&lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);
+  if(!eventShown&&Math.random()<.13){const pool=remoteDialogues.filter(d=>d.active!==false);const next=weightedPick(pool,d=>d.weight);if(next)say(next.line_text);else if(lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);}
   updateHud();if(game.time<=0)finish();
  },1000);
 }
