@@ -50,12 +50,18 @@ const events=[
 function makeMat(color,rough=.72){return new THREE.MeshStandardMaterial({color,roughness:rough});}
 function createStubbleMap(hex){const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const ctx=canvas.getContext('2d');const base='#'+hex.toString(16).padStart(6,'0');ctx.fillStyle=base;ctx.fillRect(0,0,256,256);const tone=ctx.createLinearGradient(0,0,0,256);tone.addColorStop(0,'rgba(255,224,190,.10)');tone.addColorStop(.48,'rgba(120,66,48,.025)');tone.addColorStop(1,'rgba(58,35,29,.16)');ctx.fillStyle=tone;ctx.fillRect(0,0,256,256);for(let i=0;i<1050;i++){const x=Math.random()*256,y=Math.random()*256,r=.25+Math.random()*.55;ctx.fillStyle=Math.random()>.52?'rgba(75,43,33,.10)':'rgba(255,224,190,.12)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.userData.canvas=canvas;map.userData.context=ctx;map.userData.baseColor=base;map.userData.basePixels=ctx.getImageData(0,0,256,256);return map;}
 function addStubblePatch(bit){
- const map=hairCap?.material?.map,ctx=map?.userData?.context;if(!ctx)return;
- const phi=Math.atan2(bit.position.z,-bit.position.x),u=((phi/(Math.PI*2))%1+1)%1;
- const theta=Math.acos(Math.max(-1,Math.min(1,(bit.position.y-.1)/.68)));
+ const map=hairCap?.material?.map,ctx=map?.userData?.context;if(!ctx||bit.userData.stubbleApplied)return;
+ // Convert the tuft center back into the scalp cap's unrotated, normalized sphere space.
+ const dx=bit.position.x/.93,dy=(bit.position.y-.1)/.78,dz=(bit.position.z+.02)/.9;
+ const ca=Math.cos(.1),sa=Math.sin(.1);
+ const localY=ca*dy-sa*dz,localZ=sa*dy+ca*dz;
+ const radial=Math.max(.0001,Math.hypot(dx,localY,localZ));
+ const phi=Math.atan2(localZ,-dx),u=((phi/(Math.PI*2))%1+1)%1;
+ const theta=Math.acos(Math.max(-1,Math.min(1,localY/radial)));
  const x=u*256,y=Math.max(0,Math.min(255,theta/Math.PI*256));
- for(let i=0;i<20;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*5.2;ctx.fillStyle=i%3?'rgba(42,27,22,.34)':'rgba(255,225,195,.22)';ctx.beginPath();ctx.arc((x+Math.cos(a)*r+256)%256,y+Math.sin(a)*r,.55+Math.random()*.65,0,Math.PI*2);ctx.fill();}
- map.needsUpdate=true;
+ const density=bit.userData.lastCutRatio<=.12?30:20;
+ for(let i=0;i<density;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*(density===30?6.1:5.2);ctx.fillStyle=i%3?'rgba(42,27,22,.34)':'rgba(255,225,195,.22)';ctx.beginPath();ctx.arc((x+Math.cos(a)*r+256)%256,y+Math.sin(a)*r,.55+Math.random()*.65,0,Math.PI*2);ctx.fill();}
+ bit.userData.stubbleApplied=true;map.needsUpdate=true;
 }
 function resetStubble(){const map=hairCap?.material?.map,ctx=map?.userData?.context,pixels=map?.userData?.basePixels;if(!ctx||!pixels)return;ctx.putImageData(pixels,0,0);map.needsUpdate=true;}
 function addMesh(parent,geo,mat,pos,scale){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);if(scale)m.scale.set(...scale);parent.add(m);return m;}
