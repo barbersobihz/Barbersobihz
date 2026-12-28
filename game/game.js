@@ -143,7 +143,38 @@ function say(s){$('dialogue').textContent=s;}
 function initAudio(){if(!game.sound)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioContext)audioContext=new Ctx();if(audioContext.state==='suspended')audioContext.resume();}catch(e){}}
 function playTrimSound(){if(!game.sound)return;initAudio();if(!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sawtooth';o.frequency.value=105+Math.random()*35;g.gain.setValueAtTime(.0001,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.018,audioContext.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.075);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.08);}catch(e){}}
 function playVoice(path){if(!game.sound||!path)return;const audio=new Audio(path);audio.volume=.72;audio.play().catch(()=>{});}
-async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteLoadFailed||!remoteContentReady){say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');$('intro').hidden=false;$('result').hidden=true;return;}if(remoteSettings.enabled===false){say('بازی فعلاً توسط مدیریت غیرفعال شده است.');$('intro').hidden=false;$('result').hidden=true;return;}const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};resetStubble();hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;delete b.userData.cutTarget;delete b.userData.cutStartedAt;delete b.userData.cutFrom;delete b.userData.cutTargetScale;if(b.userData.baseScale)b.scale.copy(b.userData.baseScale);});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=false;lastStrokePoint=null;gameLoop();updateHud();}
+let startPending=false;
+async function start(){
+ if(startPending||game.running)return;
+ startPending=true;
+ $('startBtn').disabled=true;$('againBtn').disabled=true;
+ try{
+  remoteLoadPromise=loadRemoteGameContent();
+  await remoteLoadPromise;
+  if(remoteLoadFailed||!remoteContentReady){
+   say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');
+   $('intro').hidden=false;$('result').hidden=true;return;
+  }
+  if(remoteSettings.enabled===false){
+   say('بازی فعلاً توسط مدیریت غیرفعال شده است.');
+   $('intro').hidden=false;$('result').hidden=true;return;
+  }
+  const cfg=remoteSettings.config||{};
+  game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
+  resetStubble();
+  hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;delete b.userData.cutTarget;delete b.userData.cutStartedAt;delete b.userData.cutFrom;delete b.userData.cutTargetScale;if(b.userData.baseScale)b.scale.copy(b.userData.baseScale);});
+  randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;
+  $('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';
+  $('touchHint').textContent='ماشین اصلاح رو روی موها بکش';
+  clipper.visible=false;lastStrokePoint=null;gameLoop();updateHud();
+ }catch(err){
+  console.error('Game start failed:',err);
+  say('شروع بازی انجام نشد؛ دوباره تلاش کن.');
+  $('intro').hidden=false;$('result').hidden=true;
+ }finally{
+  startPending=false;$('startBtn').disabled=false;$('againBtn').disabled=false;
+ }
+}
 let loopId=null,eventCooldowns={},lastCharacterId=null,recentDialogueIds=[],lastStrokePoint=null;
 function pickDialogue(pool){const usable=pool.filter(d=>d.active!==false);if(!usable.length)return null;let fresh=usable.filter(d=>!recentDialogueIds.includes(d.id));if(!fresh.length){recentDialogueIds=[];fresh=usable;}const chosen=weightedPick(fresh,d=>d.weight);if(chosen){recentDialogueIds.push(chosen.id);if(recentDialogueIds.length>Math.min(6,usable.length))recentDialogueIds.shift();}return chosen;}
 function chooseEvent(){
