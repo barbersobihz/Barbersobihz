@@ -20,3 +20,15 @@ button:disabled{cursor:not-allowed;filter:saturate(.55)}
 .public-leaderboard li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#ffffff08;color:#e9dfce;font-size:11px}
 .public-leaderboard li b{color:#e8c77d;white-space:nowrap}
 .public-leaderboard p{margin:9px 0 0;color:#9f9586;font-size:10px;line-height:1.7}
+
+.tool-panel{margin-top:10px;padding:12px;border:1px solid #d8b46a35;border-radius:14px;background:#09090955}
+.tool-heading,.lever-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tool-heading b{font-size:12px;color:#f2d99e}.tool-heading small,.lever-row small{font-size:10px;color:#9f9586}
+.guard-row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:10px 0}
+.guard-btn,.lever-btn{min-height:36px;border:1px solid #ffffff24;border-radius:9px;background:#ffffff09;color:#eee3d0;font:700 12px Vazirmatn,Tahoma;cursor:pointer}
+.guard-btn.active{border-color:#e4c17b;background:#d8b46a25;color:#ffe2a4;box-shadow:inset 0 0 0 1px #d8b46a55}
+.lever-row{padding-top:9px;border-top:1px solid #ffffff14}
+.lever-row>span{font-size:11px;color:#c8bda9}
+.lever-btn{padding:6px 13px;color:#f2d99e}
+.guard-btn:focus-visible,.lever-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(max-width:460px){.guard-row{gap:4px}.guard-btn{min-height:34px;font-size:11px}.tool-panel{padding:9px}}
