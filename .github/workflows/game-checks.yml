@@ -73,6 +73,7 @@ jobs:
           assert.match(game, /bit\.userData\.cutting=false/, 'Progressive trimming must release a tuft after each pass');
           assert.match(game, /currentCharacterSlug=picked\?\.slug/, 'Selected customer slug cache missing');
           assert.match(game, /const currentSlug=currentCharacterSlug/, 'Event filtering must use cached customer slug');
+          assert.match(game, /توازن پنج ناحیه:/, 'Result summary must describe five-zone balance');
           assert.match(admin, /followGateEnabled/, 'Instagram follow gate admin setting missing');
           assert.match(admin, /پس از اتصال رسمی متا/, 'Follow verification must not be presented as active before official Meta integration');
 
