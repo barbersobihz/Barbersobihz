@@ -130,7 +130,7 @@ let loopId=null,eventCooldowns={},lastCharacterId=null,recentDialogueIds=[];
 function pickDialogue(pool){const usable=pool.filter(d=>d.active!==false);if(!usable.length)return null;let fresh=usable.filter(d=>!recentDialogueIds.includes(d.id));if(!fresh.length){recentDialogueIds=[];fresh=usable;}const chosen=weightedPick(fresh,d=>d.weight);if(chosen){recentDialogueIds.push(chosen.id);if(recentDialogueIds.length>Math.min(6,usable.length))recentDialogueIds.shift();}return chosen;}
 function chooseEvent(){
  const now=Date.now(),source=remoteEvents.length?remoteEvents:events;
- const canonical=s=>({'head-move':'head_move','mom-call':'mom_call','mirror-demand':'mirror_now','phone-ring':'phone_call'}[s]||s);
+ const canonical=s=>({'head-move':'head_move','mom-call':'mom_call','mirror-demand':'mirror_now','phone-ring':'phone_call','viral-selfie':'selfie','photo-pose':'selfie','style_photo':'selfie','late_friend':'second-customer','door_call':'second-customer','scissors_drop':'scissors_drop'}[s]||s);
  const unique=new Map();
  for(const ev of source.filter(x=>x.active!==false)){const key=canonical(ev.slug||ev.t||ev.title);const prior=unique.get(key);if(!prior||(ev.slug===key&&prior.slug!==key))unique.set(key,ev);}
  const currentSlug=remoteCharacters.find(c=>c.id===currentCharacterId)?.slug;
