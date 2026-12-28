@@ -6,7 +6,7 @@ const sceneEl=$('scene');
 let renderer,scene,camera,clock,customer,clipper,hairBits=[],hairGroup,head,game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0};
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
-let remoteContentReady=false;
+let remoteContentReady=false,remoteLoadPromise=Promise.resolve();
 async function loadRemoteGameContent(){
  try{
   const headers={apikey:GAME_KEY};
@@ -119,7 +119,7 @@ function randomizeCustomer(){
 }
 function updateHud(){ $('timer').textContent=fa(game.time);$('score').textContent=fa(game.score);$('moodValue').textContent=fa(game.mood)+'٪';$('moodBar').style.width=game.mood+'%';}
 function say(s){$('dialogue').textContent=s;}
-function start(){const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
+async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteContentReady&&remoteSettings.enabled===false){say('بازی فعلاً توسط مدیریت غیرفعال شده است.');$('intro').hidden=false;$('result').hidden=true;return;}const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
 let loopId=null,eventCooldowns={};
 function chooseEvent(){
  const now=Date.now();
@@ -135,9 +135,9 @@ function gameLoop(){
  loopId=setInterval(()=>{
   if(!game.running||game.paused)return;
   game.time--;game.elapsed++;
-  if(game.time%5===0&&game.mood<100)game.mood=Math.min(100,game.mood+2);
+  const difficulty=(remoteSettings.config||{}).difficulty||'normal';const moodRate={easy:1,normal:2,hard:3,chaos:4}[difficulty]||2;if(game.time%5===0&&game.mood<100)game.mood=Math.min(100,game.mood+moodRate);
   let eventShown=false;
-  if(Date.now()-game.lastEvent>5000+Math.random()*4000){
+  const eventGap={easy:9000,normal:7000,hard:5500,chaos:4000}[difficulty]||7000;if(Date.now()-game.lastEvent>eventGap+Math.random()*3500){
    const ev=chooseEvent();
    if(ev){say(ev.t);game.mood=Math.max(0,Math.min(100,game.mood+Number(ev.m||0)));game.score=Math.max(0,game.score+Number(ev.score||0));eventShown=true;}
    game.lastEvent=Date.now();
@@ -171,7 +171,7 @@ function trimAt(e){
  }
 }
 rendererReady();
-function rendererReady(){const boot=()=>{try{init3D();loadRemoteGameContent();}catch(err){console.error(err);const load=sceneEl.querySelector('.loading');if(load){load.style.display='grid';load.textContent='سه‌بعدی‌ساز بارگذاری نشد؛ اتصال اینترنت را بررسی کن.';}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();}
+function rendererReady(){const boot=()=>{try{init3D();remoteLoadPromise=loadRemoteGameContent();}catch(err){console.error(err);const load=sceneEl.querySelector('.loading');if(load){load.style.display='grid';load.textContent='سه‌بعدی‌ساز بارگذاری نشد؛ اتصال اینترنت را بررسی کن.';}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();}
 $('startBtn').addEventListener('click',()=>{start();});
 $('againBtn').addEventListener('click',()=>{start();});
 $('pauseBtn').addEventListener('click',()=>{if(!game.running)return;game.paused=!game.paused;$('pauseBtn').textContent=game.paused?'▶ ادامه':'Ⅱ مکث';say(game.paused?'یه نفس بگیر استاد…':'خب، بزن بریم!');});
