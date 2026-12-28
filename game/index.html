@@ -44,6 +44,21 @@
       <div class="instruction">✦ موها رو کوتاه کن، ولی حواست به مشتری باشه!</div>
       <button id="soundBtn" class="ghost-btn" aria-pressed="false">♫ صدا خاموش</button>
     </div>
+    <div class="tool-panel" aria-label="تنظیمات آزمایشی ماشین اصلاح">
+      <div class="tool-heading"><b>تنظیم ماشین اصلاح</b><small>شبیه‌سازی اولیه طول برش</small></div>
+      <div class="guard-row" role="group" aria-label="انتخاب گارد">
+        <button type="button" class="guard-btn active" data-guard="0" aria-pressed="true">۰</button>
+        <button type="button" class="guard-btn" data-guard="0.5" aria-pressed="false">۰٫۵</button>
+        <button type="button" class="guard-btn" data-guard="1" aria-pressed="false">۱</button>
+        <button type="button" class="guard-btn" data-guard="1.5" aria-pressed="false">۱٫۵</button>
+        <button type="button" class="guard-btn" data-guard="2" aria-pressed="false">۲</button>
+        <button type="button" class="guard-btn" data-guard="3" aria-pressed="false">۳</button>
+        <button type="button" class="guard-btn" data-guard="4" aria-pressed="false">۴</button>
+        <button type="button" class="guard-btn" data-guard="6" aria-pressed="false">۶</button>
+        <button type="button" class="guard-btn" data-guard="8" aria-pressed="false">۸</button>
+      </div>
+      <div class="lever-row"><span>اهرم ماشین</span><button id="leverBtn" type="button" class="lever-btn" aria-pressed="false">بسته · صفر</button><small id="toolReadout">گارد صفر · اهرم بسته</small></div>
+    </div>
   </section>
   <section class="result" id="result" hidden>
     <div class="result-kicker">SOBI BARBER • نتیجه کار</div>
