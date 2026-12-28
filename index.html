@@ -598,6 +598,22 @@ input,textarea,select{min-width:0;max-width:100%}
 }
 #loyaltyExtra .sobi-card-front.sobi-card-front .sobi-card-front-qrnote{display:none!important}
 </style>
+
+<style id="sobi-card-qr-hard-position">
+/* Pin the member QR over the lower-right printed QR frame on the FRONT card face. */
+#loyaltyExtra .sobi-card-front{position:relative!important}
+#loyaltyExtra #cardQr{
+ position:absolute!important;right:9.2%!important;left:auto!important;top:61.5%!important;bottom:auto!important;
+ width:17%!important;height:auto!important;min-width:0!important;min-height:0!important;
+ aspect-ratio:1/1!important;box-sizing:border-box!important;padding:2px!important;
+ border:2px solid #e9c879!important;border-radius:7px!important;background:#fff!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;z-index:30!important
+}
+#loyaltyExtra #cardQr canvas,#loyaltyExtra #cardQr img{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important
+}
+#loyaltyExtra .sobi-card-front-qrnote{display:none!important}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div><div class="sobi-sound-control" id="sobiSoundControl"><button type="button" class="ghost" id="sobiSoundToggle" aria-pressed="true" title="روشن یا خاموش کردن صدا">🔊 صدا روشن</button><label for="sobiSoundVolume">ولوم</label><input id="sobiSoundVolume" type="range" min="0" max="100" value="35" aria-label="شدت صدا"></div></header>
@@ -860,7 +876,7 @@ init();
  window.shareReferral=function(){const u=user();if(!u)return;const msg='به باشگاه مشتریان SOBI BARBER بپیوند! کد معرف من: '+u.referralCode; if(navigator.share)navigator.share({title:'SOBI BARBER',text:msg}).catch(()=>{});else window.copyReferralCode()};
  function expiry(u){return u.cardExpiry||''}
  function renderExtra(){const u=user();if(!u)return;if(data.avatarItemPrices)catalog.forEach(x=>{const v=Number(data.avatarItemPrices[x.id]);if(Number.isInteger(v)&&v>=0)x.cost=v});u.referrals=u.referrals||[];u.owned=u.owned||[];u.avatar=u.avatar||{hair:'classic',clothes:'basic',accessory:'none'};
-  $('cardHolder').textContent=u.first||'دارنده کارت';const officialSeal=$('sobiCardOfficialSeal');if(officialSeal)officialSeal.hidden=!u.loyaltyApproved;$('cardMemberCode').textContent=u.id;$('cardExpiry').textContent=expiry(u);const qrBox=$('cardQr');qrBox.innerHTML='';qrBox.style.cssText='min-height:140px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:10px';const qrPayload='SOBI-BARBER:'+u.id;try{if(!window.QRCode)throw new Error('QR library unavailable');new QRCode(qrBox,{text:qrPayload,width:128,height:128,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L})}catch(qrError){const qrImg=document.createElement('img');qrImg.alt='QR کد عضویت '+u.id;qrImg.width=128;qrImg.height=128;qrImg.style.cssText='display:block;width:128px;height:128px;object-fit:contain;background:#fff';qrImg.onerror=()=>{qrImg.onerror=null;qrImg.src='https://quickchart.io/qr?text='+encodeURIComponent(qrPayload)+'&size=180&margin=2'};qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&data='+encodeURIComponent(qrPayload);qrBox.appendChild(qrImg);}
+  $('cardHolder').textContent=u.first||'دارنده کارت';const officialSeal=$('sobiCardOfficialSeal');if(officialSeal)officialSeal.hidden=!u.loyaltyApproved;$('cardMemberCode').textContent=u.id;$('cardExpiry').textContent=expiry(u);const qrBox=$('cardQr');qrBox.innerHTML='';qrBox.style.cssText='position:absolute!important;right:9.2%!important;left:auto!important;top:61.5%!important;bottom:auto!important;width:17%!important;height:auto!important;min-width:0!important;min-height:0!important;aspect-ratio:1/1!important;box-sizing:border-box!important;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #e9c879;border-radius:7px;padding:2px;overflow:hidden;z-index:30';const qrPayload='SOBI-BARBER:'+u.id;try{if(!window.QRCode)throw new Error('QR library unavailable');new QRCode(qrBox,{text:qrPayload,width:128,height:128,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L})}catch(qrError){const qrImg=document.createElement('img');qrImg.alt='QR کد عضویت '+u.id;qrImg.width=128;qrImg.height=128;qrImg.style.cssText='display:block;width:128px;height:128px;object-fit:contain;background:#fff';qrImg.onerror=()=>{qrImg.onerror=null;qrImg.src='https://quickchart.io/qr?text='+encodeURIComponent(qrPayload)+'&size=180&margin=2'};qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&data='+encodeURIComponent(qrPayload);qrBox.appendChild(qrImg);}
   $('pointMetric').textContent=u.points;$('earnedMetric').textContent=data.history.filter(h=>h.id===u.id&&h.points>0).reduce((a,h)=>a+h.points,0);$('visitMetric').textContent=u.visits||0;$('rewardMetric').textContent=data.history.filter(h=>h.id===u.id&&String(h.text).startsWith('دریافت جایزه')).length;$('refMetric').textContent=u.referrals.length;$('loyaltyMetric').textContent=(u.visits||0)>=15?'VIP':(u.visits||0)>=5?'وفادار':'در حال آشنایی';
   $('myReferralCode').textContent=u.referralCode||'SOBI-XXXX';$('referralSummary').textContent='دعوت‌های ثبت‌شده: '+u.referrals.length+' • پاداش پس از تأیید اولین مراجعه توسط مدیریت';
   const claimed=u.daily===today();$('dailyCheckBtn').disabled=claimed;$('dailyCheckStatus').textContent=claimed?'امروز دریافت شد ✓':'۱۰ امتیاز آماده دریافت';
@@ -2469,7 +2485,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
   const qr=$('cardQr');
   if(qr){
    qr.innerHTML='';const payload='SOBI-BARBER:'+String(u.id||'');
-   qr.style.cssText='background:#fff;padding:4px;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden';
+   qr.style.cssText='position:absolute!important;right:9.2%!important;left:auto!important;top:61.5%!important;bottom:auto!important;width:17%!important;height:auto!important;min-width:0!important;min-height:0!important;aspect-ratio:1/1!important;box-sizing:border-box!important;background:#fff;border:2px solid #e9c879;padding:2px;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:30';
    try{if(!window.QRCode)throw new Error('QR library unavailable');new QRCode(qr,{text:payload,width:220,height:220,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
    catch(e){const img=document.createElement('img');img.alt='QR کد عضویت '+String(u.id||'');img.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=1&data='+encodeURIComponent(payload);qr.appendChild(img)}
   }
