@@ -50,7 +50,8 @@ const events=[
 function makeMat(color,rough=.72){return new THREE.MeshStandardMaterial({color,roughness:rough});}
 function createStubbleMap(hex){const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const ctx=canvas.getContext('2d');const base='#'+hex.toString(16).padStart(6,'0');ctx.fillStyle=base;ctx.fillRect(0,0,256,256);const tone=ctx.createLinearGradient(0,0,0,256);tone.addColorStop(0,'rgba(255,224,190,.10)');tone.addColorStop(.48,'rgba(120,66,48,.025)');tone.addColorStop(1,'rgba(58,35,29,.16)');ctx.fillStyle=tone;ctx.fillRect(0,0,256,256);for(let i=0;i<1050;i++){const x=Math.random()*256,y=Math.random()*256,r=.25+Math.random()*.55;ctx.fillStyle=Math.random()>.52?'rgba(75,43,33,.10)':'rgba(255,224,190,.12)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.userData.canvas=canvas;map.userData.context=ctx;map.userData.baseColor=base;map.userData.basePixels=ctx.getImageData(0,0,256,256);return map;}
 function addStubblePatch(bit){
- const map=hairCap?.material?.map,ctx=map?.userData?.context;if(!ctx||bit.userData.stubbleApplied)return;
+ const map=hairCap?.material?.map,ctx=map?.userData?.context;if(!ctx)return;
+ const ratio=bit.userData.lastCutRatio??.3,previous=bit.userData.stubbleRatio??1;if(ratio>=previous-.08)return;
  // Convert the tuft center back into the scalp cap's unrotated, normalized sphere space.
  const dx=bit.position.x/.93,dy=(bit.position.y-.1)/.78,dz=(bit.position.z+.02)/.9;
  const ca=Math.cos(.1),sa=Math.sin(.1);
@@ -59,9 +60,9 @@ function addStubblePatch(bit){
  const phi=Math.atan2(localZ,-dx),u=((phi/(Math.PI*2))%1+1)%1;
  const theta=Math.acos(Math.max(-1,Math.min(1,localY/radial)));
  const x=u*256,y=Math.max(0,Math.min(255,theta/Math.PI*256));
- const density=bit.userData.lastCutRatio<=.12?30:20;
+ const density=ratio<=.12?34:ratio<=.22?27:18;
  for(let i=0;i<density;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*(density===30?6.1:5.2);ctx.fillStyle=i%3?'rgba(42,27,22,.34)':'rgba(255,225,195,.22)';ctx.beginPath();ctx.arc((x+Math.cos(a)*r+256)%256,y+Math.sin(a)*r,.55+Math.random()*.65,0,Math.PI*2);ctx.fill();}
- bit.userData.stubbleApplied=true;map.needsUpdate=true;
+ bit.userData.stubbleApplied=true;bit.userData.stubbleRatio=ratio;map.needsUpdate=true;
 }
 function resetStubble(){const map=hairCap?.material?.map,ctx=map?.userData?.context,pixels=map?.userData?.basePixels;if(!ctx||!pixels)return;ctx.putImageData(pixels,0,0);map.needsUpdate=true;}
 function addMesh(parent,geo,mat,pos,scale){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);if(scale)m.scale.set(...scale);parent.add(m);return m;}
@@ -224,7 +225,7 @@ async function start(){
   const cfg=remoteSettings.config||{};
   eventMotionType='';eventMotionUntil=0;game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0,crown:0}};
   resetStubble();
-  hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;b.userData.trimmed=false;b.userData.cutting=false;b.userData.stubbleApplied=false;delete b.userData.lastCutRatio;delete b.userData.cutTarget;delete b.userData.cutStartedAt;delete b.userData.cutFrom;delete b.userData.cutTargetScale;if(b.userData.baseScale)b.scale.copy(b.userData.baseScale);});
+  hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;b.userData.trimmed=false;b.userData.cutting=false;b.userData.stubbleApplied=false;delete b.userData.stubbleRatio;delete b.userData.lastCutRatio;delete b.userData.cutTarget;delete b.userData.cutStartedAt;delete b.userData.cutFrom;delete b.userData.cutTargetScale;if(b.userData.baseScale)b.scale.copy(b.userData.baseScale);});
   randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;
   $('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';
   $('touchHint').textContent='ماشین اصلاح رو روی موها بکش';
@@ -357,7 +358,7 @@ function trimAt(e){
     const firstTrim=!bit.userData.trimmed;
     bit.userData.cutting=true;bit.userData.trimmed=true;
     bit.userData.cutFrom=bit.scale.clone();bit.userData.cutTargetScale=targetScale;bit.userData.cutStartedAt=performance.now();bit.userData.cutDuration=190;
-    if(targetScale.y<=bit.userData.baseScale.y*.07){bit.userData.shaved=true;addStubblePatch(bit);}else if(targetScale.y<=bit.userData.baseScale.y*.34){addStubblePatch(bit);}
+    if(targetScale.y<=bit.userData.baseScale.y*.07)bit.userData.shaved=true;if(targetScale.y<=bit.userData.baseScale.y*.42)addStubblePatch(bit);
     spawnClippings(world);
     if(firstTrim){
      game.trim++;game.zones[bit.userData.zone]=(game.zones[bit.userData.zone]||0)+1;
