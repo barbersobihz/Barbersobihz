@@ -163,6 +163,25 @@ function initAudio(){if(!game.sound)return;try{const Ctx=window.AudioContext||wi
 function playTrimSound(){if(!game.sound)return;initAudio();if(!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sawtooth';o.frequency.value=105+Math.random()*35;g.gain.setValueAtTime(.0001,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.018,audioContext.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.075);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.08);}catch(e){}}
 function playVoice(path){if(!game.sound||!path)return;const audio=new Audio(path);audio.volume=.72;audio.play().catch(()=>{});}
 let startPending=false;
+async function loadPublicLeaderboard(){
+ const panel=$('publicLeaderboard'),list=$('leaderboardList'),status=$('leaderboardStatus');
+ if(!panel||remoteSettings.config?.public_leaderboard!==true){if(panel)panel.hidden=true;return;}
+ panel.hidden=false;status.textContent='در حال دریافت جدول…';list.replaceChildren();
+ try{
+  const response=await fetch(GAME_URL+'/rest/v1/sobi_game_scores?select=player_alias,score,elapsed_seconds,created_at&approved=eq.true&order=score.desc,elapsed_seconds.asc,created_at.asc&limit=10',{headers:{apikey:GAME_KEY}});
+  if(!response.ok)throw new Error('leaderboard unavailable');
+  const rows=await response.json();
+  list.replaceChildren();
+  if(!rows.length){status.textContent='هنوز امتیاز تأییدشده‌ای ثبت نشده؛ اولین استاد باش!';return;}
+  rows.forEach((row,index)=>{
+   const li=document.createElement('li'),name=document.createElement('span'),score=document.createElement('b');
+   name.textContent=(index+1)+'. '+String(row.player_alias||'استاد').slice(0,24);
+   score.textContent=fa(Number(row.score)||0)+' امتیاز';
+   li.append(name,score);list.append(li);
+  });
+  status.textContent='فقط امتیازهای تأییدشده مدیریت نمایش داده می‌شوند.';
+ }catch(error){status.textContent='فعلاً دریافت جدول ممکن نیست؛ بعداً دوباره تلاش کن.';console.warn('Leaderboard load failed:',error.message);}
+}
 async function start(){
  if(startPending||game.running)return;
  startPending=true;
@@ -174,6 +193,7 @@ async function start(){
    say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');
    $('intro').hidden=false;$('result').hidden=true;return;
   }
+  await loadPublicLeaderboard();
   if(remoteSettings.enabled===false){
    say('بازی فعلاً توسط مدیریت غیرفعال شده است.');
    $('intro').hidden=false;$('result').hidden=true;return;
