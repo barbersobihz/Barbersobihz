@@ -53,6 +53,40 @@ The admin panel must be authenticated and separate from the public game bundle. 
 
 Do not expose Supabase service-role keys or privileged credentials in browser code. Admin writes must be server-authorized using the existing project's secure auth/RLS approach. Do not add or alter database tables until the current Supabase schema and policies are inspected.
 
+
+## Advanced barber simulator direction (required design target)
+The long-term game must teach recognizable barbering fundamentals while remaining fun. This is a product direction, not a claim that the current prototype already implements it.
+
+### Hair and beard model
+- Represent hair as editable regions with per-region length/density and direction, rather than only a uniform visual cap.
+- Support separate scalp zones: sides, back, crown, fringe, and transitions; beard zones: cheek, sideburn, jaw, chin, moustache, and neckline.
+- Make cut results persistent during a round: repeated passes shorten only contacted regions; missed spots, uneven lengths, harsh lines, and overcutting remain visible.
+- Add strand/tuft detail, hairline edges, temple corners, beard grain, stubble, and skin/hair contrast. Detail must remain performant on mid-range phones.
+- Provide visual inspection angles and close-up mode for hairline, fade transition, beard edge, and neckline.
+
+### Clipper and guard mechanics
+- The clipper is a tool with state, not just a cursor. Its displayed settings must match the actual cutting result.
+- Lever closed is the zero setting; lever open adds approximately 0.5 mm. Show the selected setting clearly on the clipper.
+- Support detachable guards with explicit lengths and labels. The initial teaching set should include common guard sizes, with the exact millimetre conversions documented in-game.
+- A pass changes hair only when blade/guard contact, angle, pressure, movement direction, and selected length allow it. Guard length sets a cutting floor; it must not cut shorter than its physical setting.
+- Teach flick-out motion for fades; straight horizontal passes can create visible weight lines. Allow controlled overlap between lengths.
+- Include clipper-over-comb as a later advanced technique, with comb placement and clipper path as separate inputs.
+- Prevent impossible settings and communicate tool state accessibly; do not silently change the selected guard.
+
+### Fade workflow and learning mode
+- Teach a gradual sequence from the shortest baseline upward through guard/lever combinations, blending each transition.
+- Evaluate guideline placement, transition width, symmetry, bulk removal, and remaining dark spots. A fade score must explain what needs correction, not only give a number.
+- Add guided lessons with short explanations, ghost guides, practice heads, undo/reset, and a step-by-step assessment. Separate training mode from timed comedy rounds.
+- Lessons should explain that guard labels and exact cutting lengths vary by clipper/guard brand; use documented approximate values and let the player choose a machine profile.
+- Provide safe beginner guidance: no skin cuts, no pressure-based reward, and clear warnings that the simulation is educational rather than a substitute for supervised hands-on training.
+
+### Implementation gates
+1. Prototype one head with persistent region-based hair length and a close-up camera before expanding the full character roster.
+2. Implement clipper state (lever + guard) and verify that every setting produces a visibly distinct, physically plausible result.
+3. Implement a single low-to-high fade lesson with measurable transition quality and corrective feedback.
+4. Profile on real iPhone and mid-range Android hardware; reduce strand density or detail adaptively without changing haircut logic.
+5. Only then expand beard detailing, additional techniques, lessons, and customer archetypes.
+
 ## Integration and safety
 - Keep all game CSS/JS namespaced under a dedicated game root.
 - Do not modify existing booking, login, wallet, loyalty-card, audio, or admin flows as part of the isolated prototype.
