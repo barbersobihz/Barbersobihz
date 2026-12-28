@@ -111,9 +111,32 @@ function randomizeCustomer(){
 }
 function updateHud(){ $('timer').textContent=fa(game.time);$('score').textContent=fa(game.score);$('moodValue').textContent=fa(game.mood)+'٪';$('moodBar').style.width=game.mood+'%';}
 function say(s){$('dialogue').textContent=s;}
-function start(){const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();say(lines[0]);updateHud();}
-let loopId=null;
-function gameLoop(){if(loopId)clearInterval(loopId);loopId=setInterval(()=>{if(!game.running||game.paused)return;game.time--;game.elapsed++;if(game.time%5===0&&game.mood<100)game.mood=Math.min(100,game.mood+2);if(Date.now()-game.lastEvent>5000+Math.random()*4000){const ev=events[Math.floor(Math.random()*events.length)];if(Math.random()*100<Number(ev.probability??100)){say(ev.t);game.mood=Math.max(0,Math.min(100,game.mood+ev.m));game.score=Math.max(0,game.score+Number(ev.score||0));game.lastEvent=Date.now();}}if(Math.random()<.13)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);updateHud();if(game.time<=0)finish();},1000);}
+function start(){const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
+let loopId=null,eventCooldowns={};
+function chooseEvent(){
+ const now=Date.now();
+ const eligible=events.filter(ev=>now-(eventCooldowns[ev.slug]||0)>=Number(ev.cooldown||12)*1000);
+ if(!eligible.length)return null;
+ const ev=eligible[Math.floor(Math.random()*eligible.length)];
+ if(Math.random()*100>Number(ev.probability??100))return null;
+ eventCooldowns[ev.slug||ev.t]=now;return ev;
+}
+function gameLoop(){
+ if(loopId)clearInterval(loopId);eventCooldowns={};
+ loopId=setInterval(()=>{
+  if(!game.running||game.paused)return;
+  game.time--;game.elapsed++;
+  if(game.time%5===0&&game.mood<100)game.mood=Math.min(100,game.mood+2);
+  let eventShown=false;
+  if(Date.now()-game.lastEvent>5000+Math.random()*4000){
+   const ev=chooseEvent();
+   if(ev){say(ev.t);game.mood=Math.max(0,Math.min(100,game.mood+Number(ev.m||0)));game.score=Math.max(0,game.score+Number(ev.score||0));eventShown=true;}
+   game.lastEvent=Date.now();
+  }
+  if(!eventShown&&Math.random()<.13&&lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);
+  updateHud();if(game.time<=0)finish();
+ },1000);
+}
 function finish(){game.running=false;clearInterval(loopId);clipper.visible=false;$('pauseBtn').disabled=true;const clean=game.trim;let title='استاد، مشتری زنده موند!';let msg='یه اصلاح معمولی بود… البته مشتری نظر دیگه‌ای داره.';if(clean>38&&game.mood<55){title='استاد، ترکوندی!';msg='مشتری هم راضیه؛ این یکی رو باید قاب کرد.';}else if(game.mood>78){title='داداش، آروم‌تر! 😅';msg='مشتری از صندلی بلند شد، ولی حداقل خاطره ساختی.';}else if(clean<15){title='هنوز شروع نکرده بودی؟';msg='مشتری اومد با مو رفت، با مو هم برگشت!';}
 $('resultTitle').textContent=title;$('resultText').textContent=msg;$('finalScore').textContent=fa(game.score);$('finalMood').textContent=fa(game.mood)+'٪';$('finalTime').textContent=fa(game.elapsed);$('result').hidden=false;$('touchHint').textContent='';}
 const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster(),trimPlane=new THREE.Plane(new THREE.Vector3(0,0,1),-1.12),trimPoint=new THREE.Vector3();
