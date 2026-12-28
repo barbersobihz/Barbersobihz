@@ -90,6 +90,12 @@ function init3D(){
  const wall=addMesh(scene,new THREE.PlaneGeometry(16,8),makeMat(0x332b22),[0,3,-3.5]);wall.rotation.y=0;
  const mirror=addMesh(scene,new THREE.BoxGeometry(3.5,2.6,.12),makeMat(0x9ba6a5,.25),[0,3.1,-3.38]);mirror.material.metalness=.55;
  const frame=addMesh(scene,new THREE.BoxGeometry(3.75,2.85,.13),makeMat(0xb28a48),[0,3.1,-3.48]);frame.position.z=-3.56;
+ // Warm mirror bulbs and a narrow floating shelf add salon depth without extra lights.
+ const bulbMat=new THREE.MeshStandardMaterial({color:0xffe1a1,emissive:0xffb84d,emissiveIntensity:1.25,roughness:.28});
+ for(let n=0;n<5;n++){const x=-1.48+n*.74;addMesh(scene,new THREE.SphereGeometry(.055,10,8),bulbMat,[x,4.38,-3.34]);addMesh(scene,new THREE.SphereGeometry(.055,10,8),bulbMat,[x,1.82,-3.34]);}
+ for(let n=0;n<3;n++){const y=2.35+n*.68;addMesh(scene,new THREE.SphereGeometry(.05,10,8),bulbMat,[-1.78,y,-3.34]);addMesh(scene,new THREE.SphereGeometry(.05,10,8),bulbMat,[1.78,y,-3.34]);}
+ const mirrorShelf=addMesh(scene,new THREE.BoxGeometry(2.8,.09,.32),makeMat(0x4b3525,.65),[0,1.68,-3.05]);
+ addMesh(scene,new THREE.BoxGeometry(2.86,.035,.34),makeMat(0xb28a48,.45),[0,1.735,-3.05]);
  for(let i=0;i<3;i++){const p=addMesh(scene,new THREE.CylinderGeometry(.035,.035,2.3,10),makeMat(0xc9a15a),[-3.1+i*3.1,2.7,-3.3]);}
  // compact barber trolley: visible tools and products make the salon feel lived-in.
  const trolley=new THREE.Group();scene.add(trolley);trolley.position.set(-2.05,0,.28);
