@@ -1,0 +1,61 @@
+name: Game branch checks
+
+on:
+  push:
+    branches:
+      - game/dadash-faghat-ye-koocholo
+    paths:
+      - "game/**"
+      - ".github/workflows/game-checks.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "game/**"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out isolated game branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Parse browser JavaScript modules
+        run: |
+          node --input-type=module --check < game/game.js
+          node --check game/admin.js
+
+      - name: Verify required game entry points and safe defaults
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const html = readFileSync('game/index.html', 'utf8');
+          const game = readFileSync('game/game.js', 'utf8');
+          const admin = readFileSync('game/admin.html', 'utf8');
+
+          for (const id of ['scene', 'startBtn', 'againBtn', 'pauseBtn', 'soundBtn', 'result', 'shareBtn']) {
+            assert.match(html, new RegExp('id="' + id + '"'), 'Missing game element: ' + id);
+          }
+
+          assert.match(html, /type="module" src="\.\/game\.js"/, 'Game module entry point missing');
+          assert.match(game, /remoteSettings\.enabled===false/, 'Remote disabled-state guard missing');
+          assert.match(game, /navigator\.vibrate/, 'Mobile haptic guard missing');
+          assert.match(admin, /followGateEnabled/, 'Instagram follow gate admin setting missing');
+          assert.match(admin, /پس از اتصال رسمی متا/, 'Follow verification must not be presented as active before official Meta integration');
+
+          console.log('Game branch contract checks passed.');
+          NODE
+
+      - name: Ensure main site files are untouched by this workflow
+        run: |
+          git diff --exit-code origin/main...HEAD -- index.html style.css script.js
