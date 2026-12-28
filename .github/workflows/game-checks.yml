@@ -44,6 +44,7 @@ jobs:
           const html = readFileSync('game/index.html', 'utf8');
           const game = readFileSync('game/game.js', 'utf8');
           const admin = readFileSync('game/admin.html', 'utf8');
+          const adminJs = readFileSync('game/admin.js', 'utf8');
 
           for (const id of ['scene', 'startBtn', 'againBtn', 'pauseBtn', 'soundBtn', 'result', 'shareBtn']) {
             assert.match(html, new RegExp('id="' + id + '"'), 'Missing game element: ' + id);
@@ -60,7 +61,7 @@ jobs:
           assert.match(game, /rpc\/sobi_submit_game_score/, 'Secure score RPC call missing');
           assert.match(game, /approved=eq\.true/, 'Public leaderboard must show approved scores only');
           assert.match(game, /scoreSubmitted/, 'Duplicate client submission guard missing');
-          assert.match(admin, /data-score-approve/, 'Admin score approval control missing in admin script');
+          assert.match(adminJs, /data-score-approve/, 'Admin score approval control missing in admin script');
           console.log('Game branch contract checks passed.');
           NODE
 
