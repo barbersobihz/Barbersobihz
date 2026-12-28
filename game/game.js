@@ -97,7 +97,7 @@ function init3D(){
  // ears, nose, eyes, eyebrows, mouth
  const skin=makeMat(0xb97852),dark=makeMat(0x201713),white=makeMat(0xf2e8d8),iris=makeMat(0x2a2018);
  for(const x of [-.68,.68]){addMesh(head,new THREE.SphereGeometry(.19,16,12),skin,[x,-.03,0],[.55,.8,.55]);addMesh(head,new THREE.SphereGeometry(.07,12,10),makeMat(0x8d4d3c),[x*1.07,-.03,.08]);}
- for(const x of [-.27,.27]){const eye=addMesh(head,new THREE.SphereGeometry(.105,16,12),white,[x,.12,.62]);faceEyes.push(eye);addMesh(head,new THREE.SphereGeometry(.05,12,10),iris,[x,.12,.71]);const brow=addMesh(head,new THREE.BoxGeometry(.22,.045,.06),dark,[x,.3,.61]);faceBrows.push(brow);}
+ for(const x of [-.27,.27]){const eye=addMesh(head,new THREE.SphereGeometry(.105,16,12),white,[x,.12,.62]);faceEyes.push(eye);const pupil=addMesh(head,new THREE.SphereGeometry(.05,12,10),iris,[x,.12,.71]);faceEyes.push(pupil);const brow=addMesh(head,new THREE.BoxGeometry(.22,.045,.06),dark,[x,.3,.61]);faceBrows.push(brow);}
  addMesh(head,new THREE.ConeGeometry(.12,.27,4),skin,[0,-.03,.67],[.8,1,.7]).rotation.x=Math.PI;
  faceMouth=addMesh(head,new THREE.BoxGeometry(.27,.045,.05),dark,[0,-.35,.62]);
 faceDetails=new THREE.Group();head.add(faceDetails);
