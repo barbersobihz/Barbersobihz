@@ -56,6 +56,9 @@ jobs:
           assert.match(html, /id="leverBtn"/, 'Clipper lever control missing');
           assert.match(html, /data-guard="8"/, 'Largest guard option missing');
           assert.match(game, /function getCutScale/, 'Selected guard must affect cut length');
+          assert.match(game, /verticalBlend=THREE\.MathUtils\.smoothstep/, 'Fade transition must vary with hair height');
+          assert.match(game, /lastCutRatio/, 'Hair region must retain its simulated cut ratio');
+          assert.match(game, /targetScale\.y<=bit\.userData\.baseScale\.y\*\.34/, 'Shorter passes must reveal gradual stubble');
           assert.match(game, /function updateClipperGuardVisual/, 'Selected guard must be visible on clipper model');
           assert.match(game, /clipperGuardVisual\.scale\.y/, 'Clipper guard visual must reflect selected guard');
           assert.match(html, /id="toolReadout"/, 'Tool readout missing');
