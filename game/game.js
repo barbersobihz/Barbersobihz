@@ -53,9 +53,12 @@ function addStubblePatch(bit){
  const map=hairCap?.material?.map,ctx=map?.userData?.context;if(!ctx)return;
  const ratio=bit.userData.lastCutRatio??.3,previous=bit.userData.stubbleRatio??1;if(ratio>=previous-.08)return;
  // Convert the tuft center back into the scalp cap's unrotated, normalized sphere space.
- const dx=bit.position.x/.93,dy=(bit.position.y-.1)/.78,dz=(bit.position.z+.02)/.9;
- const ca=Math.cos(.1),sa=Math.sin(.1);
- const localY=ca*dy-sa*dz,localZ=sa*dy+ca*dz;
+ const capScale=hairCap.scale,capPosition=hairCap.position;
+ const dx=(bit.position.x-capPosition.x)/Math.max(.001,capScale.x);
+ const dy=(bit.position.y-capPosition.y)/Math.max(.001,capScale.y);
+ const dz=(bit.position.z-capPosition.z)/Math.max(.001,capScale.z);
+ const angle=hairCap.rotation.x,ca=Math.cos(angle),sa=Math.sin(angle);
+ const localY=ca*dy+sa*dz,localZ=-sa*dy+ca*dz;
  const radial=Math.max(.0001,Math.hypot(dx,localY,localZ));
  const phi=Math.atan2(localZ,-dx),u=((phi/(Math.PI*2))%1+1)%1;
  const theta=Math.acos(Math.max(-1,Math.min(1,localY/radial)));
