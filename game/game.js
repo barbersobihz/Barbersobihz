@@ -73,21 +73,54 @@ function init3D(){
  clock=new THREE.Clock();$('scene').querySelector('.loading').style.display='none';animate();
 }
 function animate(){requestAnimationFrame(animate);if(!renderer)return;const t=clock.getElapsedTime();if(customer){head.rotation.y=game.running&&!game.paused?Math.sin(t*1.4)*.07:Math.sin(t*.6)*.025;head.rotation.z=game.running&&!game.paused?Math.sin(t*2.2)*.018:0;customer.position.y=game.running&&!game.paused?Math.sin(t*2)*.018:0;}if(clipper?.visible){clipper.position.lerp(new THREE.Vector3(game.clipX,game.clipY,1.1),.28);clipper.rotation.z=-.5+Math.sin(t*24)*.06;}renderer.render(scene,camera);}
+function randomizeCustomer(){
+ const looks=[
+  {hair:0x201713,shirt:0x263c40,skin:0xb97852,dialogue:'«داداش فقط یه کوچولو مرتب کن!»'},
+  {hair:0x30251d,shirt:0x35402d,skin:0xd09a70,dialogue:'«استاد عجله دارم، ولی تمیز دربیاریا!»'},
+  {hair:0x17191d,shirt:0x343044,skin:0x9e654d,dialogue:'«از پشت سرم هم حواست باشه، عکس می‌گیرم!»'},
+  {hair:0x4b3021,shirt:0x3b2525,skin:0xc58c68,dialogue:'«من خودم دقیق می‌دونم چی می‌خوام… فکر کنم!»'}
+ ];
+ const look=looks[Math.floor(Math.random()*looks.length)];
+ if(hairGroup)hairGroup.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(look.hair)});
+ if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(look.shirt);
+ if(head?.children[0]?.material?.color)head.children[0].material.color.setHex(look.skin);
+ say(look.dialogue);
+}
 function updateHud(){ $('timer').textContent=fa(game.time);$('score').textContent=fa(game.score);$('moodValue').textContent=fa(game.mood)+'٪';$('moodBar').style.width=game.mood+'%';}
 function say(s){$('dialogue').textContent=s;}
-function start(){game={...game,running:true,paused:false,time:75,score:0,mood:18,trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();say(lines[0]);updateHud();}
+function start(){game={...game,running:true,paused:false,time:75,score:0,mood:18,trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();say(lines[0]);updateHud();}
 let loopId=null;
 function gameLoop(){if(loopId)clearInterval(loopId);loopId=setInterval(()=>{if(!game.running||game.paused)return;game.time--;game.elapsed++;if(game.time%5===0&&game.mood<100)game.mood=Math.min(100,game.mood+2);if(Date.now()-game.lastEvent>5000+Math.random()*4000){const ev=events[Math.floor(Math.random()*events.length)];say(ev.t);game.mood=Math.max(0,Math.min(100,game.mood+ev.m));game.lastEvent=Date.now();}if(Math.random()<.13)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);updateHud();if(game.time<=0)finish();},1000);}
 function finish(){game.running=false;clearInterval(loopId);clipper.visible=false;$('pauseBtn').disabled=true;const clean=game.trim;let title='استاد، مشتری زنده موند!';let msg='یه اصلاح معمولی بود… البته مشتری نظر دیگه‌ای داره.';if(clean>38&&game.mood<55){title='استاد، ترکوندی!';msg='مشتری هم راضیه؛ این یکی رو باید قاب کرد.';}else if(game.mood>78){title='داداش، آروم‌تر! 😅';msg='مشتری از صندلی بلند شد، ولی حداقل خاطره ساختی.';}else if(clean<15){title='هنوز شروع نکرده بودی؟';msg='مشتری اومد با مو رفت، با مو هم برگشت!';}
 $('resultTitle').textContent=title;$('resultText').textContent=msg;$('finalScore').textContent=fa(game.score);$('finalMood').textContent=fa(game.mood)+'٪';$('finalTime').textContent=fa(game.elapsed);$('result').hidden=false;$('touchHint').textContent='';}
-function trimAt(e){if(!game.running||game.paused)return;const rect=renderer.domElement.getBoundingClientRect();const nx=(e.clientX-rect.left)/rect.width,ny=(e.clientY-rect.top)/rect.height;game.clipX=(nx-.5)*4.1;game.clipY=3.8-ny*3.0;const near=hairBits.filter(b=>b.visible&&Math.abs((b.position.x*.8+.5)-nx)<.19&&Math.abs((.36-b.position.y*.5)-ny)<.2);if(near.length){const count=Math.min(4,near.length);for(let i=0;i<count;i++){const b=near[Math.floor(Math.random()*near.length)];if(b.visible){b.visible=false;game.trim++;game.score+=2;}}game.mood=Math.max(0,game.mood-1);updateHud();}}
+const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster(),trimPlane=new THREE.Plane(new THREE.Vector3(0,0,1),-1.12),trimPoint=new THREE.Vector3();
+function trimAt(e){
+ if(!game.running||game.paused||!renderer)return;
+ const rect=renderer.domElement.getBoundingClientRect();
+ pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+ pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(hairBits.filter(b=>b.visible),false);
+ if(hits.length){
+  const hit=hits[0],bit=hit.object;
+  if(Date.now()-game.shaveCooldown>32){
+   bit.visible=false;game.trim++;game.score+=2;
+   game.mood=Math.max(0,game.mood-0.35);
+   game.shaveCooldown=Date.now();
+   const world=hit.point;game.clipX=world.x;game.clipY=world.y;
+   if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»'][Math.floor(Math.random()*3)]);
+   updateHud();
+  }
+ }else if(raycaster.ray.intersectPlane(trimPlane,trimPoint)){
+  game.clipX=trimPoint.x;game.clipY=trimPoint.y;
+ }
+}
 rendererReady();
 function rendererReady(){const boot=()=>{try{init3D();}catch(err){console.error(err);const load=sceneEl.querySelector('.loading');if(load){load.style.display='grid';load.textContent='سه‌بعدی‌ساز بارگذاری نشد؛ اتصال اینترنت را بررسی کن.';}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();}
 $('startBtn').addEventListener('click',()=>{start();});
 $('againBtn').addEventListener('click',()=>{start();});
 $('pauseBtn').addEventListener('click',()=>{if(!game.running)return;game.paused=!game.paused;$('pauseBtn').textContent=game.paused?'▶ ادامه':'Ⅱ مکث';say(game.paused?'یه نفس بگیر استاد…':'خب، بزن بریم!');});
 $('soundBtn').addEventListener('click',()=>{game.sound=!game.sound;$('soundBtn').textContent=game.sound?'♫ صدا روشن':'♫ صدا خاموش';$('soundBtn').setAttribute('aria-pressed',String(game.sound));});
-rendererReady;
 $('shareBtn').addEventListener('click',async()=>{const text='من توی «داداش فقط یه کوچولو!» از Sobi Barber امتیاز '+game.score+' گرفتم! تو می‌تونی بهتر بزنی؟ 💈';try{if(navigator.share)await navigator.share({title:'Sobi Barber',text,url:location.href});else if(navigator.clipboard){await navigator.clipboard.writeText(text+' '+location.href);$('shareBtn').textContent='متن چالش کپی شد ✓';}}catch(e){}});
 sceneEl.addEventListener('pointerdown',e=>{if(!game.running||game.paused)return;game.drag=true;sceneEl.setPointerCapture(e.pointerId);trimAt(e);});
 sceneEl.addEventListener('pointermove',e=>{if(game.drag)trimAt(e);});
