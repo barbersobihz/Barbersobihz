@@ -88,6 +88,8 @@ jobs:
           assert.match(game, /Math\.sin\(t\*145\)/, 'Clipper blade must animate during use');
           assert.match(game, /Math\.sin\(t\*92\)/, 'Clipper body must show vibration while active');
           assert.match(game, /const trolley=new THREE\.Group\(\)/, 'Salon barber trolley must be present');
+          assert.match(game, /const bulbMat=new THREE\.MeshStandardMaterial/, 'Mirror bulbs must be present');
+          assert.match(game, /const mirrorShelf=addMesh/, 'Salon mirror shelf must be present');
           assert.match(game, /productColors=\[0x2e8c83,0xb78b45,0x394d78\]/, 'Trolley products must be modeled');
           assert.match(game, /for\(let tooth=0;tooth<9;tooth\+\+\)/, 'Barber comb teeth must be modeled');
           assert.match(game, /bit\.userData\.cutting=false/, 'Progressive trimming must release a tuft after each pass');
