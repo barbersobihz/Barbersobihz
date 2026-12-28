@@ -6,7 +6,8 @@ const sceneEl=$('scene');
 let renderer,scene,camera,clock,customer,clipper,hairBits=[],hairGroup,head,currentCharacterId=null,eventMotionUntil=0,eventMotionType='',game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0};
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
-let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();\nlet audioContext=null,clipperOsc=null,clipperGain=null;
+let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();
+let audioContext=null,clipperOsc=null,clipperGain=null;
 async function loadRemoteGameContent(){
  try{
   const headers={apikey:GAME_KEY};
@@ -21,8 +22,8 @@ async function loadRemoteGameContent(){
   remoteCharacters=await c.json();remoteDialogues=await d.json();remoteEvents=await e.json();
   const cfg=remoteSettings.config||{};
   if(Number(cfg.round_seconds)>0)game.time=Number(cfg.round_seconds);
-  remoteContentReady=true;
- }catch(err){console.warn('Using local game content:',err.message)}
+  remoteContentReady=true;remoteLoadFailed=false;
+ }catch(err){remoteLoadFailed=true;console.warn('Remote game content unavailable:',err.message)}
 }
 const lines=[
 '«داداش فقط یه کوچولو مرتب کن!»',
@@ -108,7 +109,7 @@ function randomizeCustomer(){
   {hair:0x4b3021,shirt:0x3b2525,skin:0xc58c68,dialogue:'«من خودم دقیق می‌دونم چی می‌خوام… فکر کنم!»'}
  ];
  const look=looks[Math.floor(Math.random()*looks.length)];
- if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>d.character_id===picked.id&&d.active!==false);const chosen=weightedPick(linesFor,d=>d.weight);if(chosen)say(chosen.line_text);else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
+ if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>(!d.character_id||d.character_id===picked.id)&&d.active!==false);const chosen=weightedPick(linesFor,d=>d.weight);if(chosen)say(chosen.line_text);else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
  currentCharacterId=picked?.id||null;const visual=picked?.visual_key||'';
  const palette={bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
@@ -118,12 +119,14 @@ function randomizeCustomer(){
  if(!picked)say(look.dialogue);
 }
 function updateHud(){ $('timer').textContent=fa(game.time);$('score').textContent=fa(game.score);$('moodValue').textContent=fa(game.mood)+'٪';$('moodBar').style.width=game.mood+'%';}
-function say(s){$('dialogue').textContent=s;}\nfunction initAudio(){if(!game.sound)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioContext)audioContext=new Ctx();if(audioContext.state==='suspended')audioContext.resume();}catch(e){}}\nfunction playTrimSound(){if(!game.sound)return;initAudio();if(!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sawtooth';o.frequency.value=105+Math.random()*35;g.gain.setValueAtTime(.0001,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.018,audioContext.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.075);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.08);}catch(e){}}
+function say(s){$('dialogue').textContent=s;}
+function initAudio(){if(!game.sound)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioContext)audioContext=new Ctx();if(audioContext.state==='suspended')audioContext.resume();}catch(e){}}
+function playTrimSound(){if(!game.sound)return;initAudio();if(!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sawtooth';o.frequency.value=105+Math.random()*35;g.gain.setValueAtTime(.0001,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.018,audioContext.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.075);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.08);}catch(e){}}
 async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteLoadFailed||!remoteContentReady){say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');$('intro').hidden=false;$('result').hidden=true;return;}if(remoteSettings.enabled===false){say('بازی فعلاً توسط مدیریت غیرفعال شده است.');$('intro').hidden=false;$('result').hidden=true;return;}const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
 let loopId=null,eventCooldowns={};
 function chooseEvent(){
  const now=Date.now();
- const eligible=(remoteEvents.length?remoteEvents:events).filter(ev=>ev.active!==false&&now-(eventCooldowns[ev.slug||ev.t]||0)>=Number(ev.cooldown_seconds??ev.cooldown??12)*1000);
+ const eligible=(remoteEvents.length?remoteEvents:events).filter(ev=>{const meta=ev.metadata||{};const minTime=Number(meta.min_elapsed_seconds||0);const maxTime=Number(meta.max_elapsed_seconds||9999);const only=Array.isArray(meta.character_slugs)?meta.character_slugs:[];return ev.active!==false&&game.elapsed>=minTime&&game.elapsed<=maxTime&&(!only.length||only.includes(remoteCharacters.find(c=>c.id===currentCharacterId)?.slug))&&now-(eventCooldowns[ev.slug||ev.t]||0)>=Number(ev.cooldown_seconds??ev.cooldown??12)*1000;});
  if(!eligible.length)return null;
  const ev=weightedPick(eligible,x=>x.probability??1);
  if(!ev)return null;
