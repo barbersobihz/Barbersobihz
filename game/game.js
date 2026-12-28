@@ -49,6 +49,7 @@ const events=[
 function makeMat(color,rough=.72){return new THREE.MeshStandardMaterial({color,roughness:rough});}
 function addMesh(parent,geo,mat,pos,scale){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);if(scale)m.scale.set(...scale);parent.add(m);return m;}
 function init3D(){
+ hairBits=[];faceEyes=[];armGroups=[];
  scene=new THREE.Scene();scene.background=new THREE.Color(0x27231d);scene.fog=new THREE.Fog(0x27231d,8,19);
  camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,2.45,8.8);camera.lookAt(0,1.75,0);
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;sceneEl.prepend(renderer.domElement);
@@ -83,10 +84,11 @@ function init3D(){
  // hair cap and clumps
  hairGroup=new THREE.Group();head.add(hairGroup);hairGroup.position.y=.38;
  const hairMat=makeMat(0x211a17,.92);
- hairCap=addMesh(hairGroup,new THREE.SphereGeometry(.68,32,20,0,Math.PI*2,0,Math.PI*.56),hairMat,[0,.1,-.02],[.93,.78,.9]);hairCap.rotation.x=-.1;
- for(let i=0;i<58;i++){const a=Math.random()*Math.PI*2,r=.15+Math.random()*.47,x=Math.cos(a)*r,y=.18+Math.random()*.28,z=Math.sin(a)*r*.7;const bit=addMesh(hairGroup,new THREE.SphereGeometry(.12+Math.random()*.055,8,7),hairMat,[x,y,z],[1,.7,1]);bit.userData.shaved=false;hairBits.push(bit);}
- // barber cape
+ hairCap=addMesh(hairGroup,new THREE.SphereGeometry(.68,32,20,0,Math.PI*2,0,Math.PI*.56),skin,[0,.1,-.02],[.93,.78,.9]);hairCap.rotation.x=-.1;
+ for(let i=0;i<132;i++){const a=Math.random()*Math.PI*2,r=.12+Math.random()*.49,x=Math.cos(a)*r,y=.16+Math.random()*.34,z=Math.sin(a)*r*.7;const bit=addMesh(hairGroup,new THREE.SphereGeometry(.075+Math.random()*.035,8,7),hairMat,[x,y,z],[1,.78,1]);bit.userData.shaved=false;hairBits.push(bit);}
+ // barber cape and articulated arms
  addMesh(customer,new THREE.ConeGeometry(.95,.9,32,1,true),makeMat(0x171719),[0,1.72,.03],[1,.8,1]);
+ for(const side of [-1,1]){const arm=new THREE.Group();arm.position.set(side*.62,2.08,.08);customer.add(arm);const upper=addMesh(arm,new THREE.CapsuleGeometry(.105,.46,4,8),skin,[side*.08,-.23,.02]);upper.rotation.z=side*.24;addMesh(arm,new THREE.SphereGeometry(.13,12,10),skin,[side*.16,-.52,.06]);armGroups.push(arm);}
  // clipper
  clipper=new THREE.Group();scene.add(clipper);const body=addMesh(clipper,new THREE.BoxGeometry(.22,.48,.18),makeMat(0x202328),[0,0,0]);body.rotation.z=-.35;addMesh(clipper,new THREE.BoxGeometry(.2,.11,.2),makeMat(0xb9a16a),[0,.26,0]);
  clipper.visible=false;
@@ -113,8 +115,8 @@ function randomizeCustomer(){
  currentCharacterId=picked?.id||null;const visual=picked?.visual_key||'';
  const palette={bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
- if(hairGroup)hairGroup.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(chosenLook.hair)});if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:1);customer.position.y=visual==='kid'?.02:0;}
- if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(chosenLook.shirt);
+ if(hairGroup)hairBits.forEach(m=>m.material.color.setHex(chosenLook.hair));if(hairCap)hairCap.material.color.setHex(chosenLook.skin);if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:1);customer.position.y=visual==='kid'?.02:0;}
+ if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(chosenLook.shirt);armGroups.forEach(a=>a.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(chosenLook.skin)}));
  if(head?.children[0]?.material?.color)head.children[0].material.color.setHex(chosenLook.skin);
  if(!picked)say(look.dialogue);
 }
@@ -162,11 +164,11 @@ function trimAt(e){
  if(hits.length){
   const hit=hits[0],bit=hit.object;
   if(Date.now()-game.shaveCooldown>32){
-   bit.visible=false;game.trim++;game.score+=2;playTrimSound();
-   game.mood=Math.max(0,game.mood-0.35);
+   bit.visible=false;game.trim++;const combo=Math.min(5,1+Math.floor(game.trim/12));game.score+=2*combo;playTrimSound();
+   game.mood=Math.max(0,game.mood-0.55);
    game.shaveCooldown=Date.now();
    const world=hit.point;game.clipX=world.x;game.clipY=world.y;
-   if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»'][Math.floor(Math.random()*3)]);
+   if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»','«این دفعه انگار بلدی استاد!»'][Math.floor(Math.random()*4)]);
    updateHud();
   }
  }else if(raycaster.ray.intersectPlane(trimPlane,trimPoint)){
