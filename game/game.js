@@ -163,7 +163,7 @@ function gameLoop(){
    if(ev){say(ev.t);if(/head[_-]?move|sneeze|complaint/.test(String(ev.slug||''))){eventMotionType='shake';eventMotionUntil=Date.now()+1050;}else if(/phone|mom[_-]?call|door_call|second-customer/.test(String(ev.slug||''))){eventMotionType='turn';eventMotionUntil=Date.now()+1250;}else if(/dance/.test(String(ev.slug||''))){eventMotionType='dance';eventMotionUntil=Date.now()+1800;}game.mood=Math.max(0,Math.min(100,game.mood+Number(ev.m||0)));game.score=Math.max(0,game.score+Number(ev.score||0));eventShown=true;}
    game.lastEvent=Date.now();
   }
-  if(!eventShown&&Math.random()<.13){const pool=remoteDialogues.filter(d=>d.active!==false&&(!d.character_id||d.character_id===currentCharacterId));const next=pickDialogue(pool);if(next){say(next.line_text);playVoice(next.audio_path);}else if(lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);}
+  if(!eventShown&&Math.random()<.13){const pool=remoteDialogues.filter(d=>d.active!==false&&d.character_id===currentCharacterId);const next=pickDialogue(pool);if(next){say(next.line_text);playVoice(next.audio_path);}else if(lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);}
   updateHud();if(game.mood>=100){if(!game.walkoutAt)game.walkoutAt=Date.now();else if(Date.now()-game.walkoutAt>=2200){finish('walkout');return;}}else game.walkoutAt=0;if(game.time<=0)finish('time');
  },1000);
 }
