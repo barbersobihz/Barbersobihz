@@ -224,7 +224,21 @@ rendererReady();
 function rendererReady(){const boot=()=>{try{init3D();remoteLoadPromise=loadRemoteGameContent();}catch(err){console.error(err);const load=sceneEl.querySelector('.loading');if(load){load.style.display='grid';load.textContent='سه‌بعدی‌ساز بارگذاری نشد؛ اتصال اینترنت را بررسی کن.';}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();}
 $('startBtn').addEventListener('click',()=>{start();});
 $('againBtn').addEventListener('click',()=>{start();});
-$('pauseBtn').addEventListener('click',()=>{if(!game.running)return;game.paused=!game.paused;$('pauseBtn').textContent=game.paused?'▶ ادامه':'Ⅱ مکث';say(game.paused?'یه نفس بگیر استاد…':'خب، بزن بریم!');});
+let pausedAt=0;
+function setPaused(paused,message=true){
+ if(!game.running||game.paused===paused)return;
+ if(paused){
+  game.paused=true;pausedAt=performance.now();game.drag=false;lastStrokePoint=null;
+  if(clipper)clipper.visible=false;
+ }else{
+  const pauseDuration=Math.max(0,performance.now()-pausedAt);
+  for(const bit of hairBits)if(bit.userData.cutStartedAt!==undefined)bit.userData.cutStartedAt+=pauseDuration;
+  game.paused=false;pausedAt=0;
+ }
+ $('pauseBtn').textContent=game.paused?'▶ ادامه':'Ⅱ مکث';
+ if(message)say(game.paused?'یه نفس بگیر استاد…':'خب، بزن بریم!');
+}
+$('pauseBtn').addEventListener('click',()=>setPaused(!game.paused));
 $('soundBtn').addEventListener('click',()=>{game.sound=!game.sound;if(game.sound)initAudio();$('soundBtn').textContent=game.sound?'♫ صدا روشن':'♫ صدا خاموش';$('soundBtn').setAttribute('aria-pressed',String(game.sound));});
 async function makeShareCard(){const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');const bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#33291b');bg.addColorStop(.55,'#171512');bg.addColorStop(1,'#090909');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);ctx.strokeStyle='#d8b46a';ctx.lineWidth=5;ctx.strokeRect(38,38,1004,1274);ctx.strokeStyle='#d8b46a66';ctx.lineWidth=2;ctx.strokeRect(58,58,964,1234);ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#f2d99e';ctx.font='700 42px Vazirmatn,Tahoma,sans-serif';ctx.fillText('SOBI BARBER  💈',540,160);ctx.fillStyle='#fff7e8';ctx.font='900 66px Vazirmatn,Tahoma,sans-serif';ctx.fillText('داداش فقط یه کوچولو!',540,310);ctx.fillStyle='#d8b46a';ctx.font='600 32px Vazirmatn,Tahoma,sans-serif';ctx.fillText($('resultTitle').textContent,540,420);ctx.fillStyle='#fff';ctx.font='800 160px Vazirmatn,Tahoma,sans-serif';ctx.fillText(fa(game.score),540,680);ctx.fillStyle='#d8b46a';ctx.font='600 38px Vazirmatn,Tahoma,sans-serif';ctx.fillText('امتیاز من',540,750);ctx.fillStyle='#f7eddb';ctx.font='500 34px Vazirmatn,Tahoma,sans-serif';ctx.fillText('جنون مشتری: '+fa(game.mood)+'٪',540,880);ctx.fillText('درصد کوتاهی: '+fa(Math.round(game.trim/Math.max(1,hairBits.length)*100))+'٪',540,950);ctx.fillStyle='#bdb09a';ctx.font='500 28px Vazirmatn,Tahoma,sans-serif';ctx.fillText('تو می‌تونی بهتر بزنی؟',540,1110);ctx.fillStyle='#d8b46a';ctx.font='700 26px Arial,sans-serif';ctx.fillText('barbersobihz.github.io/Barbersobihz/',540,1190);return new Promise(resolve=>canvas.toBlob(resolve,'image/png',.94));}
 $('shareBtn').addEventListener('click',async()=>{if(remoteSettings.config?.share_enabled===false){say('اشتراک‌گذاری نتیجه فعلاً غیرفعال است.');return;}const shareText='من توی «داداش فقط یه کوچولو!» از Sobi Barber امتیاز '+game.score+' گرفتم! تو می‌تونی بهتر بزنی؟ 💈';try{const blob=await makeShareCard();if(!blob)throw new Error('ساخت کارت نتیجه ناموفق بود');const file=new File([blob],'sobi-barber-result.png',{type:'image/png'});const preview=$('sharePreview');preview.src=URL.createObjectURL(blob);preview.hidden=false;if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({title:'نتیجه بازی Sobi Barber',text:shareText,files:[file]});}else if(navigator.share){await navigator.share({title:'Sobi Barber',text:shareText,url:location.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(shareText+' '+location.href);$('shareBtn').textContent='متن چالش کپی شد ✓';}}catch(e){if(e.name!=='AbortError')say('کارت نتیجه آماده شد؛ اگر اشتراک‌گذاری باز نشد از متن چالش استفاده کن.');}});
@@ -243,4 +257,4 @@ sceneEl.addEventListener('pointerdown',e=>{if(!game.running||game.paused)return;
 sceneEl.addEventListener('pointermove',e=>{if(game.drag)trimStroke(e);});
 sceneEl.addEventListener('pointerup',()=>{game.drag=false;lastStrokePoint=null;if(clipper)clipper.visible=false;});
 sceneEl.addEventListener('pointercancel',()=>{game.drag=false;lastStrokePoint=null;if(clipper)clipper.visible=false;});
-window.addEventListener('blur',()=>{if(game.running&&!game.paused){game.paused=true;$('pauseBtn').textContent='▶ ادامه';}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&game.running&&!game.paused){game.paused=true;$('pauseBtn').textContent='▶ ادامه';say('بازی برای حفظ زمانت مکث شد.');}});
+window.addEventListener('blur',()=>{if(game.running&&!game.paused)setPaused(true,false);});document.addEventListener('visibilitychange',()=>{if(document.hidden&&game.running&&!game.paused){setPaused(true,false);say('بازی برای حفظ زمانت مکث شد.');}});
