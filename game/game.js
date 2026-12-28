@@ -288,7 +288,7 @@ let pausedAt=0;
 function setPaused(paused,message=true){
  if(!game.running||game.paused===paused)return;
  if(paused){
-  game.paused=true;pausedAt=performance.now();game.drag=false;lastStrokePoint=null;
+  game.paused=true;pausedAt=performance.now();game.drag=false;activePointerId=null;lastStrokePoint=null;
   if(clipper)clipper.visible=false;
  }else{
   const pauseDuration=Math.max(0,performance.now()-pausedAt);
@@ -313,8 +313,26 @@ function trimStroke(e){
  }
  lastStrokePoint=current;
 }
-sceneEl.addEventListener('pointerdown',e=>{if(!game.running||game.paused)return;game.drag=true;if(clipper)clipper.visible=true;lastStrokePoint=null;sceneEl.setPointerCapture(e.pointerId);trimStroke(e);});
-sceneEl.addEventListener('pointermove',e=>{if(game.drag)trimStroke(e);});
-sceneEl.addEventListener('pointerup',()=>{game.drag=false;lastStrokePoint=null;if(clipper)clipper.visible=false;});
-sceneEl.addEventListener('pointercancel',()=>{game.drag=false;lastStrokePoint=null;if(clipper)clipper.visible=false;});
+let activePointerId=null;
+function endStroke(){
+ game.drag=false;activePointerId=null;lastStrokePoint=null;
+ if(clipper)clipper.visible=false;
+}
+sceneEl.addEventListener('pointerdown',e=>{
+ if(!game.running||game.paused||!e.isPrimary||activePointerId!==null)return;
+ e.preventDefault();activePointerId=e.pointerId;game.drag=true;
+ if(clipper)clipper.visible=true;lastStrokePoint=null;
+ try{sceneEl.setPointerCapture(e.pointerId);}catch(_){}
+ trimStroke(e);
+});
+sceneEl.addEventListener('pointermove',e=>{
+ if(!game.drag||e.pointerId!==activePointerId)return;
+ e.preventDefault();trimStroke(e);
+});
+sceneEl.addEventListener('pointerup',e=>{
+ if(e.pointerId!==activePointerId)return;
+ e.preventDefault();endStroke();
+});
+sceneEl.addEventListener('pointercancel',e=>{if(e.pointerId===activePointerId)endStroke();});
+sceneEl.addEventListener('lostpointercapture',e=>{if(e.pointerId===activePointerId)endStroke();});
 window.addEventListener('blur',()=>{if(game.running&&!game.paused)setPaused(true,false);});document.addEventListener('visibilitychange',()=>{if(document.hidden&&game.running&&!game.paused){setPaused(true,false);say('بازی برای حفظ زمانت مکث شد.');}});
