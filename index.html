@@ -549,6 +549,34 @@ input,textarea,select{min-width:0;max-width:100%}
  #loyaltyExtra .sobi-card-back .sobi-card-official-seal{right:11%!important;top:38%!important;width:23%!important}
 }
 </style>
+
+<style id="sobi-card-qr-alignment-final">
+/* Align the live member QR exactly over the QR frame already printed in the supplied front artwork. */
+#loyaltyExtra .sobi-card-front{position:relative!important}
+#loyaltyExtra .sobi-card-front-qr{
+ position:absolute!important;
+ left:auto!important;right:9.1%!important;
+ top:68.2%!important;bottom:auto!important;
+ width:15.8%!important;height:22.5%!important;
+ aspect-ratio:1/1!important;
+ box-sizing:border-box!important;
+ padding:3px!important;
+ border:2px solid #e9c879!important;
+ border-radius:7px!important;
+ background:#fff!important;
+ box-shadow:0 1px 5px #0009!important;
+ z-index:22!important;
+}
+#loyaltyExtra .sobi-card-front-qr img,
+#loyaltyExtra .sobi-card-front-qr canvas{
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;display:block!important;
+}
+#loyaltyExtra .sobi-card-front-qrnote{display:none!important}
+@media(max-width:480px){
+ #loyaltyExtra .sobi-card-front-qr{right:9.1%!important;top:68.2%!important;width:15.8%!important;height:22.5%!important}
+}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div><div class="sobi-sound-control" id="sobiSoundControl"><button type="button" class="ghost" id="sobiSoundToggle" aria-pressed="true" title="روشن یا خاموش کردن صدا">🔊 صدا روشن</button><label for="sobiSoundVolume">ولوم</label><input id="sobiSoundVolume" type="range" min="0" max="100" value="35" aria-label="شدت صدا"></div></header>
