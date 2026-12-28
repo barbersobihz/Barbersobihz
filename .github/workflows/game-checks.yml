@@ -55,6 +55,12 @@ jobs:
           assert.match(admin, /followGateEnabled/, 'Instagram follow gate admin setting missing');
           assert.match(admin, /پس از اتصال رسمی متا/, 'Follow verification must not be presented as active before official Meta integration');
 
+          assert.match(html, /id="publicLeaderboard"/, 'Leaderboard panel missing');
+          assert.match(html, /id="submitScoreBtn"/, 'Score submission control missing');
+          assert.match(game, /rpc\/sobi_submit_game_score/, 'Secure score RPC call missing');
+          assert.match(game, /approved=eq\.true/, 'Public leaderboard must show approved scores only');
+          assert.match(game, /scoreSubmitted/, 'Duplicate client submission guard missing');
+          assert.match(admin, /data-score-approve/, 'Admin score approval control missing in admin script');
           console.log('Game branch contract checks passed.');
           NODE
 
