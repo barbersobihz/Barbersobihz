@@ -91,6 +91,26 @@ function init3D(){
  const mirror=addMesh(scene,new THREE.BoxGeometry(3.5,2.6,.12),makeMat(0x9ba6a5,.25),[0,3.1,-3.38]);mirror.material.metalness=.55;
  const frame=addMesh(scene,new THREE.BoxGeometry(3.75,2.85,.13),makeMat(0xb28a48),[0,3.1,-3.48]);frame.position.z=-3.56;
  for(let i=0;i<3;i++){const p=addMesh(scene,new THREE.CylinderGeometry(.035,.035,2.3,10),makeMat(0xc9a15a),[-3.1+i*3.1,2.7,-3.3]);}
+ // compact barber trolley: visible tools and products make the salon feel lived-in.
+ const trolley=new THREE.Group();scene.add(trolley);trolley.position.set(-2.05,0,.28);
+ const steel=makeMat(0x777b7d,.32),darkSteel=makeMat(0x292d30,.55);
+ addMesh(trolley,new THREE.BoxGeometry(.82,.075,.58),darkSteel,[0,.48,0]);
+ addMesh(trolley,new THREE.BoxGeometry(.82,.065,.58),steel,[0,1.02,0]);
+ for(const x of [-.34,.34])for(const z of [-.22,.22]){
+  addMesh(trolley,new THREE.CylinderGeometry(.025,.025,.98,8),steel,[x,.75,z]);
+  const wheel=addMesh(trolley,new THREE.CylinderGeometry(.075,.075,.045,12),darkSteel,[x,.09,z]);wheel.rotation.z=Math.PI/2;
+ }
+ const productColors=[0x2e8c83,0xb78b45,0x394d78];
+ for(let n=0;n<3;n++){
+  const x=-.25+n*.25,bodyMat=makeMat(productColors[n],.48);
+  addMesh(trolley,new THREE.CylinderGeometry(.075,.085,.31,12),bodyMat,[x,1.205,-.055]);
+  addMesh(trolley,new THREE.CylinderGeometry(.045,.045,.075,10),steel,[x,1.395,-.055]);
+  addMesh(trolley,new THREE.CylinderGeometry(.052,.052,.025,10),darkSteel,[x,1.445,-.055]);
+ }
+ // folded dark towel and a gold barber comb on the upper tray.
+ addMesh(trolley,new THREE.BoxGeometry(.28,.045,.2),makeMat(0x202126,.95),[.19,1.075,.16]);
+ const comb=addMesh(trolley,new THREE.BoxGeometry(.38,.025,.075),makeMat(0xb99a61,.55),[-.19,1.075,.16]);comb.rotation.y=-.12;
+ for(let tooth=0;tooth<9;tooth++)addMesh(trolley,new THREE.BoxGeometry(.012,.035,.018),makeMat(0xb99a61,.55),[-.35+tooth*.04,1.045,.19]);
  // chair and base
  const chair=new THREE.Group();scene.add(chair);
  addMesh(chair,new THREE.CylinderGeometry(.16,.28,.16,24),makeMat(0x171719),[0,.12,0]);
