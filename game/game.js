@@ -3,7 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const $ = id => document.getElementById(id);
 const fa = n => String(Math.round(n)).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const sceneEl=$('scene');
-let renderer,scene,camera,clock,customer,clipper,hairBits=[],hairGroup,head,game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0};
+let renderer,scene,camera,clock,customer,clipper,hairBits=[],hairGroup,head,currentCharacterId=null,eventMotionUntil=0,eventMotionType='',game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0};
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
 let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();\nlet audioContext=null,clipperOsc=null,clipperGain=null;
@@ -92,7 +92,7 @@ function init3D(){
  const resize=()=>{const w=sceneEl.clientWidth,h=sceneEl.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(sceneEl);resize();
  clock=new THREE.Clock();$('scene').querySelector('.loading').style.display='none';animate();
 }
-function animate(){requestAnimationFrame(animate);if(!renderer)return;const t=clock.getElapsedTime();if(customer){head.rotation.y=game.running&&!game.paused?Math.sin(t*1.4)*.07:Math.sin(t*.6)*.025;head.rotation.z=game.running&&!game.paused?Math.sin(t*2.2)*.018:0;customer.position.y=game.running&&!game.paused?Math.sin(t*2)*.018:0;}if(clipper?.visible){clipper.position.lerp(new THREE.Vector3(game.clipX,game.clipY,1.1),.28);clipper.rotation.z=-.5+Math.sin(t*24)*.06;}renderer.render(scene,camera);}
+function animate(){requestAnimationFrame(animate);if(!renderer)return;const t=clock.getElapsedTime();if(customer){const active=game.running&&!game.paused;const eventMotion=active&&Date.now()<eventMotionUntil;head.rotation.y=eventMotion&&eventMotionType==='shake'?Math.sin(t*27)*.24:active?Math.sin(t*1.4)*.07:Math.sin(t*.6)*.025;head.rotation.z=eventMotion&&eventMotionType==='shake'?Math.sin(t*31)*.09:active?Math.sin(t*2.2)*.018:0;customer.position.y=active?Math.sin(t*2)*.018:0;customer.rotation.y=eventMotion&&eventMotionType==='turn'?Math.sin(t*9)*.18:eventMotion&&eventMotionType==='dance'?Math.sin(t*8)*.11:0;}if(clipper?.visible){clipper.position.lerp(new THREE.Vector3(game.clipX,game.clipY,1.1),.28);clipper.rotation.z=-.5+Math.sin(t*24)*.06;}renderer.render(scene,camera);}
 function weightedPick(items,weightOf=x=>Number(x.weight)||1){
  const valid=items.filter(x=>Number(weightOf(x))>0);if(!valid.length)return null;
  const total=valid.reduce((n,x)=>n+Number(weightOf(x)),0);let roll=Math.random()*total;
@@ -109,7 +109,7 @@ function randomizeCustomer(){
  ];
  const look=looks[Math.floor(Math.random()*looks.length)];
  if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>d.character_id===picked.id&&d.active!==false);const chosen=weightedPick(linesFor,d=>d.weight);if(chosen)say(chosen.line_text);else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
- const visual=picked?.visual_key||'';
+ currentCharacterId=picked?.id||null;const visual=picked?.visual_key||'';
  const palette={bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
  if(hairGroup)hairGroup.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(chosenLook.hair)});
@@ -139,10 +139,10 @@ function gameLoop(){
   let eventShown=false;
   const eventGap={easy:9000,normal:7000,hard:5500,chaos:4000}[difficulty]||7000;if(Date.now()-game.lastEvent>eventGap+Math.random()*3500){
    const ev=chooseEvent();
-   if(ev){say(ev.t);game.mood=Math.max(0,Math.min(100,game.mood+Number(ev.m||0)));game.score=Math.max(0,game.score+Number(ev.score||0));eventShown=true;}
+   if(ev){say(ev.t);if(/head[_-]?move|sneeze|complaint/.test(String(ev.slug||''))){eventMotionType='shake';eventMotionUntil=Date.now()+1050;}else if(/phone|mom[_-]?call|door_call|second-customer/.test(String(ev.slug||''))){eventMotionType='turn';eventMotionUntil=Date.now()+1250;}else if(/dance/.test(String(ev.slug||''))){eventMotionType='dance';eventMotionUntil=Date.now()+1800;}game.mood=Math.max(0,Math.min(100,game.mood+Number(ev.m||0)));game.score=Math.max(0,game.score+Number(ev.score||0));eventShown=true;}
    game.lastEvent=Date.now();
   }
-  if(!eventShown&&Math.random()<.13){const pool=remoteDialogues.filter(d=>d.active!==false);const next=weightedPick(pool,d=>d.weight);if(next)say(next.line_text);else if(lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);}
+  if(!eventShown&&Math.random()<.13){const pool=remoteDialogues.filter(d=>d.active!==false&&(!d.character_id||d.character_id===currentCharacterId));const next=weightedPick(pool,d=>d.weight);if(next)say(next.line_text);else if(lines.length>1)say(lines[1+Math.floor(Math.random()*(lines.length-1))]);}
   updateHud();if(game.time<=0)finish();
  },1000);
 }
