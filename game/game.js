@@ -180,12 +180,15 @@ function trimAt(e){
  if(hits.length){
   const hit=hits[0],bit=hit.object;
   if(Date.now()-game.shaveCooldown>32){
-   bit.visible=false;game.trim++;const combo=Math.min(5,1+Math.floor(game.trim/12));game.score+=2*combo;playTrimSound();
-   game.mood=Math.max(0,game.mood-0.55);
-   game.shaveCooldown=Date.now();
    const world=hit.point;game.clipX=world.x;game.clipY=world.y;
-   if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»','«این دفعه انگار بلدی استاد!»'][Math.floor(Math.random()*4)]);
-   updateHud();
+   if(!bit.userData.shaved){
+    bit.userData.shaved=true;bit.visible=false;game.trim++;
+    const combo=Math.min(5,1+Math.floor(game.trim/12));game.score+=2*combo;
+    playTrimSound();game.mood=Math.max(0,game.mood-0.55);
+    if(game.trim%8===0)say(['«اوه! داره خوب می‌شه…»','«فقط اون گوشه رو خراب نکنی استاد!»','«داداش داری زیادی حرفه‌ای می‌زنی!»','«این دفعه انگار بلدی استاد!»'][Math.floor(Math.random()*4)]);
+    updateHud();
+   }
+   game.shaveCooldown=Date.now();
   }
  }else if(raycaster.ray.intersectPlane(trimPlane,trimPoint)){
   game.clipX=trimPoint.x;game.clipY=trimPoint.y;
