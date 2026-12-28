@@ -48,7 +48,7 @@ const events=[
 {t:'🧃 مشتری وسط کار نوشیدنی خواست!',m:5},{t:'🕺 مشتری با آهنگ سرش رو تکون می‌ده!',m:8}
 ];
 function makeMat(color,rough=.72){return new THREE.MeshStandardMaterial({color,roughness:rough});}
-function createStubbleMap(hex){const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const ctx=canvas.getContext('2d');const base='#'+hex.toString(16).padStart(6,'0');ctx.fillStyle=base;ctx.fillRect(0,0,256,256);const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.userData.canvas=canvas;map.userData.context=ctx;map.userData.baseColor=base;return map;}
+function createStubbleMap(hex){const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const ctx=canvas.getContext('2d');const base='#'+hex.toString(16).padStart(6,'0');ctx.fillStyle=base;ctx.fillRect(0,0,256,256);const tone=ctx.createLinearGradient(0,0,0,256);tone.addColorStop(0,'rgba(255,224,190,.10)');tone.addColorStop(.48,'rgba(120,66,48,.025)');tone.addColorStop(1,'rgba(58,35,29,.16)');ctx.fillStyle=tone;ctx.fillRect(0,0,256,256);for(let i=0;i<1050;i++){const x=Math.random()*256,y=Math.random()*256,r=.25+Math.random()*.55;ctx.fillStyle=Math.random()>.52?'rgba(75,43,33,.10)':'rgba(255,224,190,.12)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.userData.canvas=canvas;map.userData.context=ctx;map.userData.baseColor=base;return map;}
 function addStubblePatch(bit){
  const map=hairCap?.material?.map,ctx=map?.userData?.context;if(!ctx)return;
  const phi=Math.atan2(bit.position.z,-bit.position.x),u=((phi/(Math.PI*2))%1+1)%1;
