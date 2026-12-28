@@ -3,7 +3,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const $ = id => document.getElementById(id);
 const fa = n => String(Math.round(n)).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const sceneEl=$('scene');
-let renderer,scene,camera,clock,customer,clipper,hairBits=[],clippings=[],hairGroup,hairCap,head,faceMouth,faceEyes=[],faceBrows=[],faceDetails=null,armGroups=[],hairZoneTotals={front:0,back:0,left:0,right:0},currentCharacterId=null,eventMotionUntil=0,eventMotionType='',game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
+let renderer,scene,camera,clock,customer,clipper,hairBits=[],clippings=[],hairGroup,hairCap,head,faceMouth,faceEyes=[],faceBrows=[],faceDetails=null,armGroups=[],hairZoneTotals={front:0,back:0,left:0,right:0},currentCharacterId=null,currentCharacterSlug=null,eventMotionUntil=0,eventMotionType='',game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
 let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();
@@ -148,7 +148,7 @@ function randomizeCustomer(){
  ];
  const look=looks[Math.floor(Math.random()*looks.length)];
  if(picked&&remoteDialogues.length){const linesFor=remoteDialogues.filter(d=>d.character_id===picked.id&&d.active!==false);const chosen=pickDialogue(linesFor);if(chosen){say(chosen.line_text);playVoice(chosen.audio_path);}else say(picked.display_name+'؛ «خب استاد، شروع کنیم!»');}
- currentCharacterId=picked?.id||null;const visual=picked?.visual_key||'';currentPersonality=CHARACTER_PERSONALITIES[visual]||CHARACTER_PERSONALITIES.standard;
+ currentCharacterId=picked?.id||null;currentCharacterSlug=picked?.slug||null;const visual=picked?.visual_key||'';currentPersonality=CHARACTER_PERSONALITIES[visual]||CHARACTER_PERSONALITIES.standard;
  const palette={standard:{hair:0x201713,shirt:0x263c40,skin:0xb97852},bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
  if(faceDetails)updateCharacterDetails(visual);
@@ -223,7 +223,7 @@ function chooseEvent(){
  const canonical=s=>({'head-move':'head_move','mom-call':'mom_call','mirror-demand':'mirror_now','phone-ring':'phone_call','viral-selfie':'selfie','photo-pose':'selfie','style_photo':'selfie','late_friend':'second-customer','door_call':'second-customer','scissors_drop':'scissors_drop'}[s]||s);
  const unique=new Map();
  for(const ev of source.filter(x=>x.active!==false)){const key=canonical(ev.slug||ev.t||ev.title);const prior=unique.get(key);if(!prior||(ev.slug===key&&prior.slug!==key))unique.set(key,ev);}
- const currentSlug=remoteCharacters.find(c=>c.id===currentCharacterId)?.slug;
+ const currentSlug=currentCharacterSlug;
  const eligible=[...unique.values()].filter(ev=>{const meta=ev.metadata||{};const minTime=Number(meta.min_elapsed_seconds||0),maxTime=Number(meta.max_elapsed_seconds||9999);const only=Array.isArray(meta.character_slugs)?meta.character_slugs:[];const charOK=!only.length||only.includes(currentSlug);const windowOK=game.elapsed>=minTime&&game.elapsed<=maxTime;const cooled=now-(eventCooldowns[canonical(ev.slug||ev.t)]||0)>=Math.max(0,Number(ev.cooldown_seconds??ev.cooldown??12))*1000;return charOK&&windowOK&&cooled;});
  // One event roll per interval prevents many independent percentages from
  // stacking into an almost-guaranteed interruption.
