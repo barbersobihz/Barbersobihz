@@ -193,7 +193,8 @@ async function start(){
    say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');
    $('intro').hidden=false;$('result').hidden=true;return;
   }
-  await loadPublicLeaderboard();
+  if(remoteSettings.config?.public_leaderboard===true)await loadPublicLeaderboard();
+  else{const panel=$('publicLeaderboard');if(panel)panel.hidden=true;}
   if(remoteSettings.enabled===false){
    say('بازی فعلاً توسط مدیریت غیرفعال شده است.');
    $('intro').hidden=false;$('result').hidden=true;return;
