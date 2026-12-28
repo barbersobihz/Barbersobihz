@@ -61,7 +61,7 @@ function addStubblePatch(bit){
  const theta=Math.acos(Math.max(-1,Math.min(1,localY/radial)));
  const x=u*256,y=Math.max(0,Math.min(255,theta/Math.PI*256));
  const density=ratio<=.12?34:ratio<=.22?27:18;
- for(let i=0;i<density;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*(density===30?6.1:5.2);ctx.fillStyle=i%3?'rgba(42,27,22,.34)':'rgba(255,225,195,.22)';ctx.beginPath();ctx.arc((x+Math.cos(a)*r+256)%256,y+Math.sin(a)*r,.55+Math.random()*.65,0,Math.PI*2);ctx.fill();}
+ for(let i=0;i<density;i++){const seed=(bit.id*9301+i*49297+233280)%233280,rand=seed/233280,a=rand*Math.PI*2,spread=ratio<=.12?6.1:5.2,r=Math.sqrt(((seed*9301)%233280)/233280)*spread,alpha=ratio<=.12?.48:ratio<=.22?.39:.29,dot=.48+rand*.48;ctx.fillStyle=i%4===0?'rgba(255,225,195,.16)':'rgba(42,27,22,'+alpha+')';ctx.beginPath();ctx.arc((x+Math.cos(a)*r+256)%256,y+Math.sin(a)*r,dot,0,Math.PI*2);ctx.fill();}
  bit.userData.stubbleApplied=true;bit.userData.stubbleRatio=ratio;map.needsUpdate=true;
 }
 function resetStubble(){const map=hairCap?.material?.map,ctx=map?.userData?.context,pixels=map?.userData?.basePixels;if(!ctx||!pixels)return;ctx.putImageData(pixels,0,0);map.needsUpdate=true;}
