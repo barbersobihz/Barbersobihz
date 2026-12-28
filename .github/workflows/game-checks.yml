@@ -60,6 +60,8 @@ jobs:
           assert.match(game, /lastCutRatio/, 'Hair region must retain its simulated cut ratio');
           assert.match(game, /targetScale\.y<=bit\.userData\.baseScale\.y\*\.34/, 'Shorter passes must reveal gradual stubble');
           assert.match(game, /function updateClipperGuardVisual/, 'Selected guard must be visible on clipper model');
+          assert.match(game, /for\(let i=0;i<1050;i\+\+\)/, 'Scalp texture grain detail missing');
+          assert.match(game, /tone\.addColorStop\(1/, 'Scalp tonal gradient missing');
           assert.match(game, /clipperGuardVisual\.scale\.y/, 'Clipper guard visual must reflect selected guard');
           assert.match(html, /id="toolReadout"/, 'Tool readout missing');
           assert.match(game, /clipperLeverOpen/, 'Lever state must affect cut length');
