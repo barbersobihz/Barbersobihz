@@ -351,7 +351,7 @@ function trimAt(e){
     const firstTrim=!bit.userData.trimmed;
     bit.userData.cutting=true;bit.userData.trimmed=true;
     bit.userData.cutFrom=bit.scale.clone();bit.userData.cutTargetScale=targetScale;bit.userData.cutStartedAt=performance.now();bit.userData.cutDuration=190;
-    if(targetScale.y<=bit.userData.baseScale.y*.07){bit.userData.shaved=true;addStubblePatch(bit);}
+    if(targetScale.y<=bit.userData.baseScale.y*.07){bit.userData.shaved=true;addStubblePatch(bit);}else if(targetScale.y<=bit.userData.baseScale.y*.34){addStubblePatch(bit);}
     spawnClippings(world);
     if(firstTrim){
      game.trim++;game.zones[bit.userData.zone]=(game.zones[bit.userData.zone]||0)+1;
