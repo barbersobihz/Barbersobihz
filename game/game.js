@@ -216,7 +216,7 @@ async function start(){
    $('intro').hidden=false;$('result').hidden=true;return;
   }
   const cfg=remoteSettings.config||{};
-  eventMotionType='';eventMotionUntil=0;game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0}};
+  eventMotionType='';eventMotionUntil=0;game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0,walkoutAt:0,zones:{front:0,back:0,left:0,right:0,crown:0}};
   resetStubble();
   hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;b.userData.trimmed=false;b.userData.cutting=false;delete b.userData.cutTarget;delete b.userData.cutStartedAt;delete b.userData.cutFrom;delete b.userData.cutTargetScale;if(b.userData.baseScale)b.scale.copy(b.userData.baseScale);});
   randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;
