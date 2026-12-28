@@ -535,7 +535,35 @@ input,textarea,select{min-width:0;max-width:100%}
  <section id="c-messages" class="section"><div class="card"><h3>ارتباط با مدیریت 💬</h3><div class="field"><label>موضوع پیام</label><select id="messageCategory"><option value="general">پیام عمومی</option><option value="suggestion">پیشنهاد</option><option value="complaint">شکایت</option><option value="feedback">انتقاد و بازخورد</option><option value="praise">قدردانی</option><option value="other">سایر</option></select></div><div class="field"><label>پیام شما</label><textarea id="messageText" placeholder="پیامت رو اینجا بنویس..."></textarea></div><button onclick="sendMessage()">ارسال پیام</button><p class="muted">وضعیت هر پیام از طریق مدیریت به‌روزرسانی می‌شود. پیوست عکس در این نسخه فعال نیست.</p><h3 style="margin-top:20px">گفت‌وگوها</h3><div id="myMessages"></div></div></section>
  <section id="c-history" class="section"><div class="card"><h3>تاریخچه امتیازها</h3><div id="myHistory"></div></div></section>
  <section id="c-news" class="section"><div class="card"><h3>اخبار و اطلاعیه‌ها</h3><div id="newsList"></div></div></section>
- <section class="card" id="loyaltyExtra"><h3>کارت وفاداری اختصاصی SOBI BARBER</h3><p class="muted">کارت را لمس کن تا پشت آن و QR اختصاصی را ببینی.</p><div class="sobi-card-scene" onclick="this.classList.toggle('flipped')"><div class="sobi-card-3d"><div class="sobi-card-face sobi-card-front"><div class="sobi-card-crown">♛</div><div class="sobi-card-brand">SOBI BARBER <span>✂</span></div><div class="sobi-card-portrait" aria-hidden="true"><svg viewBox="0 0 180 190"><defs><linearGradient id="engraveGold"><stop stop-color="#f4d99b"/><stop offset="1" stop-color="#8b6933"/></linearGradient></defs><path d="M47 168 Q38 130 57 111 L68 98 65 73 Q66 29 91 25 Q124 23 130 69 L125 99 143 119 Q157 140 151 168Z" fill="#161719" stroke="url(#engraveGold)" stroke-width="2"/><path d="M65 72 Q69 27 105 29 Q131 35 130 70 L120 57 108 46 91 56 72 62Z" fill="#0a0b0d" stroke="#d8b15e" stroke-width="2"/><path d="M77 82 l14 -3 M105 79 l13 3 M91 85 l-3 10 9 2 M84 108 Q99 117 113 106 M74 112 Q91 147 122 112" fill="none" stroke="#d8b15e" stroke-width="2"/><path d="M58 124 L31 157 M122 124 L149 157 M42 151 L62 139 M138 151 L118 139" stroke="#d8b15e" stroke-width="3"/><path d="M26 168 Q90 147 154 168" fill="none" stroke="#d8b15e" stroke-width="2"/></svg></div><div class="sobi-card-holder" id="cardHolder">دارنده کارت</div><div class="sobi-card-official-seal" id="sobiCardOfficialSeal" hidden><span class="seal-crown">♛</span><b>SOBI BARBER</b><small>OFFICIALLY VERIFIED</small><i>✦</i></div><div class="sobi-card-stats" id="sobiCardStats"><span>مراجعه<b id="cardVisits">۰</b></span><span>سطح عضویت<b id="cardLevel">برنزی</b></span><span>امتیاز<b id="cardPoints">۰</b></span><span>محبوبیت<b id="cardPopularityValue">۰/۱۰۰</b></span><span>اعتبار کارت<b id="cardCredit">۰ تومان</b></span></div><div class="sobi-card-meta"><span><b id="cardMemberCode"></b></span><span><b id="cardExpiry"></b></span></div><div class="sobi-card-footer">LOYALTY • CRAFT • STYLE</div></div><div class="sobi-card-face sobi-card-back"><div class="sobi-card-brand">SOBI BARBER <span>♛</span></div><div id="cardQr" class="sobi-card-qr">QR</div><div class="sobi-card-backnote">کارت وفاداری دیجیتال • برای مشاهده پروفایل اسکن کن</div><div class="sobi-card-footer">✂ EST. SOBI BARBER CLUB</div></div></div></div><button class="ghost" style="width:100%;margin-top:12px" onclick="document.querySelector('.sobi-card-scene')?.classList.toggle('flipped')">چرخاندن کارت ↻</button><button class="ghost" id="sobiShareCardBtn" type="button" style="width:100%;margin-top:8px" onclick="shareSobiCard()">اشتراک‌گذاری کارت ↗</button><p class="muted" id="sobiCardShareStatus" style="text-align:center;margin:6px 0 0">کارتت را با دوستانت به اشتراک بگذار.</p></section>
+ <section class="card" id="loyaltyExtra">
+<h3>کارت وفاداری اختصاصی SOBI BARBER</h3>
+<p class="muted">برای دیدن پشت کارت و QR اختصاصی، کارت را لمس کن یا دکمه چرخاندن را بزن.</p>
+<div class="sobi-card-scene" id="sobiCardScene" role="button" tabindex="0" aria-label="چرخاندن کارت وفاداری" onclick="flipSobiCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipSobiCard()}">
+ <div class="sobi-card-3d">
+  <div class="sobi-card-face sobi-card-front">
+   <img class="sobi-card-art" src="loyalty-card-front.PNG" alt="طرح روی کارت وفاداری Sobi Barber">
+   <div class="sobi-card-front-overlay">
+    <div class="sobi-card-holder" id="cardHolder">دارنده کارت</div>
+    <div class="sobi-card-stats" id="sobiCardStats">
+     <span>مراجعه<b id="cardVisits">۰</b></span><span>سطح<b id="cardLevel">برنزی</b></span><span>امتیاز<b id="cardPoints">۰</b></span><span>محبوبیت<b id="cardPopularityValue">۰/۱۰۰</b></span>
+    </div>
+    <div class="sobi-card-meta"><span>کد عضویت<b id="cardMemberCode"></b></span><span>اعتبار تا<b id="cardExpiry"></b></span></div>
+   </div>
+   <div class="sobi-card-official-seal" id="sobiCardOfficialSeal" hidden><span class="seal-crown">♛</span><b>SOBI BARBER</b><small>OFFICIALLY VERIFIED</small><i>✦</i></div>
+  </div>
+  <div class="sobi-card-face sobi-card-back">
+   <img class="sobi-card-art" src="9BD147A1-2488-4857-AA2A-7AE9D30D592F.PNG" alt="طرح پشت کارت وفاداری Sobi Barber">
+   <img class="sobi-card-back-logo" src="sobi-barber-logo.PNG" alt="لوگوی Sobi Barber">
+   <div id="cardQr" class="sobi-card-qr" aria-label="QR اختصاصی عضو">QR</div>
+   <div class="sobi-card-backnote">QR اختصاصی عضویت • SOBI BARBER</div>
+   <div class="sobi-card-approved-caption" id="sobiCardApprovedCaption" hidden>مهر رسمی مدیریت فعال است</div>
+  </div>
+ </div>
+</div>
+<button class="ghost" style="width:100%;margin-top:12px" type="button" onclick="flipSobiCard()">چرخاندن کارت ↻</button>
+<button class="ghost" id="sobiShareCardBtn" type="button" style="width:100%;margin-top:8px" onclick="shareSobiCard()">ساخت تصویر کارت برای استوری و اشتراک‌گذاری ↗</button>
+<p class="muted" id="sobiCardShareStatus" style="text-align:center;margin:6px 0 0">تصویر کارت با اطلاعات عضویتت آماده اشتراک‌گذاری می‌شود.</p>
+</section>
  <section class="card"><h3>آمار و محبوبیت من</h3><div class="loyalty-side"><div class="stat">دفعات مراجعه<b id="visitMetric">۰</b></div><div class="stat">امتیاز فعلی<b id="pointMetric">۰</b></div><div class="stat">امتیاز کل کسب‌شده<b id="earnedMetric">۰</b></div><div class="stat">جوایز دریافت‌شده<b id="rewardMetric">۰</b></div><div class="stat">دوستان دعوت‌شده<b id="refMetric">۰</b></div><div class="stat">سطح وفاداری<b id="loyaltyMetric">تازه‌وارد</b></div><div class="stat">شاخص محبوبیت<b id="popularityMetric">۰</b></div><div class="stat">مهرهای اختصاصی<b id="stampMetric">۰</b></div></div></section>
  <section class="card"><h3>ماموریت روزانه</h3><p class="muted">هر روز یک بار چک‌این کن و ۱۰ امتیاز بگیر.</p><div class="actions"><button id="dailyCheckBtn" onclick="claimDailyCheckin()">ثبت چک‌این روزانه +۱۰</button><span class="mini-tag" id="dailyCheckStatus">آماده دریافت</span></div></section>
  <section class="card"><h3>دعوت از دوستان</h3><p class="muted">کد اختصاصی تو؛ با دعوت دوستان، بعد از اولین مراجعه واقعی و تأیید مدیریت پاداش می‌گیری.</p><div class="ref-code" id="myReferralCode">SOBI-XXXX</div><div class="actions" style="margin-top:9px"><button class="ghost" onclick="copyReferralCode()">کپی کد معرف</button><button onclick="shareReferral()">دعوت از دوستان</button></div><div class="muted" id="referralSummary"></div></section>
@@ -2220,6 +2248,110 @@ window.sobiAdminSavePuzzle=async function(){
  }catch(e){window.toast?.(e.message||'ذخیره مرحله ناموفق بود.')}};
 const oldRender=window.renderAdmin;window.renderAdmin=function(){oldRender?.();const active=(data.bookings||[]).filter(b=>['در انتظار تأیید','pending'].includes(b.status));const archived=(data.bookings||[]).filter(b=>!['در انتظار تأیید','pending'].includes(b.status));const render=(arr,controls)=>arr.slice().reverse().map(b=>'<div class="listitem"><b>'+escP(nameOf(b.user))+'</b><div class="booking-meta"><span>خدمت<br>'+escP(b.service)+'</span><span>تاریخ<br>'+escP(b.date)+'</span><span>ساعت<br>'+escP(b.time)+'</span></div><p class="muted">'+escP(b.note)+'<br>وضعیت: '+escP(b.status)+'</p>'+(controls?'<div class="actions"><button class="good" onclick="bookingStatus('+b.id+',\'تأیید شد\')">تأیید</button><button class="ghost" onclick="bookingStatus('+b.id+',\'انجام شد\')">انجام شد</button><button class="danger" onclick="bookingStatus('+b.id+',\'لغو شد\')">لغو</button></div>':(b.status==='تأیید شد'?'<div class="actions"><button class="ghost" onclick="bookingStatus('+b.id+',\'انجام شد\')">ثبت انجام نوبت</button><button class="danger" onclick="bookingStatus('+b.id+',\'لغو شد\')">لغو نوبت</button></div>':''))+'</div>').join('')||'<p class="muted">موردی وجود ندارد.</p>';$p('adminBookings').innerHTML=render(active,true);$p('adminBookingsArchive').innerHTML=render(archived,false)};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;if(b.dataset.tab==='c-puzzle')sobiPuzzleLoad();if(b.dataset.tab==='a-puzzle')sobiAdminPuzzleLoad()});
+})();
+</script>
+
+<style id="sobi-card-final-assets">
+#loyaltyExtra .sobi-card-scene{width:100%;max-width:620px;margin:14px auto;perspective:1400px;-webkit-perspective:1400px;touch-action:pan-y}
+#loyaltyExtra .sobi-card-3d{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.72,.2,1);will-change:transform}
+#loyaltyExtra .sobi-card-scene.flipped .sobi-card-3d{transform:rotateY(180deg)}
+#loyaltyExtra .sobi-card-face{position:absolute;inset:0;overflow:hidden;border-radius:clamp(12px,2.8vw,22px);border:1px solid #d8b15e;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 38px #0008;background:#111}
+#loyaltyExtra .sobi-card-face.sobi-card-back{transform:rotateY(180deg)}
+#loyaltyExtra .sobi-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#loyaltyExtra .sobi-card-front-overlay{position:absolute;inset:0;color:#f6dda1;pointer-events:none}
+#loyaltyExtra .sobi-card-front .sobi-card-holder{position:absolute!important;right:51%!important;top:20%!important;max-width:43%!important;width:43%;font-size:clamp(10px,2.2vw,17px)!important;line-height:1.25;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px #000}
+#loyaltyExtra .sobi-card-front .sobi-card-stats{position:absolute!important;right:50%!important;top:39%!important;width:44%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(3px,.7vw,7px)!important;margin:0!important}
+#loyaltyExtra .sobi-card-front .sobi-card-stats span{min-width:0;padding:clamp(3px,.7vw,7px) 2px;border:1px solid #d9b96c99;border-radius:6px;background:#120f0cbb;color:#f0d18d;font-size:clamp(6px,1.35vw,10px);line-height:1.2;text-align:center;display:flex;flex-direction:column;gap:2px}
+#loyaltyExtra .sobi-card-front .sobi-card-stats b{font-size:clamp(8px,1.7vw,13px);color:#fff0c5;white-space:nowrap}
+#loyaltyExtra .sobi-card-front .sobi-card-meta{position:absolute!important;right:50%!important;bottom:7%!important;width:44%!important;display:grid!important;grid-template-columns:1fr 1fr;gap:5px;font-size:clamp(6px,1.15vw,9px);line-height:1.2;color:#f1d596}
+#loyaltyExtra .sobi-card-front .sobi-card-meta span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#loyaltyExtra .sobi-card-front .sobi-card-meta b{display:block;font-size:clamp(7px,1.45vw,11px);color:#fff1c9;margin-top:2px}
+#loyaltyExtra .sobi-card-official-seal{position:absolute;z-index:7;left:4%;bottom:5%;width:clamp(48px,12%,82px);aspect-ratio:1;border:2px double #f2d58c;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;color:#ffe6a9;background:radial-gradient(circle,#4b3518,#171008 72%);box-shadow:0 0 0 3px #8c6a31,0 0 16px #d8b15e88,inset 0 0 9px #fff2b2;transform:rotate(-10deg);pointer-events:none}
+#loyaltyExtra .sobi-card-official-seal[hidden],#loyaltyExtra #sobiCardApprovedCaption[hidden]{display:none!important}
+#loyaltyExtra .sobi-card-official-seal .seal-crown{font-size:clamp(12px,2.8vw,21px);line-height:1}
+#loyaltyExtra .sobi-card-official-seal b{font-size:clamp(4px,.9vw,7px);letter-spacing:.2px}
+#loyaltyExtra .sobi-card-official-seal small{font-size:clamp(3px,.7vw,5px)}
+#loyaltyExtra .sobi-card-official-seal i{font-style:normal;font-size:8px}
+#loyaltyExtra .sobi-card-back-logo{position:absolute;left:5%;bottom:7%;width:14%;height:22%;object-fit:contain;filter:drop-shadow(0 2px 5px #000)}
+#loyaltyExtra .sobi-card-qr{position:absolute;right:8%;top:23%;width:25%;aspect-ratio:1;min-width:0;min-height:0;padding:4px;background:#fff;border:3px solid #f5dfaa;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 12px #0009}
+#loyaltyExtra .sobi-card-qr img,#loyaltyExtra .sobi-card-qr canvas{width:100%!important;height:100%!important;max-width:100%;object-fit:contain;display:block}
+#loyaltyExtra .sobi-card-backnote{position:absolute;right:5%;bottom:5%;width:55%;font-size:clamp(6px,1.15vw,9px);color:#f6dfaa;text-align:center;text-shadow:0 1px 4px #000}
+#loyaltyExtra .sobi-card-approved-caption{position:absolute;left:4%;top:6%;font-size:clamp(5px,1vw,8px);color:#f9dfa1;text-shadow:0 1px 4px #000}
+@media(max-width:390px){#loyaltyExtra .sobi-card-front .sobi-card-holder{top:19%!important}#loyaltyExtra .sobi-card-front .sobi-card-stats{top:37%!important;gap:2px!important}#loyaltyExtra .sobi-card-front .sobi-card-meta{bottom:6%!important}}
+</style>
+<script id="sobi-card-final-controller">
+(function(){
+ const $=id=>document.getElementById(id);
+ const frontSrc='loyalty-card-front.PNG',backSrc='9BD147A1-2488-4857-AA2A-7AE9D30D592F.PNG',logoSrc='sobi-barber-logo.PNG';
+ function member(){try{return typeof user==='function'?user():null}catch(e){return null}}
+ function fmt(n){return Number(n||0).toLocaleString('fa-IR')}
+ function refresh(){
+  const u=member();if(!u)return;
+  const visits=Number(u.visits)||0,points=Number(u.points)||0;
+  const level=points>=700?'الماسی':points>=350?'طلایی':points>=150?'نقره‌ای':'برنزی';
+  if($('cardHolder'))$('cardHolder').textContent=[u.first,u.last].filter(Boolean).join(' ')||'دارنده کارت';
+  if($('cardVisits'))$('cardVisits').textContent=fmt(visits);
+  if($('cardLevel'))$('cardLevel').textContent=level;
+  if($('cardPoints'))$('cardPoints').textContent=fmt(points);
+  if($('cardPopularityValue'))$('cardPopularityValue').textContent=fmt(window.getPopularityForAdmin?window.getPopularityForAdmin(u):(Number(u.popularity)||0))+'/۱۰۰';
+  if($('cardMemberCode'))$('cardMemberCode').textContent=u.id||'—';
+  if($('cardExpiry'))$('cardExpiry').textContent=(u.cardExpiry||'—');
+  const approved=u.loyaltyStatus==='approved'||u.loyaltyApproved===true;
+  if($('sobiCardOfficialSeal'))$('sobiCardOfficialSeal').hidden=!approved;
+  if($('sobiCardApprovedCaption'))$('sobiCardApprovedCaption').hidden=!approved;
+  const qr=$('cardQr');
+  if(qr){
+   qr.innerHTML='';const payload='SOBI-BARBER:'+String(u.id||'');
+   qr.style.cssText='background:#fff;padding:4px;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden';
+   try{if(!window.QRCode)throw new Error('QR library unavailable');new QRCode(qr,{text:payload,width:220,height:220,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
+   catch(e){const img=document.createElement('img');img.alt='QR کد عضویت '+String(u.id||'');img.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=1&data='+encodeURIComponent(payload);qr.appendChild(img)}
+  }
+ }
+ window.flipSobiCard=function(){const scene=$('sobiCardScene');if(scene)scene.classList.toggle('flipped')};
+ const priorRenderCustomer=window.renderCustomer;
+ window.renderCustomer=function(){if(typeof priorRenderCustomer==='function')priorRenderCustomer();refresh()};
+ const priorRenderAdmin=window.renderAdmin;
+ window.renderAdmin=function(){
+  if(typeof priorRenderAdmin==='function')priorRenderAdmin();
+  const host=$('adminLoyaltyApprovals');if(!host)return;
+  const pending=(data.users||[]).filter(u=>u.loyaltyStatus==='pending'||(u.loyaltyRequested&&!u.loyaltyApproved));
+  host.innerHTML=pending.map(u=>'<div class="listitem"><b>'+String(u.first||'')+' '+String(u.last||'')+'</b> <span class="mini-tag">'+String(u.id||'')+'</span><button class="good" type="button" onclick="approveLoyaltyMember(\''+String(u.id).replace(/'/g,'')+'\')">تأیید و فعال‌سازی مهر رسمی</button><button class="danger" type="button" onclick="rejectLoyaltyMember(\''+String(u.id).replace(/'/g,'')+'\')">رد درخواست</button></div>').join('')||'<p class="muted">درخواستی برای مهر رسمی وجود ندارد.</p>';
+ };
+ function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('بارگذاری تصویر کارت ناموفق بود: '+src));im.src=src})}
+ window.shareSobiCard=async function(){
+  const u=member();if(!u)return;
+  const button=$('sobiShareCardBtn'),status=$('sobiCardShareStatus');
+  if(button){button.disabled=true;button.textContent='در حال ساخت تصویر کارت…'}
+  try{
+   const [art,logo]=await Promise.all([loadImage(frontSrc),loadImage(logoSrc)]);
+   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+   const ctx=canvas.getContext('2d');if(!ctx)throw new Error('ساخت تصویر در این مرورگر پشتیبانی نمی‌شود.');
+   const bg=ctx.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,'#090a0d');bg.addColorStop(.55,'#211a10');bg.addColorStop(1,'#08090c');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1920);
+   ctx.save();ctx.globalAlpha=.14;ctx.drawImage(logo,290,140,500,500);ctx.restore();
+   ctx.drawImage(logo,450,170,180,180);
+   ctx.fillStyle='#f3d58e';ctx.textAlign='center';ctx.direction='rtl';ctx.font='bold 54px Tahoma, sans-serif';ctx.fillText('کارت وفاداری من',540,440);
+   ctx.font='bold 36px Arial, sans-serif';ctx.fillText('SOBI BARBER',540,500);
+   const x=70,y=600,w=940,h=w/1.586;
+   ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=34;ctx.shadowOffsetY=20;ctx.drawImage(art,x,y,w,h);ctx.restore();
+   ctx.fillStyle='rgba(10,9,8,.82)';ctx.fillRect(x+w*.51,y+h*.18,w*.44,h*.61);
+   ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle='#f5d997';
+   const tx=x+w*.92;
+   ctx.font='bold 30px Tahoma, sans-serif';ctx.fillText([u.first,u.last].filter(Boolean).join(' ')||'دارنده کارت',tx,y+h*.30);
+   const visits=Number(u.visits)||0,points=Number(u.points)||0,level=points>=700?'الماسی':points>=350?'طلایی':points>=150?'نقره‌ای':'برنزی';
+   ctx.font='24px Tahoma, sans-serif';
+   [['مراجعه',fmt(visits)],['سطح',level],['امتیاز',fmt(points)],['کد عضویت',String(u.id||'—')],['اعتبار تا',String(u.cardExpiry||'—')]].forEach((it,i)=>{const yy=y+h*(.40+i*.085);ctx.fillText(it[0]+' : '+it[1],tx,yy)});
+   const approved=u.loyaltyStatus==='approved'||u.loyaltyApproved===true;
+   if(approved){ctx.beginPath();ctx.arc(x+105,y+h-100,72,0,Math.PI*2);ctx.fillStyle='#3b2a13';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#f1d58b';ctx.stroke();ctx.fillStyle='#f8e1aa';ctx.textAlign='center';ctx.font='bold 19px Arial';ctx.fillText('SOBI BARBER',x+105,y+h-95);ctx.font='16px Tahoma';ctx.fillText('مهر تأیید مدیریت',x+105,y+h-65)}
+   ctx.fillStyle='#f0d18a';ctx.textAlign='center';ctx.font='24px Tahoma';ctx.fillText('عضویت اختصاصی • باشگاه مشتریان',540,1280);ctx.font='20px Arial';ctx.fillText('barbersobihz.github.io/Barbersobihz',540,1330);
+   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('خروجی تصویر ساخته نشد.')),'image/png'));
+   const file=new File([blob],'Sobi-Barber-Loyalty-Card.png',{type:'image/png'});
+   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sobi Barber Loyalty Card',text:'کارت وفاداری من در Sobi Barber 💈'});if(status)status.textContent='تصویر کارت آماده و منوی اشتراک‌گذاری باز شد.'}
+   else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);if(status)status.textContent='تصویر کارت ساخته شد و دانلود آن آغاز شد؛ می‌توانی آن را در استوری منتشر کنی.'}
+  }catch(e){if(status)status.textContent=e.message||'ساخت تصویر کارت ناموفق بود.';if(typeof toast==='function')toast(e.message||'ساخت تصویر کارت ناموفق بود.')}
+  finally{if(button){button.disabled=false;button.textContent='ساخت تصویر کارت برای استوری و اشتراک‌گذاری ↗'}}
+ };
+ document.addEventListener('DOMContentLoaded',refresh);
+ if(document.readyState!=='loading')refresh();
 })();
 </script>
 </body></html>
