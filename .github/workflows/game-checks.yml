@@ -60,6 +60,10 @@ jobs:
           assert.match(game, /clipperGuardVisual\.scale\.y/, 'Clipper guard visual must reflect selected guard');
           assert.match(html, /id="toolReadout"/, 'Tool readout missing');
           assert.match(game, /clipperLeverOpen/, 'Lever state must affect cut length');
+          assert.match(game, /clipperLeverPivot/, 'Clipper lever must be a visible moving component');
+          assert.match(game, /clipperBlade/, 'Clipper blade must be modeled separately');
+          assert.match(game, /Math\.sin\(t\*145\)/, 'Clipper blade must animate during use');
+          assert.match(game, /Math\.sin\(t\*92\)/, 'Clipper body must show vibration while active');
           assert.match(game, /bit\.userData\.cutting=false/, 'Progressive trimming must release a tuft after each pass');
           assert.match(game, /currentCharacterSlug=picked\?\.slug/, 'Selected customer slug cache missing');
           assert.match(game, /const currentSlug=currentCharacterSlug/, 'Event filtering must use cached customer slug');
