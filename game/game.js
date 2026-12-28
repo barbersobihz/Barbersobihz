@@ -102,7 +102,7 @@ function weightedPick(items,weightOf=x=>Number(x.weight)||1){
  for(const item of valid){roll-=Number(weightOf(item));if(roll<=0)return item;}return valid[valid.length-1];
 }
 function randomizeCustomer(){
- const remoteNames=remoteCharacters.filter(c=>c.character_role==='customer'&&c.active!==false);let available=remoteNames.filter(c=>c.id!==lastCharacterId);if(!available.length)available=remoteNames;const picked=available.length?available[Math.floor(Math.random()*available.length)]:null;lastCharacterId=picked?.id||null;
+ const canonical=s=>({'customer-normal':'normal','customer-bandar':'bandari','customer-rushed':'rushed','customer-kid':'kid','customer-picky':'picky'}[s]||s);const unique=new Map();for(const c of remoteCharacters.filter(x=>x.character_role==='customer'&&x.active!==false)){const key=canonical(c.slug),old=unique.get(key);if(!old||(c.slug===key&&old.slug!==key))unique.set(key,c);}const remoteNames=[...unique.values()];let available=remoteNames.filter(c=>c.id!==lastCharacterId);if(!available.length)available=remoteNames;const picked=available.length?available[Math.floor(Math.random()*available.length)]:null;lastCharacterId=picked?.id||null;
  const looks=[
   {hair:0x201713,shirt:0x263c40,skin:0xb97852,dialogue:'«داداش فقط یه کوچولو مرتب کن!»'},
   {hair:0x30251d,shirt:0x35402d,skin:0xd09a70,dialogue:'«استاد عجله دارم، ولی تمیز دربیاریا!»'},
@@ -128,9 +128,10 @@ async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteLoa
 let loopId=null,eventCooldowns={},lastCharacterId=null;
 function chooseEvent(){
  const now=Date.now();
- const eligible=(remoteEvents.length?remoteEvents:events).filter(ev=>{const meta=ev.metadata||{};const minTime=Number(meta.min_elapsed_seconds||0);const maxTime=Number(meta.max_elapsed_seconds||9999);const only=Array.isArray(meta.character_slugs)?meta.character_slugs:[];const slug=remoteCharacters.find(c=>c.id===currentCharacterId)?.slug;const charOK=!only.length||only.includes(slug);const windowOK=game.elapsed>=minTime&&game.elapsed<=maxTime;const cooled=now-(eventCooldowns[ev.slug||ev.t]||0)>=Number(ev.cooldown_seconds??ev.cooldown??12)*1000;const rarity=String(ev.rarity||'common').toLowerCase();const rarityChance=rarity==='legendary'?.08:rarity==='rare'?.22:rarity==='uncommon'?.55:1;return ev.active!==false&&charOK&&windowOK&&cooled&&Math.random()<rarityChance;});
- if(!eligible.length)return null;
- const ev=weightedPick(eligible,x=>x.probability??1);
+ const eligible=(remoteEvents.length?remoteEvents:events).filter(ev=>{const meta=ev.metadata||{};const minTime=Number(meta.min_elapsed_seconds||0);const maxTime=Number(meta.max_elapsed_seconds||9999);const only=Array.isArray(meta.character_slugs)?meta.character_slugs:[];const slug=remoteCharacters.find(c=>c.id===currentCharacterId)?.slug;const charOK=!only.length||only.includes(slug);const windowOK=game.elapsed>=minTime&&game.elapsed<=maxTime;const cooled=now-(eventCooldowns[ev.slug||ev.t]||0)>=Number(ev.cooldown_seconds??ev.cooldown??12)*1000;return ev.active!==false&&charOK&&windowOK&&cooled;});
+ const rarityPool=eligible.filter(ev=>{const rarity=String(ev.rarity||'common').toLowerCase();const chance=rarity==='legendary'?.08:rarity==='rare'?.22:rarity==='uncommon'?.55:1;return Math.random()<chance;});
+ if(!rarityPool.length)return null;
+ const ev=weightedPick(rarityPool,x=>Math.max(0,Number(x.probability)||1));
  if(!ev)return null;
  eventCooldowns[ev.slug||ev.t]=now;
  return {t:ev.message||ev.t||ev.title,m:Number(ev.mood_delta??ev.m)||0,score:Number(ev.score_delta??ev.score)||0,slug:ev.slug||ev.t};
