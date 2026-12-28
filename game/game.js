@@ -292,8 +292,17 @@ const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster(),trimPlane=new 
 const guardLengthRatios={'0':.055,'0.5':.20,'1':.29,'1.5':.36,'2':.43,'3':.55,'4':.64,'6':.76,'8':.86};
 function getCutScale(bit){
  const guardKey=String(selectedGuard),baseRatio=guardLengthRatios[guardKey]??.055;
- const ratio=Math.min(.94,baseRatio+(clipperLeverOpen?(selectedGuard===0?.085:.025):0));
+ const leverLift=clipperLeverOpen?(selectedGuard===0?.085:.025):0;
  const base=bit.userData.baseScale;
+ // A subtle spatial blend gives upper transition hairs more weight while
+ // preserving the selected guard as the minimum cutting length.
+ const localY=bit.position.y;
+ const verticalBlend=THREE.MathUtils.smoothstep(localY,.12,.39);
+ const sideZone=bit.userData.zone==='left'||bit.userData.zone==='right';
+ const backZone=bit.userData.zone==='back';
+ const transition=sideZone?verticalBlend*.105:backZone?verticalBlend*.065:bit.userData.zone==='crown'?.035:verticalBlend*.025;
+ const ratio=Math.min(.94,baseRatio+leverLift+transition);
+ bit.userData.lastCutRatio=ratio;
  return new THREE.Vector3(base.x*Math.max(.12,ratio),base.y*ratio,base.z*Math.max(.12,ratio));
 }
 function updateClipperGuardVisual(){
