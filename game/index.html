@@ -45,6 +45,12 @@
     <h2 id="resultTitle">استاد، ترکوندی!</h2>
     <p id="resultText"></p>
     <div class="result-stats"><div><b id="finalScore">۰</b><small>امتیاز</small></div><div><b id="finalMood">۰٪</b><small>جنون مشتری</small></div><div><b id="finalTime">۰</b><small>ثانیه دوام آوردی</small></div></div>
+    <div class="score-submit">
+      <label for="playerAlias">اسم نمایشی برای جدول امتیازها</label>
+      <input id="playerAlias" type="text" maxlength="24" minlength="2" autocomplete="nickname" placeholder="مثلاً استاد قیچی">
+      <button id="submitScoreBtn" class="ghost-btn" type="button">ثبت امتیاز برای بررسی مدیریت</button>
+      <small id="scoreSubmitStatus" role="status" aria-live="polite">امتیاز پس از بررسی مدیریت در جدول عمومی نمایش داده می‌شود.</small>
+    </div>
     <img id="sharePreview" alt="کارت نتیجه بازی" hidden style="display:block;max-width:min(100%,360px);height:auto;margin:16px auto;border:1px solid #d8b46a66;border-radius:14px">
     <button id="shareBtn" class="gold-btn">اشتراک‌گذاری نتیجه ↗</button>
     <button id="againBtn" class="ghost-btn">یه مشتری دیگه بیار!</button>
