@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10100f"><title>مدیریت بازی | Sobi Barber</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+<main class="admin-shell">
+<header><a href="./" class="brand">SOBI <b>BARBER</b> 💈</a><span>GAME CONTROL CENTER</span></header>
+<section class="hero"><small>مدیریت اختصاصی بازی</small><h1>داداش فقط یه کوچولو!</h1><p>شخصیت‌ها، دیالوگ‌ها، اتفاقات و تنظیمات بازی را بدون تغییر کد مدیریت کن.</p></section>
+<div id="status" class="status">در حال بررسی نشست مدیریت…</div>
+<div id="adminApp" hidden>
+<nav id="tabs"><button class="active" data-tab="settings">تنظیمات</button><button data-tab="characters">شخصیت‌ها</button><button data-tab="dialogues">دیالوگ‌ها</button><button data-tab="events">اتفاقات</button><button data-tab="scores">امتیازها</button></nav>
+<section class="panel active" id="panel-settings">
+<h2>تنظیمات بازی</h2><div class="grid">
+<label class="toggle"><input id="enabled" type="checkbox"> فعال بودن بازی برای کاربران</label>
+<label>مدت هر دور (ثانیه)<input id="roundSeconds" type="number" min="30" max="180" value="75"></label>
+<label>درجه جنون شروع (۰ تا ۱۰۰)<input id="startingMood" type="number" min="0" max="100" value="18"></label>
+<label>سختی<select id="difficulty"><option value="easy">آسان</option><option value="normal">معمولی</option><option value="hard">سخت</option><option value="chaos">جنون کامل</option></select></label>
+<label class="toggle"><input id="shareEnabled" type="checkbox" checked> فعال بودن اشتراک‌گذاری نتیجه</label>
+<label class="toggle"><input id="leaderboardEnabled" type="checkbox"> جدول امتیاز عمومی (فعلاً آزمایشی)</label>
+</div><button id="saveSettings" class="gold">ذخیره تنظیمات</button></section>
+<section class="panel" id="panel-characters"><div class="panel-head"><h2>شخصیت‌ها</h2><button id="addCharacter">+ شخصیت جدید</button></div><div id="charactersList"></div></section>
+<section class="panel" id="panel-dialogues"><div class="panel-head"><h2>دیالوگ‌ها</h2><button id="addDialogue">+ دیالوگ جدید</button></div><div id="dialoguesList"></div></section>
+<section class="panel" id="panel-events"><div class="panel-head"><h2>اتفاقات تصادفی</h2><button id="addEvent">+ اتفاق جدید</button></div><p class="muted">احتمال، کمیابی، فاصله تکرار و اثر هر اتفاق را مدیریت کن.</p><div id="eventsList"></div></section>
+<section class="panel" id="panel-scores"><h2>امتیازهای ثبت‌شده</h2><p class="muted">جدول امتیاز عمومی تا زمان تکمیل ضدتقلب و ثبت امن، غیرفعال نگه داشته شده است.</p><div id="scoresList"></div></section>
+</div>
+<footer>نسخه آزمایشی مدیریت بازی • SOBI BARBER</footer>
+</main>
+<dialog id="editor"><form method="dialog" id="editorForm"><div class="modal-head"><h3 id="editorTitle">ویرایش</h3><button value="cancel" class="close">×</button></div><div id="editorFields"></div><div class="modal-actions"><button type="button" id="cancelEdit">انصراف</button><button type="submit" class="gold">ذخیره</button></div></form></dialog>
+<script src="./admin.js"></script>
+</body></html>
