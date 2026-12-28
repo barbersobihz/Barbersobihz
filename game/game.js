@@ -6,7 +6,7 @@ const sceneEl=$('scene');
 let renderer,scene,camera,clock,customer,clipper,hairBits=[],hairGroup,head,game={running:false,paused:false,time:75,score:0,mood:18,trim:0,started:0,elapsed:0,sound:false,lastEvent:0,drag:false,clipX:0,clipY:0,shaveCooldown:0};
 const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishable_0eQvHu1IXWNt7Bq5tqgNlA_QTCnaTlb';
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
-let remoteContentReady=false,remoteLoadPromise=Promise.resolve();
+let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();\nlet audioContext=null,clipperOsc=null,clipperGain=null;
 async function loadRemoteGameContent(){
  try{
   const headers={apikey:GAME_KEY};
@@ -118,8 +118,8 @@ function randomizeCustomer(){
  if(!picked)say(look.dialogue);
 }
 function updateHud(){ $('timer').textContent=fa(game.time);$('score').textContent=fa(game.score);$('moodValue').textContent=fa(game.mood)+'٪';$('moodBar').style.width=game.mood+'%';}
-function say(s){$('dialogue').textContent=s;}
-async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteContentReady&&remoteSettings.enabled===false){say('بازی فعلاً توسط مدیریت غیرفعال شده است.');$('intro').hidden=false;$('result').hidden=true;return;}const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
+function say(s){$('dialogue').textContent=s;}\nfunction initAudio(){if(!game.sound)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioContext)audioContext=new Ctx();if(audioContext.state==='suspended')audioContext.resume();}catch(e){}}\nfunction playTrimSound(){if(!game.sound)return;initAudio();if(!audioContext)return;try{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sawtooth';o.frequency.value=105+Math.random()*35;g.gain.setValueAtTime(.0001,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.018,audioContext.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.075);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.08);}catch(e){}}
+async function start(){if(remoteLoadPromise)await remoteLoadPromise;if(remoteLoadFailed||!remoteContentReady){say('اتصال بازی برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');$('intro').hidden=false;$('result').hidden=true;return;}if(remoteSettings.enabled===false){say('بازی فعلاً توسط مدیریت غیرفعال شده است.');$('intro').hidden=false;$('result').hidden=true;return;}const cfg=remoteSettings.config||{};game={...game,running:true,paused:false,time:Math.max(30,Math.min(180,Number(cfg.round_seconds)||75)),score:0,mood:Math.max(0,Math.min(100,Number(cfg.starting_mood??18))),trim:0,started:Date.now(),elapsed:0,lastEvent:Date.now(),drag:false,clipX:0,clipY:0,shaveCooldown:0};hairBits.forEach(b=>{b.visible=true;b.userData.shaved=false;});randomizeCustomer();$('intro').hidden=true;$('result').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ مکث';$('touchHint').textContent='ماشین اصلاح رو روی موها بکش';clipper.visible=true;gameLoop();updateHud();}
 let loopId=null,eventCooldowns={};
 function chooseEvent(){
  const now=Date.now();
@@ -159,7 +159,7 @@ function trimAt(e){
  if(hits.length){
   const hit=hits[0],bit=hit.object;
   if(Date.now()-game.shaveCooldown>32){
-   bit.visible=false;game.trim++;game.score+=2;
+   bit.visible=false;game.trim++;game.score+=2;playTrimSound();
    game.mood=Math.max(0,game.mood-0.35);
    game.shaveCooldown=Date.now();
    const world=hit.point;game.clipX=world.x;game.clipY=world.y;
@@ -175,8 +175,8 @@ function rendererReady(){const boot=()=>{try{init3D();remoteLoadPromise=loadRemo
 $('startBtn').addEventListener('click',()=>{start();});
 $('againBtn').addEventListener('click',()=>{start();});
 $('pauseBtn').addEventListener('click',()=>{if(!game.running)return;game.paused=!game.paused;$('pauseBtn').textContent=game.paused?'▶ ادامه':'Ⅱ مکث';say(game.paused?'یه نفس بگیر استاد…':'خب، بزن بریم!');});
-$('soundBtn').addEventListener('click',()=>{game.sound=!game.sound;$('soundBtn').textContent=game.sound?'♫ صدا روشن':'♫ صدا خاموش';$('soundBtn').setAttribute('aria-pressed',String(game.sound));});
-$('shareBtn').addEventListener('click',async()=>{const text='من توی «داداش فقط یه کوچولو!» از Sobi Barber امتیاز '+game.score+' گرفتم! تو می‌تونی بهتر بزنی؟ 💈';try{if(navigator.share)await navigator.share({title:'Sobi Barber',text,url:location.href});else if(navigator.clipboard){await navigator.clipboard.writeText(text+' '+location.href);$('shareBtn').textContent='متن چالش کپی شد ✓';}}catch(e){}});
+$('soundBtn').addEventListener('click',()=>{game.sound=!game.sound;if(game.sound)initAudio();$('soundBtn').textContent=game.sound?'♫ صدا روشن':'♫ صدا خاموش';$('soundBtn').setAttribute('aria-pressed',String(game.sound));});
+$('shareBtn').addEventListener('click',async()=>{if(remoteSettings.config?.share_enabled===false){say('اشتراک‌گذاری نتیجه فعلاً غیرفعال است.');return;}const text='من توی «داداش فقط یه کوچولو!» از Sobi Barber امتیاز '+game.score+' گرفتم! تو می‌تونی بهتر بزنی؟ 💈';try{if(navigator.share)await navigator.share({title:'Sobi Barber',text,url:location.href});else if(navigator.clipboard){await navigator.clipboard.writeText(text+' '+location.href);$('shareBtn').textContent='متن چالش کپی شد ✓';}}catch(e){}});
 sceneEl.addEventListener('pointerdown',e=>{if(!game.running||game.paused)return;game.drag=true;sceneEl.setPointerCapture(e.pointerId);trimAt(e);});
 sceneEl.addEventListener('pointermove',e=>{if(game.drag)trimAt(e);});
 sceneEl.addEventListener('pointerup',()=>{game.drag=false;});
