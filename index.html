@@ -462,6 +462,45 @@ input,textarea,select{min-width:0;max-width:100%}
 <style id="sobi-card-official-seal-share">
 .sobi-card-official-seal{position:absolute;z-index:8;right:7%;top:56%;width:clamp(76px,19%,108px);aspect-ratio:1;border:2px double #e7c77f;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:#f8dfa0;background:radial-gradient(circle,#403019 0,#17120b 68%,#080808 100%);box-shadow:0 0 0 3px #6f5428,0 0 18px #d9b35c77,inset 0 0 12px #e9c77855;transform:rotate(-9deg);pointer-events:none}.sobi-card-official-seal[hidden]{display:none!important}.sobi-card-official-seal:before,.sobi-card-official-seal:after{content:"✦";position:absolute;color:#f1d38b;font-size:10px}.sobi-card-official-seal:before{top:8px}.sobi-card-official-seal:after{bottom:7px}.sobi-card-official-seal .seal-crown{font-size:20px;line-height:1}.sobi-card-official-seal b{font-size:clamp(6px,1.35vw,9px);letter-spacing:.5px}.sobi-card-official-seal small{font-size:clamp(4px,1vw,6px);letter-spacing:.3px}.sobi-card-official-seal i{font-style:normal;font-size:9px;color:#fff0c4}
 </style>
+
+<style id="sobi-card-seal-premium-position">
+/* Official approval medallion: visible on the front without covering member data or QR. */
+#sobiCardOfficialSeal{
+ position:absolute!important;
+ top:4.5%!important;
+ right:3.2%!important;
+ left:auto!important;
+ bottom:auto!important;
+ width:clamp(42px,15.5%,76px)!important;
+ height:auto!important;
+ aspect-ratio:1!important;
+ z-index:30!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:2px!important;
+ border:2px solid #f5d98f!important;
+ border-radius:50%!important;
+ background:radial-gradient(circle at 35% 25%,#604522 0%,#21170b 58%,#08090b 100%)!important;
+ box-shadow:0 0 0 2px #8b642b,0 3px 10px #000b,0 0 16px #e8c36b88,inset 0 0 8px #ffe7a866!important;
+ transform:rotate(8deg)!important;
+ overflow:hidden!important;
+ pointer-events:none!important;
+}
+#sobiCardOfficialSeal img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ object-fit:contain!important;
+ border-radius:50%!important;
+}
+#sobiCardOfficialSeal[hidden]{display:none!important}
+@media(max-width:390px){
+ #sobiCardOfficialSeal{top:4%!important;right:2.8%!important;width:16%!important;padding:1px!important}
+}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div><div class="sobi-sound-control" id="sobiSoundControl"><button type="button" class="ghost" id="sobiSoundToggle" aria-pressed="true" title="روشن یا خاموش کردن صدا">🔊 صدا روشن</button><label for="sobiSoundVolume">ولوم</label><input id="sobiSoundVolume" type="range" min="0" max="100" value="35" aria-label="شدت صدا"></div></header>
