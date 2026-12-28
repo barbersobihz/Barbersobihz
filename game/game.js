@@ -47,6 +47,7 @@ const events=[
 {t:'🧃 مشتری وسط کار نوشیدنی خواست!',m:5},{t:'🕺 مشتری با آهنگ سرش رو تکون می‌ده!',m:8}
 ];
 function makeMat(color,rough=.72){return new THREE.MeshStandardMaterial({color,roughness:rough});}
+function createStubbleMap(hex){const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle='#'+hex.toString(16).padStart(6,'0');ctx.fillRect(0,0,128,128);for(let i=0;i<850;i++){ctx.fillStyle=i%2?'rgba(40,25,20,.24)':'rgba(255,220,185,.16)';ctx.beginPath();ctx.arc(Math.random()*128,Math.random()*128,.35+Math.random()*.55,0,Math.PI*2);ctx.fill();}const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;return map;}
 function addMesh(parent,geo,mat,pos,scale){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);if(scale)m.scale.set(...scale);parent.add(m);return m;}
 function init3D(){
  hairBits=[];faceEyes=[];armGroups=[];
@@ -84,7 +85,7 @@ function init3D(){
  // hair cap and clumps
  hairGroup=new THREE.Group();head.add(hairGroup);hairGroup.position.y=.38;
  const hairMat=makeMat(0x211a17,.92);
- hairCap=addMesh(hairGroup,new THREE.SphereGeometry(.68,32,20,0,Math.PI*2,0,Math.PI*.56),skin,[0,.1,-.02],[.93,.78,.9]);hairCap.rotation.x=-.1;
+ hairCap=addMesh(hairGroup,new THREE.SphereGeometry(.68,32,20,0,Math.PI*2,0,Math.PI*.56),new THREE.MeshStandardMaterial({map:createStubbleMap(0xb97852),roughness:.9}),[0,.1,-.02],[.93,.78,.9]);hairCap.rotation.x=-.1;
  for(let i=0;i<132;i++){const a=i*2.399963229728653,r=.07+Math.sqrt((i+.5)/132)*.53,x=Math.cos(a)*r,z=Math.sin(a)*r*.72,y=.13+Math.sqrt(Math.max(0,1-(r/.68)**2))*.25+(Math.random()-.5)*.025;const bit=addMesh(hairGroup,new THREE.SphereGeometry(.078+Math.random()*.018,9,8),hairMat,[x,y,z],[1,.82,1]);bit.userData.shaved=false;hairBits.push(bit);}
  // barber cape and articulated arms
  addMesh(customer,new THREE.ConeGeometry(.95,.9,32,1,true),makeMat(0x171719),[0,1.72,.03],[1,.8,1]);
@@ -114,7 +115,7 @@ function randomizeCustomer(){
  currentCharacterId=picked?.id||null;const visual=picked?.visual_key||'';
  const palette={standard:{hair:0x201713,shirt:0x263c40,skin:0xb97852},bandari:{hair:0x251713,shirt:0x1f5260,skin:0xc88a61},perfectionist:{hair:0x171719,shirt:0x343044,skin:0x9e654d},picky:{hair:0x17191d,shirt:0x343044,skin:0x9e654d},rushed:{hair:0x30251d,shirt:0x6a3827,skin:0xd09a70},kid:{hair:0x4b3021,shirt:0x3b603e,skin:0xc58c68},stylish:{hair:0x19151b,shirt:0x4a315c,skin:0xb97852}};
  const chosenLook=palette[visual]||look;
- if(hairGroup)hairBits.forEach(m=>m.material.color.setHex(chosenLook.hair));if(hairCap)hairCap.material.color.setHex(chosenLook.skin);if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:visual==='bandari'?1.06:visual==='rushed'?.97:1);customer.position.y=visual==='kid'?.02:0;customer.rotation.x=visual==='rushed'?.035:0;}
+ if(hairGroup)hairBits.forEach(m=>m.material.color.setHex(chosenLook.hair));if(hairCap){hairCap.material.map?.dispose();hairCap.material.map=createStubbleMap(chosenLook.skin);hairCap.material.color.setHex(0xffffff);hairCap.material.needsUpdate=true;}if(hairCap){hairCap.scale.set(visual==='kid'?.78:.93,visual==='stylish'?.92:visual==='kid'?.72:.78,visual==='bandari'?1.02:.9);hairCap.position.y=visual==='stylish'?.17:visual==='rushed'?.05:.1;}if(customer){customer.scale.setScalar(visual==='kid'?.84:visual==='bandari'?1.06:visual==='rushed'?.97:1);customer.position.y=visual==='kid'?.02:0;customer.rotation.x=visual==='rushed'?.035:0;}
  if(customer?.children[0]?.material?.color)customer.children[0].material.color.setHex(chosenLook.shirt);armGroups.forEach(a=>a.children.forEach(m=>{if(m.material?.color)m.material.color.setHex(chosenLook.skin)}));
  if(head?.children[0]?.material?.color)head.children[0].material.color.setHex(chosenLook.skin);
  if(!picked)say(look.dialogue);
