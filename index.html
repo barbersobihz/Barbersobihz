@@ -2260,25 +2260,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
 #loyaltyExtra .sobi-card-face.sobi-card-back{transform:rotateY(180deg)}
 #loyaltyExtra .sobi-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #loyaltyExtra .sobi-card-front-overlay{position:absolute;inset:0;color:#f6dda1;pointer-events:none}
-#loyaltyExtra .sobi-card-front .sobi-card-holder{position:absolute!important;right:51%!important;top:20%!important;max-width:43%!important;width:43%;font-size:clamp(10px,2.2vw,17px)!important;line-height:1.25;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px #000}
-#loyaltyExtra .sobi-card-front .sobi-card-stats{position:absolute!important;right:50%!important;top:39%!important;width:44%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(3px,.7vw,7px)!important;margin:0!important}
-#loyaltyExtra .sobi-card-front .sobi-card-stats span{min-width:0;padding:clamp(3px,.7vw,7px) 2px;border:1px solid #d9b96c99;border-radius:6px;background:#120f0cbb;color:#f0d18d;font-size:clamp(6px,1.35vw,10px);line-height:1.2;text-align:center;display:flex;flex-direction:column;gap:2px}
-#loyaltyExtra .sobi-card-front .sobi-card-stats b{font-size:clamp(8px,1.7vw,13px);color:#fff0c5;white-space:nowrap}
-#loyaltyExtra .sobi-card-front .sobi-card-meta{position:absolute!important;right:50%!important;bottom:7%!important;width:44%!important;display:grid!important;grid-template-columns:1fr 1fr;gap:5px;font-size:clamp(6px,1.15vw,9px);line-height:1.2;color:#f1d596}
-#loyaltyExtra .sobi-card-front .sobi-card-meta span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#loyaltyExtra .sobi-card-front .sobi-card-meta b{display:block;font-size:clamp(7px,1.45vw,11px);color:#fff1c9;margin-top:2px}
+#loyaltyExtra .sobi-card-front .sobi-card-holder{position:absolute!important;left:4%!important;right:auto!important;top:7%!important;width:48%!important;max-width:48%!important;font-size:clamp(9px,1.8vw,14px)!important;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px #000}
+#loyaltyExtra .sobi-card-front .sobi-card-stats{position:absolute!important;left:4%!important;right:auto!important;top:auto!important;bottom:5%!important;width:62%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(2px,.55vw,5px)!important;margin:0!important}
+#loyaltyExtra .sobi-card-front .sobi-card-stats span{min-width:0;padding:clamp(2px,.5vw,5px) 1px;border:1px solid #d9b96c88;border-radius:5px;background:rgba(12,10,8,.88);color:#f0d18d;font-size:clamp(5px,1.05vw,8px);line-height:1.15;text-align:center;display:flex;flex-direction:column;gap:1px}
+#loyaltyExtra .sobi-card-front .sobi-card-stats b{font-size:clamp(7px,1.35vw,10px);color:#fff0c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#loyaltyExtra .sobi-card-front .sobi-card-meta{display:none!important}
 #loyaltyExtra .sobi-card-official-seal{position:absolute;z-index:7;left:3.5%;bottom:4%;width:clamp(62px,15%,104px);aspect-ratio:1;display:block;filter:drop-shadow(0 2px 7px #000c);transform:rotate(-8deg);pointer-events:none}#loyaltyExtra .sobi-card-official-seal img{display:block;width:100%;height:100%;object-fit:contain}
 #loyaltyExtra .sobi-card-official-seal[hidden],#loyaltyExtra #sobiCardApprovedCaption[hidden]{display:none!important}
 #loyaltyExtra .sobi-card-official-seal .seal-crown{font-size:clamp(12px,2.8vw,21px);line-height:1}
 #loyaltyExtra .sobi-card-official-seal b{font-size:clamp(4px,.9vw,7px);letter-spacing:.2px}
 #loyaltyExtra .sobi-card-official-seal small{font-size:clamp(3px,.7vw,5px)}
 #loyaltyExtra .sobi-card-official-seal i{font-style:normal;font-size:8px}
-#loyaltyExtra .sobi-card-back-logo{position:absolute;left:5%;bottom:7%;width:14%;height:22%;object-fit:contain;filter:drop-shadow(0 2px 5px #000)}
-#loyaltyExtra .sobi-card-qr{position:absolute;right:8%;top:23%;width:25%;aspect-ratio:1;min-width:0;min-height:0;padding:4px;background:#fff;border:3px solid #f5dfaa;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 12px #0009}
+#loyaltyExtra .sobi-card-back-logo{display:none!important}
+#loyaltyExtra .sobi-card-qr{position:absolute;right:11%!important;top:39%!important;width:23%!important;aspect-ratio:1;min-width:0;min-height:0;padding:4px;background:#fff;border:3px solid #f5dfaa;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 12px #0009}
 #loyaltyExtra .sobi-card-qr img,#loyaltyExtra .sobi-card-qr canvas{width:100%!important;height:100%!important;max-width:100%;object-fit:contain;display:block}
 #loyaltyExtra .sobi-card-backnote{position:absolute;right:5%;bottom:5%;width:55%;font-size:clamp(6px,1.15vw,9px);color:#f6dfaa;text-align:center;text-shadow:0 1px 4px #000}
 #loyaltyExtra .sobi-card-approved-caption{position:absolute;left:4%;top:6%;font-size:clamp(5px,1vw,8px);color:#f9dfa1;text-shadow:0 1px 4px #000}
-@media(max-width:390px){#loyaltyExtra .sobi-card-front .sobi-card-holder{top:19%!important}#loyaltyExtra .sobi-card-front .sobi-card-stats{top:37%!important;gap:2px!important}#loyaltyExtra .sobi-card-front .sobi-card-meta{bottom:6%!important}}
+@media(max-width:390px){#loyaltyExtra .sobi-card-front .sobi-card-holder{top:6%!important}#loyaltyExtra .sobi-card-front .sobi-card-stats{bottom:4%!important;width:64%!important;gap:2px!important}#loyaltyExtra .sobi-card-qr{top:39%!important;width:23%!important}}
 </style>
 <script id="sobi-card-final-controller">
 (function(){
@@ -2334,13 +2332,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
    ctx.font='bold 36px Arial, sans-serif';ctx.fillText('SOBI BARBER',540,500);
    const x=70,y=600,w=940,h=w/1.586;
    ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=34;ctx.shadowOffsetY=20;ctx.drawImage(art,x,y,w,h);ctx.restore();
-   ctx.fillStyle='rgba(10,9,8,.82)';ctx.fillRect(x+w*.51,y+h*.18,w*.44,h*.61);
-   ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle='#f5d997';
-   const tx=x+w*.92;
-   ctx.font='bold 30px Tahoma, sans-serif';ctx.fillText([u.first,u.last].filter(Boolean).join(' ')||'دارنده کارت',tx,y+h*.30);
+   ctx.save();ctx.fillStyle='rgba(8,8,8,.88)';ctx.fillRect(x+24,y+h-150,w-48,122);ctx.restore();
+   ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#f5d997';
    const visits=Number(u.visits)||0,points=Number(u.points)||0,level=points>=700?'الماسی':points>=350?'طلایی':points>=150?'نقره‌ای':'برنزی';
-   ctx.font='24px Tahoma, sans-serif';
-   [['مراجعه',fmt(visits)],['سطح',level],['امتیاز',fmt(points)],['کد عضویت',String(u.id||'—')],['اعتبار تا',String(u.cardExpiry||'—')]].forEach((it,i)=>{const yy=y+h*(.40+i*.085);ctx.fillText(it[0]+' : '+it[1],tx,yy)});
+   ctx.font='bold 25px Tahoma, sans-serif';ctx.fillText([u.first,u.last].filter(Boolean).join(' ')||'دارنده کارت',540,y+h-110);
+   ctx.font='20px Tahoma, sans-serif';ctx.fillText('مراجعه: '+fmt(visits)+'   •   سطح: '+level+'   •   امتیاز: '+fmt(points),540,y+h-72);
+   ctx.font='18px Tahoma, sans-serif';ctx.fillText('کد عضویت: '+String(u.id||'—')+'   •   اعتبار تا: '+String(u.cardExpiry||'—'),540,y+h-42);
    const approved=u.loyaltyStatus==='approved'||u.loyaltyApproved===true;
    if(approved&&seal){ctx.save();ctx.translate(x+105,y+h-105);ctx.rotate(-.12);ctx.drawImage(seal,-75,-75,150,150);ctx.restore()}
    const qrCanvas=document.querySelector('#cardQr canvas');if(qrCanvas){ctx.save();ctx.fillStyle='#fff';ctx.fillRect(420,1390,240,240);ctx.drawImage(qrCanvas,435,1405,210,210);ctx.restore();ctx.fillStyle='#f0d18a';ctx.textAlign='center';ctx.font='22px Tahoma';ctx.fillText('QR اختصاصی عضویت',540,1665)}else{ctx.fillStyle='#f0d18a';ctx.textAlign='center';ctx.font='22px Tahoma';ctx.fillText('QR اختصاصی در پشت کارت دیجیتال',540,1510)}ctx.fillStyle='#f0d18a';ctx.textAlign='center';ctx.font='24px Tahoma';ctx.fillText('عضویت اختصاصی • باشگاه مشتریان',540,1280);ctx.font='20px Arial';ctx.fillText('barbersobihz.github.io/Barbersobihz',540,1330);
