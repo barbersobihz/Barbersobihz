@@ -74,7 +74,7 @@ jobs:
           assert.match(game, /const dx=bit\.position\.x\/\.93/, 'Stubble must project through the scalp cap transform');
           assert.match(game, /stubbleApplied=true/, 'A trimmed tuft must not paint duplicate stubble patches');
           assert.match(game, /stubbleRatio=ratio/, 'Stubble density must track the latest haircut length');
-          assert.match(game, /ratio<=previous-\.08/, 'Repeated passes must deepen stubble progressively');
+          assert.match(game, /ratio>=previous-\.08\)return/, 'Repeated passes must deepen stubble progressively');
           assert.match(game, /targetScale\.y<=bit\.userData\.baseScale\.y\*\.42/, 'Stubble must begin before a full skin shave');
           assert.match(game, /b\.userData\.stubbleApplied=false/, 'New customer must reset tuft stubble state');
           assert.match(game, /clipperLeverPivot/, 'Clipper lever must be a visible moving component');
