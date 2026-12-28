@@ -8,7 +8,7 @@ const GAME_URL='https://ujqhacwwyngywvnzzzci.supabase.co',GAME_KEY='sb_publishab
 let remoteSettings={enabled:false,config:{}},remoteCharacters=[],remoteDialogues=[],remoteEvents=[];
 let remoteContentReady=false,remoteLoadFailed=false,remoteLoadPromise=Promise.resolve();
 let audioContext=null,clipperOsc=null,clipperGain=null,lastHapticAt=0,voiceAudio=null;
-let selectedGuard=0,clipperLeverOpen=false;
+let selectedGuard=0,clipperLeverOpen=false,clipperGuardVisual=null;
 async function loadRemoteGameContent(){
  try{
   const headers={apikey:GAME_KEY};
@@ -129,6 +129,10 @@ function updateCharacterDetails(visual){
  for(const side of [-1,1]){const arm=new THREE.Group();arm.position.set(side*.62,2.08,.08);customer.add(arm);const upper=addMesh(arm,new THREE.CapsuleGeometry(.105,.46,4,8),skin,[side*.08,-.23,.02]);upper.rotation.z=side*.24;addMesh(arm,new THREE.SphereGeometry(.13,12,10),skin,[side*.16,-.52,.06]);armGroups.push(arm);}
  // clipper
  clipper=new THREE.Group();scene.add(clipper);const body=addMesh(clipper,new THREE.BoxGeometry(.22,.48,.18),makeMat(0x202328),[0,0,0]);body.rotation.z=-.35;addMesh(clipper,new THREE.BoxGeometry(.2,.11,.2),makeMat(0xb9a16a),[0,.26,0]);
+ clipperGuardVisual=new THREE.Group();clipper.add(clipperGuardVisual);
+ addMesh(clipperGuardVisual,new THREE.BoxGeometry(.235,.035,.205),makeMat(0x34383a),[0,.315,.015]);
+ for(let tooth=0;tooth<7;tooth++)addMesh(clipperGuardVisual,new THREE.BoxGeometry(.018,.13,.025),makeMat(0x9a9b97),[-.09+tooth*.03,.385,.02]);
+ clipperGuardVisual.visible=false;
  clipper.visible=false;
  let activePixelRatio=renderer.getPixelRatio();const resize=()=>{const w=Math.max(1,sceneEl.clientWidth),h=Math.max(1,sceneEl.clientHeight),nextPixelRatio=Math.min(devicePixelRatio,w<600?1.35:1.7);if(Math.abs(nextPixelRatio-activePixelRatio)>.01){activePixelRatio=nextPixelRatio;renderer.setPixelRatio(activePixelRatio);}renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(sceneEl);resize();
  clock=new THREE.Clock();$('scene').querySelector('.loading').style.display='none';animate();
@@ -282,10 +286,16 @@ function getCutScale(bit){
  const base=bit.userData.baseScale;
  return new THREE.Vector3(base.x*Math.max(.12,ratio),base.y*ratio,base.z*Math.max(.12,ratio));
 }
+function updateClipperGuardVisual(){
+ if(!clipperGuardVisual)return;
+ clipperGuardVisual.visible=selectedGuard>0||clipperLeverOpen;
+ clipperGuardVisual.scale.y=.48+(selectedGuard/8)*.88+(clipperLeverOpen?.12:0);
+}
 function updateToolReadout(){
  const readout=$('toolReadout'),lever=$('leverBtn');
  if(lever){lever.textContent=clipperLeverOpen?'باز · نیم‌میلی‌متر بلندتر':'بسته · نزدیک صفر';lever.setAttribute('aria-pressed',String(clipperLeverOpen));}
  if(readout)readout.textContent='گارد '+String(selectedGuard).replace('.', '٫')+' · اهرم '+(clipperLeverOpen?'باز':'بسته')+' · طول برش شبیه‌سازی‌شده';
+ updateClipperGuardVisual();
 }
 
 function trimAt(e){
