@@ -134,15 +134,19 @@ function chooseEvent(){
  for(const ev of source.filter(x=>x.active!==false)){const key=canonical(ev.slug||ev.t||ev.title);const prior=unique.get(key);if(!prior||(ev.slug===key&&prior.slug!==key))unique.set(key,ev);}
  const currentSlug=remoteCharacters.find(c=>c.id===currentCharacterId)?.slug;
  const eligible=[...unique.values()].filter(ev=>{const meta=ev.metadata||{};const minTime=Number(meta.min_elapsed_seconds||0),maxTime=Number(meta.max_elapsed_seconds||9999);const only=Array.isArray(meta.character_slugs)?meta.character_slugs:[];const charOK=!only.length||only.includes(currentSlug);const windowOK=game.elapsed>=minTime&&game.elapsed<=maxTime;const cooled=now-(eventCooldowns[canonical(ev.slug||ev.t)]||0)>=Math.max(0,Number(ev.cooldown_seconds??ev.cooldown??12))*1000;return charOK&&windowOK&&cooled;});
- const rarityFactor={common:1,uncommon:.55,rare:.22,legendary:.08};
- const triggered=eligible.filter(ev=>{
-  const rarity=String(ev.rarity||'common').toLowerCase();
-  const configured=Number(ev.probability);
-  const chance=Math.max(0,Math.min(100,Number.isFinite(configured)?configured:10))* (rarityFactor[rarity]??1);
-  return Math.random()*100<chance;
+ // One event roll per interval prevents many independent percentages from
+ // stacking into an almost-guaranteed interruption.
+ const cfg=remoteSettings.config||{};
+ const difficulty=(cfg.difficulty||'normal');
+ const eventChance={easy:22,normal:34,hard:46,chaos:58}[difficulty]||34;
+ if(Math.random()*100>=eventChance)return null;
+ const rarityFactor={common:1,uncommon:.58,rare:.20,legendary:.045};
+ const ev=weightedPick(eligible,x=>{
+  const rarity=String(x.rarity||'common').toLowerCase();
+  const configured=Math.max(0,Math.min(100,Number(x.probability)||0));
+  return configured*(rarityFactor[rarity]??1);
  });
- if(!triggered.length)return null;
- const ev=weightedPick(triggered,x=>Math.max(1,Number(x.probability)||1));if(!ev)return null;
+ if(!ev)return null;
  const slug=canonical(ev.slug||ev.t);eventCooldowns[slug]=now;
  return {t:ev.message||ev.t||ev.title,m:Number(ev.mood_delta??ev.m)||0,score:Number(ev.score_delta??ev.score)||0,slug};
 }
