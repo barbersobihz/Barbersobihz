@@ -501,6 +501,46 @@ input,textarea,select{min-width:0;max-width:100%}
  #sobiCardOfficialSeal{top:4%!important;right:2.8%!important;width:16%!important;padding:1px!important}
 }
 </style>
+
+<style id="sobi-card-front-qr-back-seal-layout">
+/* Final card face assignment: dynamic member QR on front, approval seal on back. */
+#loyaltyExtra .sobi-card-front{position:absolute!important;inset:0!important;overflow:hidden!important}
+#loyaltyExtra .sobi-card-front-qr{
+ position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ right:10.5%!important;left:auto!important;top:55%!important;bottom:auto!important;
+ width:17%!important;height:auto!important;aspect-ratio:1!important;min-width:0!important;min-height:0!important;
+ padding:3px!important;border:2px solid #f4d99a!important;border-radius:7px!important;
+ background:#fff!important;box-shadow:0 2px 10px #000b,0 0 0 2px #9d7738!important;
+ overflow:hidden!important;z-index:18!important;
+}
+#loyaltyExtra .sobi-card-front-qr img,#loyaltyExtra .sobi-card-front-qr canvas{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important
+}
+#loyaltyExtra .sobi-card-front-qrnote{
+ position:absolute!important;right:8%!important;top:74%!important;width:22%!important;
+ color:#f4dda7!important;font-size:clamp(5px,1vw,8px)!important;text-align:center!important;
+ text-shadow:0 1px 4px #000!important;z-index:19!important;pointer-events:none!important
+}
+#loyaltyExtra .sobi-card-back{position:absolute!important;inset:0!important;overflow:hidden!important}
+#loyaltyExtra .sobi-card-back .sobi-card-official-seal{
+ position:absolute!important;right:11%!important;left:auto!important;top:38%!important;bottom:auto!important;
+ width:23%!important;height:auto!important;aspect-ratio:1!important;display:flex!important;
+ z-index:25!important;transform:rotate(-7deg)!important;
+}
+#loyaltyExtra .sobi-card-back .sobi-card-official-seal[hidden]{display:none!important}
+#loyaltyExtra .sobi-card-approved-caption{
+ position:absolute!important;right:5%!important;left:auto!important;top:72%!important;width:35%!important;
+ color:#f8dfa0!important;font-size:clamp(5px,1.05vw,8px)!important;text-align:center!important;
+ text-shadow:0 1px 5px #000!important;z-index:24!important
+}
+#loyaltyExtra .sobi-card-backnote{display:none!important}
+#loyaltyExtra .sobi-card-back-logo{display:none!important}
+@media(max-width:390px){
+ #loyaltyExtra .sobi-card-front-qr{right:10.5%!important;top:55%!important;width:17%!important}
+ #loyaltyExtra .sobi-card-front-qrnote{top:74%!important}
+ #loyaltyExtra .sobi-card-back .sobi-card-official-seal{right:11%!important;top:38%!important;width:23%!important}
+}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="logo" id="brand">BARBERSOBIHZ 💈</div><div class="sub" id="slogan">باشگاه اختصاصی مشتریان</div><div class="pill">SOBI BARBER • LOYALTY CLUB</div><div class="actions" style="justify-content:center;margin-top:10px"><button class="ghost" id="langFa" onclick="setClubLanguage('fa')">🇮🇷 فارسی</button><button class="ghost" id="langEn" onclick="setClubLanguage('en')">🇬🇧 English</button></div><div class="sobi-sound-control" id="sobiSoundControl"><button type="button" class="ghost" id="sobiSoundToggle" aria-pressed="true" title="روشن یا خاموش کردن صدا">🔊 صدا روشن</button><label for="sobiSoundVolume">ولوم</label><input id="sobiSoundVolume" type="range" min="0" max="100" value="35" aria-label="شدت صدا"></div></header>
@@ -588,14 +628,14 @@ input,textarea,select{min-width:0;max-width:100%}
     </div>
     <div class="sobi-card-meta"><span>کد عضویت<b id="cardMemberCode"></b></span><span>اعتبار تا<b id="cardExpiry"></b></span></div>
    </div>
-   <div class="sobi-card-official-seal" id="sobiCardOfficialSeal" hidden><img src="sobi-barber-official-seal.svg" alt="مهر رسمی تأیید مدیریت Sobi Barber"></div>
+   <div id="cardQr" class="sobi-card-qr sobi-card-front-qr" aria-label="QR اختصاصی عضو">QR</div>
+   <div class="sobi-card-front-qrnote">QR اختصاصی عضویت</div>
   </div>
   <div class="sobi-card-face sobi-card-back">
    <img class="sobi-card-art" src="9BD147A1-2488-4857-AA2A-7AE9D30D592F.PNG" alt="طرح پشت کارت وفاداری Sobi Barber">
    <img class="sobi-card-back-logo" src="sobi-barber-logo.PNG" alt="لوگوی Sobi Barber">
-   <div id="cardQr" class="sobi-card-qr" aria-label="QR اختصاصی عضو">QR</div>
-   <div class="sobi-card-backnote">QR اختصاصی عضویت • SOBI BARBER</div>
-   <div class="sobi-card-approved-caption" id="sobiCardApprovedCaption" hidden>مهر رسمی مدیریت فعال است</div>
+   <div class="sobi-card-official-seal" id="sobiCardOfficialSeal" hidden><img src="sobi-barber-official-seal.svg" alt="مهر رسمی تأیید مدیریت Sobi Barber"></div>
+   <div class="sobi-card-approved-caption" id="sobiCardApprovedCaption" hidden>تأیید رسمی مدیریت • SOBI BARBER</div>
   </div>
  </div>
 </div>
