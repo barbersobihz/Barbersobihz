@@ -245,23 +245,23 @@ function trimAt(e){
  pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
  raycaster.setFromCamera(pointer,camera);
  const visibleHair=hairBits.filter(b=>b.visible&&!b.userData.shaved);
- let hits=raycaster.intersectObjects(visibleHair,false).filter(hit=>hit.object.visible);
- // The stylized hair tufts have tiny gaps. If a fast finger stroke crosses a gap,
- // choose only a nearby visible tuft in screen space rather than dropping the stroke.
- if(!hits.length&&visibleHair.length){
-  const radius=Math.max(13,Math.min(23,rect.width*.038)),radius2=radius*radius;
-  let nearest=null,nearestD=radius2;
-  const projected=new THREE.Vector3();
-  for(const tuft of visibleHair){
-   tuft.getWorldPosition(projected);projected.project(camera);
-   if(projected.z < -1 || projected.z > 1)continue;
-   const sx=rect.left+(projected.x+1)*.5*rect.width;
-   const sy=rect.top+(1-projected.y)*.5*rect.height;
-   const dx=sx-e.clientX,dy=sy-e.clientY,d2=dx*dx+dy*dy;
-   if(d2<nearestD){nearestD=d2;nearest=tuft;}
-  }
-  if(nearest){const point=nearest.getWorldPosition(new THREE.Vector3());hits=[{object:nearest,point}];}
+ // Project once, then raycast only tufts near the pointer. This keeps touch
+ // strokes responsive on mid-range phones without weakening the hit test.
+ const rayCandidates=[],radius=Math.max(13,Math.min(23,rect.width*.038)),radius2=radius*radius;
+ let nearest=null,nearestD=radius2;
+ const projected=new THREE.Vector3();
+ for(const tuft of visibleHair){
+  tuft.getWorldPosition(projected);projected.project(camera);
+  if(projected.z < -1 || projected.z > 1)continue;
+  const sx=rect.left+(projected.x+1)*.5*rect.width;
+  const sy=rect.top+(1-projected.y)*.5*rect.height;
+  const dx=sx-e.clientX,dy=sy-e.clientY,d2=dx*dx+dy*dy;
+  if(d2<radius2*2.2)rayCandidates.push(tuft);
+  if(d2<nearestD){nearestD=d2;nearest=tuft;}
  }
+ const hits=rayCandidates.length?raycaster.intersectObjects(rayCandidates,false).filter(hit=>hit.object.visible):[];
+ // Hair tufts have tiny visual gaps; only fill a genuinely nearby gap.
+ if(!hits.length&&nearest){const point=nearest.getWorldPosition(new THREE.Vector3());hits.push({object:nearest,point});}
  if(hits.length){
   const hit=hits[0],bit=hit.object;
   {
@@ -307,7 +307,7 @@ function trimStroke(e){
  const current={x:e.clientX,y:e.clientY};
  if(!lastStrokePoint){lastStrokePoint=current;trimAt(e);return;}
  const dx=current.x-lastStrokePoint.x,dy=current.y-lastStrokePoint.y;
- const distance=Math.hypot(dx,dy),steps=Math.min(60,Math.max(1,Math.ceil(distance/7)));
+ const distance=Math.hypot(dx,dy),steps=Math.min(40,Math.max(1,Math.ceil(distance/10)));
  for(let i=1;i<=steps;i++){
   const t=i/steps;trimAt({clientX:lastStrokePoint.x+dx*t,clientY:lastStrokePoint.y+dy*t});
  }
