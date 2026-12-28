@@ -53,6 +53,11 @@ jobs:
           assert.match(html, /type="module" src="\.\/game\.js"/, 'Game module entry point missing');
           assert.match(game, /remoteSettings\.enabled===false/, 'Remote disabled-state guard missing');
           assert.match(game, /navigator\.vibrate/, 'Mobile haptic guard missing');
+          assert.match(html, /id="leverBtn"/, 'Clipper lever control missing');
+          assert.match(html, /data-guard="8"/, 'Largest guard option missing');
+          assert.match(game, /function getCutScale/, 'Selected guard must affect cut length');
+          assert.match(game, /clipperLeverOpen/, 'Lever state must affect cut length');
+          assert.match(game, /bit\.userData\.cutting=false/, 'Progressive trimming must release a tuft after each pass');
           assert.match(game, /currentCharacterSlug=picked\?\.slug/, 'Selected customer slug cache missing');
           assert.match(game, /const currentSlug=currentCharacterSlug/, 'Event filtering must use cached customer slug');
           assert.match(admin, /followGateEnabled/, 'Instagram follow gate admin setting missing');
