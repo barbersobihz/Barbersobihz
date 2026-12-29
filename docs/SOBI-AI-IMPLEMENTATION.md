@@ -53,3 +53,9 @@ Status: specification only. No production database, Edge Function, billing, or m
 - The security linter also reports multiple SECURITY DEFINER functions executable by anon and/or authenticated roles. Each function's intended caller, auth checks, and data exposure must be reviewed individually; do not mass-revoke privileges because that could break current club and bot functionality.
 - Leaked-password protection is reported disabled; enablement should be planned and tested against the existing membership-code/password login flow.
 - No AI schema, AI RPC, provider secret, or production Edge Function has been created yet. No production data or site behavior has been changed by this review.
+
+
+## Migration safety note (2026-12-30)
+- The branch contains a draft migration at `supabase/migrations/202612300001_sobi_ai_private_tables.sql` that enables RLS and revokes client grants on two existing tables.
+- This migration has NOT been applied to Supabase. Do not apply it as part of SOBI AI setup until the Telegram bot and reward-redemption call paths have been inspected and regression-tested. Applying it may break existing flows if they rely on direct client access.
+- The free-only prototype work must not apply this migration or modify production security settings.
