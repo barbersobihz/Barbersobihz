@@ -233,7 +233,7 @@ input,textarea,select{min-width:0;max-width:100%}
 @media(max-width:390px){.sobi-feature-wallet-foot{font-size:11px}.sobi-payout-grid{grid-template-columns:1fr}.sobi-main-chart-head strong{font-size:16px}}
 
 
-/* SOBI AI prototype */
+/* SOBI AI prototype */ .sobi-ai-tile.is-selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 8px 24px #0005}.sobi-ai-status{font-size:12px;color:#e6c77f;margin-top:8px;line-height:1.8}
 .sobi-ai-launch{background:linear-gradient(135deg,#28241c,#15171d);border:1px solid #8e713d;border-radius:18px;padding:15px;margin:14px 0}
 .sobi-ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
 .sobi-ai-tile{min-height:128px;background:linear-gradient(145deg,#242630,#15171d);border:1px solid #4b4230;border-radius:16px;padding:16px 10px;text-align:center;color:#f7f7f8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
@@ -748,7 +748,7 @@ input,textarea,select{min-width:0;max-width:100%}
    <button class="sobi-ai-tile" type="button" onclick="sobiAiChoose('tools')"><span class="ai-icon">✨</span><b>ابزارهای کاربردی</b><small>ترجمه، نگارش، خلاصه‌سازی و برنامه‌ریزی</small></button>
   </div>
   <div class="sobi-ai-chat">
-   <div class="muted">سهمیه رایگان اولیه: ۱۰ سؤال • هر پاسخ بعدی: ۵۰ امتیاز</div>
+   <div class="muted">وضعیت: نسخه آزمایشی • اتصال هوش مصنوعی هنوز فعال نیست • بدون پرداخت</div>
    <div class="sobi-ai-admin-grid" style="margin:10px 0">
     <div class="sobi-ai-admin-item"><b class="gold">گفت‌وگوهای من</b><p class="muted">هر موضوع در صفحه‌ای جدا با عنوان خودکار و قابل ویرایش</p></div>
     <div class="sobi-ai-admin-item"><b class="gold">پاسخ تصویری</b><p class="muted">خواندن عکس سؤال، نمودار و برگه امتحانی پس از اتصال مدل بینایی</p></div>
@@ -758,10 +758,10 @@ input,textarea,select{min-width:0;max-width:100%}
     <p class="muted">پاسخ‌ها در نسخه نهایی با تیتر، مراحل حل، فرمول‌ها و نتیجه نهایی مرتب نمایش داده می‌شوند.</p>
    </div>
    <label for="sobiAiPrompt">پیام شما</label>
-   <textarea id="sobiAiPrompt" rows="3" placeholder="سؤالت رو اینجا بنویس..." disabled></textarea>
+   <textarea id="sobiAiPrompt" rows="3" placeholder="موضوع رو انتخاب کن و سؤالت رو بنویس..."></textarea>
    <div class="sobi-ai-admin-grid" style="margin-top:8px">
-    <button type="button" class="ghost" disabled>📎 افزودن عکس یا فایل</button>
-    <button type="button" disabled>ارسال سؤال (پس از اتصال سرویس)</button>
+    <button type="button" class="ghost" disabled title="پس از اتصال امن فعال می‌شود">📎 افزودن عکس یا فایل</button>
+    <button type="button" onclick="sobiAiSendPreview()">ارسال آزمایشی</button>
    </div>
    <p class="muted">پشتیبانی برنامه‌ریزی‌شده از عکس سؤال و جزوه، OCR و تحلیل تصویر؛ فایل‌ها باید پیش از ارسال از نظر حریم خصوصی و محتوای نامناسب بررسی شوند.</p>
    <p class="muted">محیط محترمانه و مناسب خانواده؛ فحاشی، توهین، پورنوگرافی و محتوای جنسی صریح تولید یا بازنشر نمی‌شود.</p>
@@ -795,10 +795,10 @@ input,textarea,select{min-width:0;max-width:100%}
 
  <section id="a-sobi-ai" class="section"><div class="card">
   <h3>مدیریت SOBI AI ✨</h3>
-  <div class="notice">این بخش در شاخه آزمایشی طراحی شده است. هیچ تنظیمی هنوز به سرویس واقعی متصل نیست.</div>
+  <div class="notice">نسخه آزمایشی و بدون هزینه است. هنوز به مدل هوش مصنوعی وصل نیست؛ هیچ پیام یا فایلی به سرور ارسال نمی‌شود و هیچ امتیازی کسر نمی‌شود.</div>
   <div class="sobi-ai-admin-grid">
-   <div class="sobi-ai-admin-item"><b class="gold">سهمیه رایگان</b><div class="field"><input type="number" value="10" min="0" aria-label="تعداد سؤال رایگان" disabled></div></div>
-   <div class="sobi-ai-admin-item"><b class="gold">هزینه هر پاسخ</b><div class="field"><input type="number" value="50" min="0" aria-label="هزینه امتیاز" disabled></div></div>
+   <div class="sobi-ai-admin-item"><b class="gold">سهمیه رایگان</b><p class="muted">بعداً قابل تنظیم؛ هنوز فعال نیست</p></div>
+   <div class="sobi-ai-admin-item"><b class="gold">هزینه امتیاز</b><p class="muted">فعلاً صفر؛ هیچ امتیازی کسر نمی‌شود</p></div>
    <div class="sobi-ai-admin-item"><b class="gold">حد روزانه</b><div class="field"><input type="number" value="30" min="0" aria-label="حد روزانه" disabled></div></div>
    <div class="sobi-ai-admin-item"><b class="gold">وضعیت سرویس</b><p class="muted">در انتظار اتصال امن</p></div>
   </div>
@@ -2608,6 +2608,34 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
  };
  document.addEventListener('DOMContentLoaded',refresh);
  if(document.readyState!=='loading')refresh();
+})();
+</script>
+
+<script>
+/* SOBI AI safe local prototype: no network, storage, points or file access */
+(function(){
+ const labels={study:'کمک درسی',general:'سؤالات عمومی',club:'راهنمای باشگاه',tools:'ابزارهای کاربردی'};
+ window.sobiAiChoose=function(kind){
+  const box=document.getElementById('sobiAiMessages');
+  const prompt=document.getElementById('sobiAiPrompt');
+  if(!box||!prompt||!labels[kind])return;
+  document.querySelectorAll('.sobi-ai-tile').forEach((el)=>el.classList.remove('is-selected'));
+  const btn=document.querySelector('.sobi-ai-tile[onclick="sobiAiChoose(\''+kind+'\')"]');
+  if(btn)btn.classList.add('is-selected');
+  prompt.dataset.topic=kind;
+  prompt.placeholder='سؤالت درباره '+labels[kind]+' رو بنویس...';
+  box.innerHTML='<b>'+labels[kind]+'</b><p>موضوع انتخاب شد. می‌تونی سؤال رو در کادر پایین بنویسی.</p><p class="muted">این نسخه فقط پیش‌نمایش محلی است؛ هنوز پاسخ هوش مصنوعی تولید نمی‌کند.</p>';
+  prompt.focus();
+ };
+ window.sobiAiSendPreview=function(){
+  const prompt=document.getElementById('sobiAiPrompt');
+  const box=document.getElementById('sobiAiMessages');
+  if(!prompt||!box)return;
+  const value=(prompt.value||'').trim();
+  if(!value){box.innerHTML='<b>یک سؤال بنویس</b><p>برای پیش‌نمایش، ابتدا متن سؤال رو وارد کن.</p>';return;}
+  const safe=value.replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});
+  box.innerHTML='<b>پیش‌نمایش سؤال شما</b><p>'+safe+'</p><p class="sobi-ai-status">ارسال واقعی غیرفعال است. هیچ اطلاعاتی ارسال یا ذخیره نشد و هیچ امتیازی کم نشد.</p>';
+ };
 })();
 </script>
 </body></html>
