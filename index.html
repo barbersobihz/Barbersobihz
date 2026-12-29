@@ -749,10 +749,22 @@ input,textarea,select{min-width:0;max-width:100%}
   </div>
   <div class="sobi-ai-chat">
    <div class="muted">سهمیه رایگان اولیه: ۱۰ سؤال • هر پاسخ بعدی: ۵۰ امتیاز</div>
-   <div id="sobiAiMessages" class="sobi-ai-bubble">نسخه آزمایشی رابط کاربری است؛ اتصال پاسخ‌گویی هنوز فعال نشده است.</div>
+   <div class="sobi-ai-admin-grid" style="margin:10px 0">
+    <div class="sobi-ai-admin-item"><b class="gold">گفت‌وگوهای من</b><p class="muted">هر موضوع در صفحه‌ای جدا با عنوان خودکار و قابل ویرایش</p></div>
+    <div class="sobi-ai-admin-item"><b class="gold">پاسخ تصویری</b><p class="muted">خواندن عکس سؤال، نمودار و برگه امتحانی پس از اتصال مدل بینایی</p></div>
+   </div>
+   <div id="sobiAiMessages" class="sobi-ai-bubble">
+    <b>گفت‌وگوی جدید</b><p>نسخه آزمایشی رابط کاربری است؛ اتصال پاسخ‌گویی هنوز فعال نشده است.</p>
+    <p class="muted">پاسخ‌ها در نسخه نهایی با تیتر، مراحل حل، فرمول‌ها و نتیجه نهایی مرتب نمایش داده می‌شوند.</p>
+   </div>
+   <label for="sobiAiPrompt">پیام شما</label>
    <textarea id="sobiAiPrompt" rows="3" placeholder="سؤالت رو اینجا بنویس..." disabled></textarea>
-   <button type="button" style="width:100%;margin-top:8px" disabled>ارسال سؤال (پس از اتصال سرویس فعال می‌شود)</button>
-   <p class="muted">محیط محترمانه و مناسب خانواده؛ محتوای توهین‌آمیز و جنسی صریح پذیرفته نمی‌شود.</p>
+   <div class="sobi-ai-admin-grid" style="margin-top:8px">
+    <button type="button" class="ghost" disabled>📎 افزودن عکس یا فایل</button>
+    <button type="button" disabled>ارسال سؤال (پس از اتصال سرویس)</button>
+   </div>
+   <p class="muted">پشتیبانی برنامه‌ریزی‌شده از عکس سؤال و جزوه، OCR و تحلیل تصویر؛ فایل‌ها باید پیش از ارسال از نظر حریم خصوصی و محتوای نامناسب بررسی شوند.</p>
+   <p class="muted">محیط محترمانه و مناسب خانواده؛ فحاشی، توهین، پورنوگرافی و محتوای جنسی صریح تولید یا بازنشر نمی‌شود.</p>
   </div>
  </div>
 </section>
@@ -795,6 +807,9 @@ input,textarea,select{min-width:0;max-width:100%}
   <div class="listitem">راهنمایی درباره امتیاز، رزرو، جوایز و امکانات باشگاه</div>
   <div class="listitem">امتناع از افشای اطلاعات خصوصی، مدیریتی و جزئیات فنی اختصاصی سایت</div>
   <div class="listitem">امتناع از فحاشی، توهین، پورنوگرافی و محتوای جنسی صریح</div>
+  <div class="listitem">پشتیبانی از ورودی عکس و تحلیل سؤال‌های تصویری، با کنترل فایل و محدودیت حجم</div>
+  <div class="listitem">قالب پاسخ ساختاریافته: عنوان، توضیح، مراحل حل، فرمول‌ها و جمع‌بندی</div>
+  <div class="listitem">گفت‌وگوهای موضوعی جداگانه با عنوان خودکار و امکان شروع صفحه جدید</div>
   <div class="listitem">عدم دسترسی مدل به جداول خصوصی مشتریان و کلیدهای سرویس</div>
   <h3 style="margin-top:18px">ابزارهای مدیریتی برنامه‌ریزی‌شده</h3>
   <div class="sobi-ai-admin-grid">
