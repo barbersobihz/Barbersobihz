@@ -46,3 +46,10 @@ Status: specification only. No production database, Edge Function, billing, or m
 - No model provider, API credential, or local inference server has been selected/configured.
 - Current project security checks report disabled RLS on two existing public tables and multiple SECURITY DEFINER RPC permission warnings. These are pre-existing project findings and must be reviewed carefully; do not blanket-revoke permissions or enable RLS without checking existing app dependencies and writing correct policies.
 - A development database branch may incur compute charges; obtain the quoted cost and user approval before creating one.
+
+
+## Security review update (2026-12-30)
+- Live Supabase security inspection reports RLS disabled on `public.club_reward_redemptions` and `public.telegram_bot_sessions`. Do not enable RLS blindly: existing application and bot access policies must be mapped first, then least-privilege policies added and tested.
+- The security linter also reports multiple SECURITY DEFINER functions executable by anon and/or authenticated roles. Each function's intended caller, auth checks, and data exposure must be reviewed individually; do not mass-revoke privileges because that could break current club and bot functionality.
+- Leaked-password protection is reported disabled; enablement should be planned and tested against the existing membership-code/password login flow.
+- No AI schema, AI RPC, provider secret, or production Edge Function has been created yet. No production data or site behavior has been changed by this review.
