@@ -1,0 +1,55 @@
+# SOBI AI Worker adapter — draft only
+
+**Not deployed. Not connected to the live website. No points are charged.**
+
+This Worker is a small server-side adapter between the authenticated member browser and Gemini. It keeps the Gemini key out of GitHub and the browser. It verifies the Supabase session by calling Supabase Auth's `/auth/v1/user` endpoint and never trusts a client-supplied member ID.
+
+## Required configuration
+
+Set these only in a separate Cloudflare Worker test project:
+
+- `SUPABASE_URL` — Supabase project URL.
+- `SUPABASE_ANON_KEY` — existing public anon key (not the service-role key).
+- `GEMINI_API_KEY` — secret created in Google AI Studio; never put it in source code, GitHub, or chat.
+- `GEMINI_MODEL` — exact model identifier after confirming that the account has a genuinely free tier for it.
+- `ALLOWED_ORIGIN` — exact origin of the site, without a trailing slash.
+
+Do not add a payment method, enable pay-as-you-go, or create a paid plan. If free-tier eligibility or billing requirements are unclear, stop and do not deploy.
+
+## Request contract
+
+POST JSON:
+```json
+{
+  "prompt": "Explain this question",
+  "image": {
+    "mimeType": "image/jpeg",
+    "data": "BASE64_WITHOUT_DATA_URL_PREFIX"
+  }
+}
+```
+
+Image is optional. Allowed image MIME types: JPEG, PNG, WebP. Maximum decoded image size: 4 MiB. Text limit: 6,000 characters. The browser must send the existing Supabase access token in `Authorization: Bearer ...`.
+
+Success returns `{ "answer": "...", "charged": false, "persisted": false }`.
+
+## Explicit limitations
+
+- No points/quota implementation, chat history, conversation persistence, database access, club-account lookup, admin controls, durable rate limit, or moderation service.
+- Prompt policy is defense-in-depth, not a guarantee. Production requires a separate moderation layer and abuse/rate controls.
+- Client-supplied MIME types are not proof of actual file type. Before public release, add byte-signature validation and image decode/re-encode in a trusted environment.
+- This draft has no automatic billing fallback and does not expose provider error bodies.
+- Do not use this endpoint in production until independent security review, free-tier verification, abuse controls, privacy review, and regression testing are complete.
+
+## Local smoke-test checklist
+
+- [ ] Missing/expired Supabase token returns 401.
+- [ ] Wrong Origin returns 403.
+- [ ] GET returns 405.
+- [ ] Invalid JSON / empty prompt / oversized prompt are rejected.
+- [ ] Unsupported MIME / malformed base64 / oversized image are rejected.
+- [ ] Gemini 429 returns a no-charge temporary-capacity error.
+- [ ] Provider timeout / 5xx / empty answer returns an error and no charge.
+- [ ] Successful text and image questions return a non-empty answer.
+- [ ] Secrets do not appear in source, logs, browser requests, or responses.
+- [ ] Confirm the Worker cannot access private club records or admin endpoints.
