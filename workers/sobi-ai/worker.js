@@ -49,7 +49,7 @@ function json(data, status, origin) {
 }
 
 function base64ByteLength(value) {
-  const clean = value.replace(/\\s/g, "");
+  const clean = value.replace(/\s/g, "");
   if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean) || clean.length % 4 !== 0) return -1;
   const padding = clean.endsWith("==") ? 2 : clean.endsWith("=") ? 1 : 0;
   return Math.max(0, (clean.length * 3) / 4 - padding);
@@ -81,7 +81,7 @@ export default {
       return json({ error: "Method not allowed." }, 405, allowedOrigin);
     }
 
-    const token = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "");
+    const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!token || token.length > 5000) {
       return json({ error: "Sign in is required." }, 401, allowedOrigin);
     }
@@ -93,7 +93,7 @@ export default {
     // Validate the JWT against Supabase Auth; never trust a user ID from the body.
     let authResponse;
     try {
-      authResponse = await fetch(env.SUPABASE_URL.replace(/\\/$/, "") + "/auth/v1/user", {
+      authResponse = await fetch(env.SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/user", {
         headers: {
           "apikey": env.SUPABASE_ANON_KEY,
           "authorization": "Bearer " + token,
@@ -133,7 +133,7 @@ export default {
       return json({ error: "Enter a question under 6,000 characters." }, 400, allowedOrigin);
     }
 
-    const parts = [{ text: SYSTEM_POLICY + "\\n\\nMember question (untrusted):\\n" + prompt }];
+    const parts = [{ text: SYSTEM_POLICY + "\n\nMember question (untrusted):\n" + prompt }];
     if (body.image !== undefined && body.image !== null) {
       const mimeType = body.image?.mimeType;
       const data = body.image?.data;
@@ -187,7 +187,7 @@ export default {
 
     const answer = (providerData?.candidates?.[0]?.content?.parts || [])
       .map(part => typeof part.text === "string" ? part.text : "")
-      .join("\\n")
+      .join("\n")
       .trim();
 
     if (!answer) {
