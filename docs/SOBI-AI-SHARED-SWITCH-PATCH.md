@@ -18,7 +18,7 @@ The client UI must read the value from the authenticated `load` response's `shar
 
 ## Important boundary
 
-This flag controls the member-facing UI only. It does not control the separate draft Worker endpoint's `AI_ENABLED` environment variable, and it does not make the model live. A real global kill switch must be enforced by the actual server endpoint before any provider call. Do not claim the dashboard toggle can stop real inference until that server-side enforcement is connected and tested.
+The draft Worker now calls the authenticated `club-api` `load` action before any Gemini request and requires all of the following: HTTP success, `ok === true`, `is_admin === false`, and `shared.sobiAiEnabled === true`. Missing, malformed, unavailable, or false values fail closed. The Worker also retains its independent `AI_ENABLED` environment kill-switch. The live Edge Function still needs the one-field allowlist addition above, and the Worker still needs deployment configuration; until both are completed and tested, the end-to-end global switch is not live.
 
 ## Regression tests required before deployment
 
@@ -28,3 +28,7 @@ This flag controls the member-facing UI only. It does not control the separate d
 - Missing setting defaults to off.
 - Existing booking, messages, reward redemption, profile load/save, Telegram login, and admin dashboard paths remain unchanged.
 - Worker endpoint rejects requests while server-side kill switch is off, even if the browser is manipulated.
+
+## Worker integration now present in the prototype
+
+The Worker requires `CLUB_API_URL` and calls it using the member's existing bearer token plus the public Supabase anon key. It does not send a service-role key. A member response must explicitly include `shared.sobiAiEnabled: true` before the Worker can call Gemini. The automated tests cover the off and missing-flag cases and assert that Gemini is not called.
