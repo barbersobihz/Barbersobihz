@@ -13,6 +13,7 @@ Set these only in a separate Cloudflare Worker test project:
 - `GEMINI_API_KEY` — secret created in Google AI Studio; never put it in source code, GitHub, or chat.
 - `GEMINI_MODEL` — exact model identifier after confirming that the account has a genuinely free tier for it.
 - `ALLOWED_ORIGIN` — exact origin of the site, without a trailing slash.
+- `AI_ENABLED` — set to the exact string `true` to allow requests; any other value keeps the endpoint disabled (fail-closed). This is a server deployment kill-switch, not yet connected to the admin dashboard toggle.
 
 Do not add a payment method, enable pay-as-you-go, or create a paid plan. If free-tier eligibility or billing requirements are unclear, stop and do not deploy.
 
@@ -35,7 +36,7 @@ Success returns `{ "answer": "...", "charged": false, "persisted": false }`.
 
 ## Explicit limitations
 
-- No points/quota implementation, chat history, conversation persistence, database access, club-account lookup, admin controls, durable rate limit, or moderation service.
+- No points/quota implementation, chat history, conversation persistence, database access, club-account lookup, dashboard-linked admin controls, durable rate limit, or moderation service.
 - Prompt policy is defense-in-depth, not a guarantee. Production requires a separate moderation layer and abuse/rate controls.
 - Client-supplied MIME types are not proof of actual file type. Before public release, add byte-signature validation and image decode/re-encode in a trusted environment.
 - This draft has no automatic billing fallback and does not expose provider error bodies.
