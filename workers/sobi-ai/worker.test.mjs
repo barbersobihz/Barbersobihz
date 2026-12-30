@@ -185,3 +185,51 @@ test("missing shared admin switch fails closed", async () => {
     globalThis.fetch = oldFetch;
   }
 });
+
+test("admin-shaped response is rejected by the member-only Worker contract", async () => {
+  const oldFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("/auth/v1/user")) {
+      return Response.json({ id: "verified-test-user" });
+    }
+    if (String(url).includes("/functions/v1/club-api")) {
+      return Response.json({ ok: true, is_admin: true, shared: { sobiAiEnabled: true } });
+    }
+    providerCalls++;
+    throw new Error("Gemini must not be called");
+  };
+  try {
+    const response = await worker.fetch(request("/", {
+      authorization: "Bearer valid-test-session",
+    }), env);
+    assert.equal(response.status, 503);
+    assert.equal(providerCalls, 0);
+  } finally {
+    globalThis.fetch = oldFetch;
+  }
+});
+
+test("malformed shared switch response fails closed", async () => {
+  const oldFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("/auth/v1/user")) {
+      return Response.json({ id: "verified-test-user" });
+    }
+    if (String(url).includes("/functions/v1/club-api")) {
+      return new Response("not-json", { status: 200 });
+    }
+    providerCalls++;
+    throw new Error("Gemini must not be called");
+  };
+  try {
+    const response = await worker.fetch(request("/", {
+      authorization: "Bearer valid-test-session",
+    }), env);
+    assert.equal(response.status, 503);
+    assert.equal(providerCalls, 0);
+  } finally {
+    globalThis.fetch = oldFetch;
+  }
+});
