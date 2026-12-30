@@ -2728,6 +2728,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
  if(typeof oldRenderAdmin==='function'){
   window.renderAdmin=function(){oldRenderAdmin();paintAi();sealList();};
  }
+ // Apply the shared admin switch every time a member dashboard is rendered.
+ // Member state is merged from the server's shared settings during login.
+ const oldRenderCustomer=window.renderCustomer;
+ if(typeof oldRenderCustomer==='function'){
+  window.renderCustomer=function(){oldRenderCustomer();paintAi();};
+ }
  document.addEventListener('DOMContentLoaded',function(){paintAi();sealList();});
  if(document.readyState!=='loading'){paintAi();sealList();}
 })();
