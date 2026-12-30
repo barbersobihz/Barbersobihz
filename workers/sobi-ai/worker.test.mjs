@@ -233,3 +233,30 @@ test("malformed shared switch response fails closed", async () => {
     globalThis.fetch = oldFetch;
   }
 });
+
+test("rejects image data whose bytes do not match the declared MIME type", async () => {
+  const oldFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("/auth/v1/user")) {
+      return Response.json({ id: "verified-test-user" });
+    }
+    if (String(url).includes("/functions/v1/club-api")) {
+      return Response.json({ ok: true, is_admin: false, shared: { sobiAiEnabled: true } });
+    }
+    providerCalls++;
+    throw new Error("Gemini must not receive mismatched image bytes");
+  };
+  try {
+    const response = await worker.fetch(request("/", {
+      authorization: "Bearer valid-test-session",
+      body: JSON.stringify({ prompt: "Read this", image: { mimeType: "image/png", data: "aGVsbG8=" } }),
+    }), env);
+    const body = await response.json();
+    assert.equal(response.status, 400);
+    assert.match(body.error, /does not match/);
+    assert.equal(providerCalls, 0);
+  } finally {
+    globalThis.fetch = oldFetch;
+  }
+});
