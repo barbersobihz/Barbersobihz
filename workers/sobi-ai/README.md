@@ -13,7 +13,8 @@ Set these only in a separate Cloudflare Worker test project:
 - `GEMINI_API_KEY` — secret created in Google AI Studio; never put it in source code, GitHub, or chat.
 - `GEMINI_MODEL` — exact model identifier after confirming that the account has a genuinely free tier for it.
 - `ALLOWED_ORIGIN` — exact origin of the site, without a trailing slash.
-- `AI_ENABLED` — set to the exact string `true` to allow requests; any other value keeps the endpoint disabled (fail-closed). This is a server deployment kill-switch, not yet connected to the admin dashboard toggle.
+- `AI_ENABLED` — set to the exact string `true` to allow requests; any other value keeps the endpoint disabled (fail-closed).
+- `CLUB_API_URL` — the exact Supabase `club-api` Edge Function URL. Before calling Gemini, the Worker sends the member's bearer token to the authenticated `load` action and requires `shared.sobiAiEnabled === true` and `is_admin === false`. Missing or unavailable shared settings block inference.
 
 Do not add a payment method, enable pay-as-you-go, or create a paid plan. If free-tier eligibility or billing requirements are unclear, stop and do not deploy.
 
@@ -66,3 +67,7 @@ node --test workers/sobi-ai/worker.test.mjs
 A GitHub Actions workflow is also included at `.github/workflows/sobi-ai-tests.yml`. GitHub only starts push-triggered workflows that exist on the repository's default branch, so this branch-only workflow will not run automatically until it is reviewed and merged to the default branch. No deployment step is defined.
 
 These tests are contract checks, not a full security audit. They do not prove rate limiting, moderation, image byte-signature validation, provider free-tier eligibility, or production readiness.
+
+## Live backend change status
+
+A one-field patch was staged from the currently active Supabase `club-api` source into `supabase/functions/club-api/index.ts`: the authenticated member `safeShared` allowlist now includes `sobiAiEnabled: shared.sobiAiEnabled === true`. This source is staged in the prototype branch only; it has not been deployed to the active Supabase function. Do not deploy the function or the Worker until the existing booking, member login, Telegram, rewards, and admin flows have been regression-tested.
