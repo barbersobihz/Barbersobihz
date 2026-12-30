@@ -1,0 +1,30 @@
+# Shared SOBI AI switch — backend patch (reviewed, not deployed)
+
+The admin toggle already stores `data.sobiAiEnabled` through the existing admin `save` action into `club_settings.app_state`. The current `club-api` Edge Function's customer `load` response builds a `safeShared` allowlist but does not include this flag. Therefore the customer interface cannot reliably receive the admin's shared setting from the backend.
+
+## Minimal customer-load allowlist change
+
+In `club-api`, inside the customer `load` branch, add this property to `safeShared`:
+
+```ts
+sobiAiEnabled: shared.sobiAiEnabled === true,
+```
+
+This is deliberately a strict boolean. Missing, null, malformed, or non-true values resolve to `false` (fail closed).
+
+## Client behavior
+
+The client UI must read the value from the authenticated `load` response's `shared.sobiAiEnabled` field and update its local in-memory display state. Do not use localStorage as the authority. The admin toggle continues to save through the existing admin-only `save` path.
+
+## Important boundary
+
+This flag controls the member-facing UI only. It does not control the separate draft Worker endpoint's `AI_ENABLED` environment variable, and it does not make the model live. A real global kill switch must be enforced by the actual server endpoint before any provider call. Do not claim the dashboard toggle can stop real inference until that server-side enforcement is connected and tested.
+
+## Regression tests required before deployment
+
+- Admin changes the switch to off; a fresh member session receives `shared.sobiAiEnabled === false` and AI controls are disabled.
+- Admin changes it to on; a fresh member session receives `true`.
+- A non-admin cannot change `club_settings.app_state` or the shared flag.
+- Missing setting defaults to off.
+- Existing booking, messages, reward redemption, profile load/save, Telegram login, and admin dashboard paths remain unchanged.
+- Worker endpoint rejects requests while server-side kill switch is off, even if the browser is manipulated.
