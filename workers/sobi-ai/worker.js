@@ -15,6 +15,7 @@
 
 const MAX_TEXT_CHARS = 6000;
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_REQUEST_BYTES = 6 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const SYSTEM_POLICY = `
 You are SOBI AI, the family-friendly assistant for the Sobi Barber customer club.
@@ -46,6 +47,35 @@ function json(data, status, origin) {
       } : {}),
     },
   });
+}
+
+async function readJsonLimited(request, limit) {
+  if (!request.body) throw new Error("empty");
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > limit) {
+        await reader.cancel();
+        throw new Error("too_large");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  const source = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  return JSON.parse(source);
 }
 
 function base64ByteLength(value) {
@@ -98,6 +128,7 @@ export default {
           "apikey": env.SUPABASE_ANON_KEY,
           "authorization": "Bearer " + token,
         },
+        signal: AbortSignal.timeout(10000),
       });
     } catch {
       return json({ error: "Authentication service unavailable." }, 503, allowedOrigin);
@@ -116,16 +147,26 @@ export default {
       return json({ error: "Could not verify your session." }, 401, allowedOrigin);
     }
 
-    const contentLength = Number(request.headers.get("content-length") || 0);
-    if (contentLength > 6 * 1024 * 1024) {
-      return json({ error: "Request is too large." }, 413, allowedOrigin);
+    const contentLengthHeader = request.headers.get("content-length");
+    if (contentLengthHeader !== null) {
+      const contentLength = Number(contentLengthHeader);
+      if (!Number.isSafeInteger(contentLength) || contentLength < 0) {
+        return json({ error: "Invalid content length." }, 400, allowedOrigin);
+      }
+      if (contentLength > MAX_REQUEST_BYTES) {
+        return json({ error: "Request is too large." }, 413, allowedOrigin);
+      }
     }
 
     let body;
     try {
-      body = await request.json();
-    } catch {
-      return json({ error: "Invalid JSON request." }, 400, allowedOrigin);
+      body = await readJsonLimited(request, MAX_REQUEST_BYTES);
+    } catch (error) {
+      return json({
+        error: error?.message === "too_large"
+          ? "Request is too large."
+          : "Invalid JSON request.",
+      }, error?.message === "too_large" ? 413 : 400, allowedOrigin);
     }
 
     const prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
