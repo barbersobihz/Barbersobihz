@@ -21,6 +21,7 @@ const env = {
   AI_ENABLED: "true",
   SUPABASE_URL: "https://example.supabase.co",
   SUPABASE_ANON_KEY: "public-anon-test-key",
+  CLUB_API_URL: "https://example.supabase.co/functions/v1/club-api",
   GEMINI_API_KEY: "test-only-key",
   GEMINI_MODEL: "test-model",
 };
@@ -91,6 +92,9 @@ test("successful response explicitly reports no points charged and no persistenc
     if (String(url).includes("/auth/v1/user")) {
       return Response.json({ id: "verified-test-user" });
     }
+    if (String(url).includes("/functions/v1/club-api")) {
+      return Response.json({ ok: true, is_admin: false, shared: { sobiAiEnabled: true } });
+    }
     return Response.json({
       candidates: [{ content: { parts: [{ text: "A safe test answer." }] } }],
     });
@@ -104,7 +108,7 @@ test("successful response explicitly reports no points charged and no persistenc
     assert.equal(body.answer, "A safe test answer.");
     assert.equal(body.charged, false);
     assert.equal(body.persisted, false);
-    assert.equal(calls, 2);
+    assert.equal(calls, 3);
   } finally {
     globalThis.fetch = oldFetch;
   }
@@ -116,6 +120,9 @@ test("provider quota exhaustion returns a no-charge temporary error", async () =
     if (String(url).includes("/auth/v1/user")) {
       return Response.json({ id: "verified-test-user" });
     }
+    if (String(url).includes("/functions/v1/club-api")) {
+      return Response.json({ ok: true, is_admin: false, shared: { sobiAiEnabled: true } });
+    }
     return new Response("quota details must not leak", { status: 429 });
   };
   try {
@@ -126,6 +133,54 @@ test("provider quota exhaustion returns a no-charge temporary error", async () =
     assert.equal(response.status, 503);
     assert.match(body.error, /No points were deducted/);
     assert.equal(JSON.stringify(body).includes("quota details"), false);
+  } finally {
+    globalThis.fetch = oldFetch;
+  }
+});
+
+test("shared admin switch off blocks inference before contacting Gemini", async () => {
+  const oldFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("/auth/v1/user")) {
+      return Response.json({ id: "verified-test-user" });
+    }
+    if (String(url).includes("/functions/v1/club-api")) {
+      return Response.json({ ok: true, is_admin: false, shared: { sobiAiEnabled: false } });
+    }
+    providerCalls++;
+    throw new Error("Gemini must not be called");
+  };
+  try {
+    const response = await worker.fetch(request("/", {
+      authorization: "Bearer valid-test-session",
+    }), env);
+    assert.equal(response.status, 503);
+    assert.equal(providerCalls, 0);
+  } finally {
+    globalThis.fetch = oldFetch;
+  }
+});
+
+test("missing shared admin switch fails closed", async () => {
+  const oldFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("/auth/v1/user")) {
+      return Response.json({ id: "verified-test-user" });
+    }
+    if (String(url).includes("/functions/v1/club-api")) {
+      return Response.json({ ok: true, is_admin: false, shared: {} });
+    }
+    providerCalls++;
+    throw new Error("Gemini must not be called");
+  };
+  try {
+    const response = await worker.fetch(request("/", {
+      authorization: "Bearer valid-test-session",
+    }), env);
+    assert.equal(response.status, 503);
+    assert.equal(providerCalls, 0);
   } finally {
     globalThis.fetch = oldFetch;
   }
