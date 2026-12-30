@@ -79,6 +79,30 @@ async function readJsonLimited(request, limit) {
   return JSON.parse(source);
 }
 
+function imageSignatureMatches(mimeType, data) {
+  // Inspect only the first 12 decoded bytes; the full image remains in base64
+  // for Gemini, and malformed/unsupported content is rejected before upload.
+  let prefix;
+  try {
+    const sample = atob(data.slice(0, 16));
+    prefix = Array.from(sample, (char) => char.charCodeAt(0));
+  } catch {
+    return false;
+  }
+  if (mimeType === "image/jpeg") {
+    return prefix[0] === 0xff && prefix[1] === 0xd8 && prefix[2] === 0xff;
+  }
+  if (mimeType === "image/png") {
+    return [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+      .every((byte, index) => prefix[index] === byte);
+  }
+  if (mimeType === "image/webp") {
+    return String.fromCharCode(...prefix.slice(0, 4)) === "RIFF" &&
+      String.fromCharCode(...prefix.slice(8, 12)) === "WEBP";
+  }
+  return false;
+}
+
 function base64ByteLength(value) {
   const clean = value.replace(/\s/g, "");
   if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean) || clean.length % 4 !== 0) return -1;
@@ -223,6 +247,9 @@ export default {
       const bytes = base64ByteLength(data);
       if (bytes < 1 || bytes > MAX_IMAGE_BYTES) {
         return json({ error: "Image must be smaller than 4 MB." }, 413, allowedOrigin);
+      }
+      if (!imageSignatureMatches(mimeType, data)) {
+        return json({ error: "Image content does not match its declared file type." }, 400, allowedOrigin);
       }
       parts.push({ inlineData: { mimeType, data } });
     }
