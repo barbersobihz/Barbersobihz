@@ -1,0 +1,30 @@
+name: SOBI AI prototype checks
+
+on:
+  push:
+    branches:
+      - feature/sobi-ai-prototype
+    paths:
+      - "workers/sobi-ai/**"
+      - ".github/workflows/sobi-ai-tests.yml"
+  pull_request:
+    paths:
+      - "workers/sobi-ai/**"
+      - ".github/workflows/sobi-ai-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  worker-contract-tests:
+    name: Worker contract tests (no secrets, no deployment)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out prototype branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run dependency-free tests
+        run: node --test workers/sobi-ai/worker.test.mjs
