@@ -2685,7 +2685,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
  };
  function sealList(){
   const box=$('sobiOfficialSealMembers');if(!box)return;
-  const approved=(data.users||[]).filter(u=>u.loyaltyApproved===true);
+  const approved=(data.users||[]).filter(u=>u.loyaltyApproved===true||u.loyaltyStatus==='approved');
   box.innerHTML=approved.length?'<b class="gold">اعضای دارای مهر رسمی</b>'+approved.map(u=>'<div class="listitem"><b>'+esc(u.first||'')+' '+esc(u.last||'')+'</b> <span class="mini-tag">'+esc(u.id)+'</span><button type="button" class="ghost" onclick="document.getElementById(\'sobiOfficialSealMember\').value=\''+esc(u.id)+'\'">انتخاب</button></div>').join(''):'<p class="muted">هنوز مهری برای اعضا فعال نشده است.</p>';
  }
  function findSealMember(){
@@ -2698,17 +2698,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
  window.sobiAdminApproveCardSeal=function(){
   const u=findSealMember();if(!u)return;
   if(!confirm('مهر رسمی طلایی روی پشت کارت این عضو فعال شود؟'))return;
-  u.loyaltyApproved=true;u.loyaltyRequested=true;
-  if(!save())return;
-  sealList();if(typeof renderAdmin==='function')renderAdmin();
-  toast('مهر رسمی پشت کارت فعال شد');
+  // Reuse the site's established approval path so the member record is
+  // saved through the existing remote-save pipeline and the card refreshes.
+  if(typeof window.approveLoyaltyMember==='function'){
+   window.approveLoyaltyMember(u.id);
+  }else{
+   u.loyaltyApproved=true;u.loyaltyStatus='approved';u.loyaltyRequested=true;
+   if(!window.save())return;
+   if(typeof renderCustomer==='function'&&current===u.id)renderCustomer();
+   if(typeof renderAdmin==='function')renderAdmin();
+   toast('مهر رسمی پشت کارت فعال شد');
+  }
+  sealList();
  };
  window.sobiAdminRevokeCardSeal=function(){
   const u=findSealMember();if(!u)return;
   if(!confirm('مهر رسمی تأیید از پشت کارت این عضو برداشته شود؟'))return;
   u.loyaltyApproved=false;
-  if(!save())return;
-  sealList();if(typeof renderAdmin==='function')renderAdmin();
+  u.loyaltyStatus='none';
+  u.loyaltyRequested=false;
+  u.adminStamps=Array.isArray(u.adminStamps)?u.adminStamps.filter(x=>x.type!=='official-loyalty-seal'):u.adminStamps;
+  if(!window.save())return;
+  if(typeof renderAdmin==='function')renderAdmin();
+  if(typeof renderCustomer==='function'&&current===u.id)renderCustomer();
+  sealList();
   toast('مهر رسمی از کارت برداشته شد');
  };
  const oldRenderAdmin=window.renderAdmin;
