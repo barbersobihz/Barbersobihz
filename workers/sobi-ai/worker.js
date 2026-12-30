@@ -111,6 +111,12 @@ export default {
       return json({ error: "Method not allowed." }, 405, allowedOrigin);
     }
 
+    // Fail closed: the operator must explicitly enable the server-side switch.
+    // This is a deployment kill-switch, not yet the in-dashboard member toggle.
+    if (env.AI_ENABLED !== "true") {
+      return json({ error: "SOBI AI is currently disabled by management." }, 503, allowedOrigin);
+    }
+
     const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!token || token.length > 5000) {
       return json({ error: "Sign in is required." }, 401, allowedOrigin);
