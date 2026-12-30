@@ -3,7 +3,8 @@
  *
  * Required Worker secrets/vars:
  *   SUPABASE_URL       (var)
- *   SUPABASE_ANON_KEY  (secret or var)
+ *   SUPABASE_ANON_KEY  (publishable/anon key; never a service-role key)
+ *   CLUB_API_URL       (var; exact Supabase club-api function URL)
  *   GEMINI_API_KEY     (secret; never commit it)
  *   GEMINI_MODEL       (var; choose only after checking free-tier availability)
  *   ALLOWED_ORIGIN     (var; exact production site origin)
@@ -122,7 +123,7 @@ export default {
       return json({ error: "Sign in is required." }, 401, allowedOrigin);
     }
 
-    if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY || !env.GEMINI_API_KEY || !env.GEMINI_MODEL) {
+    if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY || !env.CLUB_API_URL || !env.GEMINI_API_KEY || !env.GEMINI_MODEL) {
       return json({ error: "AI service is not configured." }, 503, allowedOrigin);
     }
 
@@ -151,6 +152,38 @@ export default {
     }
     if (!authUser || typeof authUser.id !== "string") {
       return json({ error: "Could not verify your session." }, 401, allowedOrigin);
+    }
+
+    // Enforce the same management-controlled setting used by the member UI.
+    // The Edge Function must expose shared.sobiAiEnabled as a strict boolean.
+    // Missing, malformed, unavailable, or false values all fail closed.
+    let switchResponse;
+    try {
+      switchResponse = await fetch(env.CLUB_API_URL, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "apikey": env.SUPABASE_ANON_KEY,
+          "authorization": "Bearer " + token,
+        },
+        body: JSON.stringify({ action: "load" }),
+        signal: AbortSignal.timeout(10000),
+      });
+    } catch {
+      return json({ error: "Management settings are temporarily unavailable. No points were deducted." }, 503, allowedOrigin);
+    }
+    if (!switchResponse.ok) {
+      return json({ error: "Management settings could not be verified. No points were deducted." }, 503, allowedOrigin);
+    }
+    let switchData;
+    try {
+      switchData = await switchResponse.json();
+    } catch {
+      return json({ error: "Management settings could not be verified. No points were deducted." }, 503, allowedOrigin);
+    }
+    if (switchData?.ok !== true || switchData?.is_admin !== false ||
+        switchData?.shared?.sobiAiEnabled !== true) {
+      return json({ error: "SOBI AI is currently disabled by management. No points were deducted." }, 503, allowedOrigin);
     }
 
     const contentLengthHeader = request.headers.get("content-length");
