@@ -6,7 +6,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { pathToFileURL } from "node:url";
 
 const sourceUrl = new URL("./worker.js", import.meta.url);
 const workerSource = await readFile(sourceUrl, "utf8");
