@@ -54,3 +54,15 @@ Success returns `{ "answer": "...", "charged": false, "persisted": false }`.
 - [ ] Successful text and image questions return a non-empty answer.
 - [ ] Secrets do not appear in source, logs, browser requests, or responses.
 - [ ] Confirm the Worker cannot access private club records or admin endpoints.
+
+## Automated contract tests
+
+The prototype includes dependency-free Node.js tests for the origin boundary, CORS preflight, server-side kill switch, Supabase session rejection, successful no-charge response, and provider quota exhaustion. Run them from the repository root with:
+
+```sh
+node --test workers/sobi-ai/worker.test.mjs
+```
+
+A GitHub Actions workflow is also included at `.github/workflows/sobi-ai-tests.yml`. GitHub only starts push-triggered workflows that exist on the repository's default branch, so this branch-only workflow will not run automatically until it is reviewed and merged to the default branch. No deployment step is defined.
+
+These tests are contract checks, not a full security audit. They do not prove rate limiting, moderation, image byte-signature validation, provider free-tier eligibility, or production readiness.
