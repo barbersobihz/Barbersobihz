@@ -2654,6 +2654,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
 })();
 </script>
 
+<script>
 /* SOBI AI server-controlled admin switch; no local fallback */
 (function(){
  const $=id=>document.getElementById(id);
@@ -2697,6 +2698,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
   }finally{if(button)button.disabled=false;}
  };
 })();
+</script>
 
 <script src="workers/sobi-ai/sobi-ai-client.js" defer></script>
 </body></html>
