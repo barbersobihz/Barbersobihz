@@ -644,31 +644,23 @@ input,textarea,select{min-width:0;max-width:100%}
    <div style="width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-size:27px;color:var(--gold)">✦</div>
    <div><h2 style="color:var(--gold);margin:0">SOBI AI</h2><div class="muted">دستیار هوشمند باشگاه مشتریان</div></div>
   </div>
-  <p class="muted">سلام! برای درس، کارهای روزمره یا راهنمایی باشگاه از من کمک بگیر.</p>
+  <p class="muted">برای درس، پرسش‌های عمومی، ترجمه و راهنمایی باشگاه از من کمک بگیر.</p>
   <div class="sobi-ai-grid">
    <button class="sobi-ai-tile" type="button" onclick="sobiAiChoose('study')"><span class="ai-icon">🎓</span><b>کمک درسی</b><small>از مدرسه تا دانشگاه</small></button>
    <button class="sobi-ai-tile" type="button" onclick="sobiAiChoose('general')"><span class="ai-icon">🧠</span><b>سؤالات عمومی</b><small>علم، فناوری و زندگی</small></button>
    <button class="sobi-ai-tile" type="button" onclick="sobiAiChoose('club')"><span class="ai-icon">👑</span><b>راهنمای باشگاه</b><small>امتیاز، رزرو و جوایز</small></button>
-   <button class="sobi-ai-tile" type="button" onclick="sobiAiChoose('tools')"><span class="ai-icon">✨</span><b>ابزارهای کاربردی</b><small>ترجمه، نگارش، خلاصه‌سازی و برنامه‌ریزی</small></button>
+   <button class="sobi-ai-tile" type="button" onclick="sobiAiChoose('tools')"><span class="ai-icon">✨</span><b>ابزارهای کاربردی</b><small>ترجمه، نگارش و خلاصه‌سازی</small></button>
   </div>
   <div class="sobi-ai-chat">
-   <div class="muted">وضعیت: نسخه آزمایشی • اتصال هوش مصنوعی هنوز فعال نیست • بدون پرداخت</div>
-   <div class="sobi-ai-admin-grid" style="margin:10px 0">
-    <div class="sobi-ai-admin-item"><b class="gold">گفت‌وگوهای من</b><p class="muted">هر موضوع در صفحه‌ای جدا با عنوان خودکار و قابل ویرایش</p></div>
-    <div class="sobi-ai-admin-item"><b class="gold">پاسخ تصویری</b><p class="muted">خواندن عکس سؤال، نمودار و برگه امتحانی پس از اتصال مدل بینایی</p></div>
-   </div>
-   <div id="sobiAiMessages" class="sobi-ai-bubble">
-    <b>گفت‌وگوی جدید</b><p>نسخه آزمایشی رابط کاربری است؛ اتصال پاسخ‌گویی هنوز فعال نشده است.</p>
-    <p class="muted">پاسخ‌ها در نسخه نهایی با تیتر، مراحل حل، فرمول‌ها و نتیجه نهایی مرتب نمایش داده می‌شوند.</p>
+   <div id="sobiAiConnectionState" class="muted">موتور پاسخ‌گویی: Cloudflare Workers AI • نسخه متنی</div>
+   <div id="sobiAiMessages" class="sobi-ai-bubble" aria-live="polite">
+    <b>گفت‌وگوی جدید</b><p>سلام! موضوعت رو انتخاب کن و سؤالت رو بنویس.</p>
    </div>
    <label for="sobiAiPrompt">پیام شما</label>
-   <textarea id="sobiAiPrompt" rows="3" placeholder="موضوع رو انتخاب کن و سؤالت رو بنویس..."></textarea>
-   <div class="sobi-ai-admin-grid" style="margin-top:8px">
-    <button type="button" class="ghost" disabled title="پس از اتصال امن فعال می‌شود">📎 افزودن عکس یا فایل</button>
-    <button type="button" onclick="sobiAiSendPreview()">ارسال آزمایشی</button>
-   </div>
-   <p class="muted">پشتیبانی برنامه‌ریزی‌شده از عکس سؤال و جزوه، OCR و تحلیل تصویر؛ فایل‌ها باید پیش از ارسال از نظر حریم خصوصی و محتوای نامناسب بررسی شوند.</p>
-   <p class="muted">محیط محترمانه و مناسب خانواده؛ فحاشی، توهین، پورنوگرافی و محتوای جنسی صریح تولید یا بازنشر نمی‌شود.</p>
+   <textarea id="sobiAiPrompt" rows="3" maxlength="4000" placeholder="سؤالت رو اینجا بنویس..."></textarea>
+   <p class="muted">برای ارسال سریع‌تر می‌تونی از Ctrl + Enter استفاده کنی. در این نسخه عکس و فایل پشتیبانی نمی‌شود.</p>
+   <button type="button" onclick="sobiAiSendPreview()">ارسال پیام</button>
+   <p class="muted">لطفاً اطلاعات خصوصی، رمز عبور و اطلاعات بانکی را در گفتگو وارد نکن.</p>
   </div>
  </div>
 </section>
@@ -773,13 +765,13 @@ input,textarea,select{min-width:0;max-width:100%}
  <div class="tabs" id="adminTabs"><button class="active" data-tab="a-overview">نمای کلی</button><button data-tab="a-customers">مشتریان</button><button data-tab="a-my-customers">مشتری‌های من</button><button data-tab="a-raffles">قرعه‌کشی‌ها</button><button data-tab="a-bookings">نوبت‌ها</button><button data-tab="a-gallery">آپلود گالری</button><button data-tab="a-messages">پیام‌ها</button><button data-tab="a-wallet">کیف پول و برداشت‌ها</button><button data-tab="a-engagement">بازی و ماموریت‌ها</button><button data-tab="a-puzzle">مدیریت پازل 🧩</button><button data-tab="a-stamps">دفترچه مهر</button><button data-tab="a-recovery">بازیابی حساب</button><button data-tab="a-rewards">جوایز</button><button data-tab="a-content">خدمات و اخبار</button><button data-tab="a-settings">تنظیمات</button><button data-tab="a-sobi-ai">مدیریت SOBI AI</button></div>
  <section id="a-sobi-ai" class="section"><div class="card">
   <h3>مدیریت SOBI AI ✨</h3>
-  <div class="notice">نسخه آزمایشی و بدون هزینه است. کلید روشن/خاموش فعلاً فقط پیش‌نمایش همین نسخه را در این مرورگر کنترل می‌کند؛ تا اتصال تنظیمات امن سمت سرور، روی همه اعضا اعمال نمی‌شود و مدل واقعی پاسخ نمی‌دهد.</div>
+  <div class="notice">موتور پاسخ‌گویی: Cloudflare Workers AI با سهمیه رایگان محدود. کلید مدیریت از تنظیمات امن سرور خوانده می‌شود؛ در صورت پایان سهمیه روزانه، پاسخ‌گویی تا بازنشانی سهمیه متوقف خواهد شد.</div>
   <div class="sobi-ai-admin-item" style="margin:12px 0">
    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <div><b class="gold">کلید اصلی هوش مصنوعی</b><p id="sobiAiAdminState" class="muted">در حال بررسی وضعیت…</p></div>
     <button type="button" id="sobiAiMasterToggle" class="ghost" aria-pressed="false" onclick="sobiAiAdminToggle()">خاموش</button>
    </div>
-   <p class="muted">وضعیت فعلی: کلید آزمایشی و محلی است. برای کنترل سراسری همه اعضا باید تنظیمات امن سمت سرور ساخته و تست شود؛ این نسخه هنوز پاسخ واقعی تولید نمی‌کند.</p>
+   <p class="muted">این کلید برای همه اعضا از سمت سرور کنترل می‌شود. خاموش‌کردن آن، درخواست‌های جدید را متوقف می‌کند.</p>
   </div>
   <div class="sobi-ai-admin-grid">
    <div class="sobi-ai-admin-item"><b class="gold">سهمیه رایگان</b><p class="muted">بعداً قابل تنظیم؛ هنوز فعال نیست</p></div>
@@ -792,7 +784,7 @@ input,textarea,select{min-width:0;max-width:100%}
   <div class="listitem">راهنمایی درباره امتیاز، رزرو، جوایز و امکانات باشگاه</div>
   <div class="listitem">امتناع از افشای اطلاعات خصوصی، مدیریتی و جزئیات فنی اختصاصی سایت</div>
   <div class="listitem">امتناع از فحاشی، توهین، پورنوگرافی و محتوای جنسی صریح</div>
-  <div class="listitem">پشتیبانی از ورودی عکس و تحلیل سؤال‌های تصویری، با کنترل فایل و محدودیت حجم</div>
+  <div class="listitem">نسخه فعلی فقط چت متنی دارد؛ ارسال عکس و فایل غیرفعال است.</div>
   <div class="listitem">قالب پاسخ ساختاریافته: عنوان، توضیح، مراحل حل، فرمول‌ها و جمع‌بندی</div>
   <div class="listitem">گفت‌وگوهای موضوعی جداگانه با عنوان خودکار و امکان شروع صفحه جدید</div>
   <div class="listitem">عدم دسترسی مدل به جداول خصوصی مشتریان و کلیدهای سرویس</div>
@@ -2696,4 +2688,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
  };
 })();
 
+<script src="workers/sobi-ai/sobi-ai-client.js" defer></script>
 </body></html>
