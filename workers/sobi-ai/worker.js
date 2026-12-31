@@ -75,12 +75,12 @@ export default {
       return json({ error: "AI service is not configured." }, 503, allowedOrigin);
     }
 
-    const token = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "");
+    const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!token || token.length > 5000) return json({ error: "Sign in is required." }, 401, allowedOrigin);
 
     let authResponse;
     try {
-      authResponse = await fetch(env.SUPABASE_URL.replace(/\\/$/, "") + "/auth/v1/user", {
+      authResponse = await fetch(env.SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/user", {
         headers: { apikey: env.SUPABASE_ANON_KEY, authorization: "Bearer " + token },
         signal: AbortSignal.timeout(10000),
       });
