@@ -1279,6 +1279,7 @@ function applyRemoteState(result){
   el('adminView')?.classList.remove('hidden');
   remoteReady=true;
   renderAdmin();
+  if(typeof window.sobiAiLoadAdminState==='function')window.sobiAiLoadAdminState();
   switchTab('adminTabs','a-overview');
   toast('ورود مدیریت انجام شد؛ اطلاعات از سرور دریافت شد.');
   return;
@@ -2671,6 +2672,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
    launch.querySelectorAll('.sobi-ai-tile').forEach(b=>{b.disabled=!on;b.style.opacity=on?'1':'.55';});
   }
  }
+ window.sobiAiLoadAdminState=async function(){
+  const state=$('sobiAiAdminState');
+  try{
+   const result=await window.sobiEdge('admin_sobi_ai_settings',{mode:'load'});
+   paint(result.enabled===true);
+  }catch(error){
+   if(state)state.textContent='دریافت وضعیت ممکن نشد؛ دسترسی مدیریت یا اتصال سرور را بررسی کن.';
+  }
+ };
  window.sobiAiAdminToggle=async function(){
   const button=$('sobiAiMasterToggle'),state=$('sobiAiAdminState');
   if(button)button.disabled=true;
