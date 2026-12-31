@@ -1,14 +1,15 @@
 /**
- * SOBI AI — text-only Cloudflare Worker adapter.
- * Draft only: not deployed and not connected to production.
+ * SOBI AI — text-only Cloudflare Worker using Cloudflare Workers AI.
+ * Draft only: isolated branch; not deployed or connected to production.
  *
- * Required vars/secrets:
+ * Required vars:
  * SUPABASE_URL, SUPABASE_ANON_KEY, CLUB_API_URL, ALLOWED_ORIGIN,
- * AI_API_URL (full OpenAI-compatible /chat/completions endpoint),
- * AI_MODEL, AI_API_KEY (secret), AI_ENABLED="true".
+ * AI_ENABLED="true".
+ * Required Cloudflare binding: AI (Workers AI).
  */
 const MAX_TEXT_CHARS = 6000;
 const MAX_REQUEST_BYTES = 24 * 1024;
+const MODEL = "@cf/zai-org/glm-4.7-flash";
 const SYSTEM_POLICY = `
 You are SOBI AI, the family-friendly assistant for the Sobi Barber customer club.
 Answer in the language used by the member. Be accurate, clear, and structured.
@@ -54,12 +55,6 @@ async function readJsonLimited(request, limit) {
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
 }
-function validProviderUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password;
-  } catch { return false; }
-}
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -75,13 +70,13 @@ export default {
     }
     if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, allowedOrigin);
     if (env.AI_ENABLED !== "true") return json({ error: "SOBI AI is currently disabled by management." }, 503, allowedOrigin);
+    if (!env.AI || typeof env.AI.run !== "function" || !env.SUPABASE_URL ||
+        !env.SUPABASE_ANON_KEY || !env.CLUB_API_URL) {
+      return json({ error: "AI service is not configured." }, 503, allowedOrigin);
+    }
 
     const token = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "");
     if (!token || token.length > 5000) return json({ error: "Sign in is required." }, 401, allowedOrigin);
-    if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY || !env.CLUB_API_URL ||
-        !env.AI_API_KEY || !env.AI_MODEL || !validProviderUrl(env.AI_API_URL)) {
-      return json({ error: "AI service is not configured." }, 503, allowedOrigin);
-    }
 
     let authResponse;
     try {
@@ -137,39 +132,27 @@ export default {
       return json({ error: "Enter a question under 6,000 characters." }, 400, allowedOrigin);
     }
 
-    let providerResponse;
+    let modelResult;
     try {
-      providerResponse = await fetch(env.AI_API_URL, {
-        method: "POST",
-        headers: { "content-type": "application/json", authorization: "Bearer " + env.AI_API_KEY },
-        body: JSON.stringify({
-          model: env.AI_MODEL,
-          messages: [
-            { role: "system", content: SYSTEM_POLICY },
-            { role: "user", content: prompt },
-          ],
-          temperature: 0.35,
-          max_tokens: 1800,
-          stream: false,
-        }),
-        signal: AbortSignal.timeout(30000),
+      modelResult = await env.AI.run(MODEL, {
+        messages: [
+          { role: "system", content: SYSTEM_POLICY },
+          { role: "user", content: prompt },
+        ],
+        max_tokens: 1800,
+        temperature: 0.35,
+        stream: false,
       });
-    } catch { return json({ error: "AI is temporarily unavailable. Please try again." }, 502, allowedOrigin); }
-    if (!providerResponse.ok) {
-      return json({ error: providerResponse.status === 429
-        ? "AI capacity is temporarily exhausted. No points were deducted."
-        : "AI could not complete this request. No points were deducted." },
-        providerResponse.status === 429 ? 503 : 502, allowedOrigin);
+    } catch {
+      return json({ error: "AI is temporarily unavailable or today's free capacity is exhausted. No points were deducted." }, 503, allowedOrigin);
     }
-    let providerData;
-    try { providerData = await providerResponse.json(); } catch {
-      return json({ error: "AI returned an unreadable response. No points were deducted." }, 502, allowedOrigin);
-    }
-    const answer = providerData?.choices?.[0]?.message?.content;
+    const answer = typeof modelResult?.response === "string"
+      ? modelResult.response
+      : modelResult?.choices?.[0]?.message?.content;
     if (typeof answer !== "string" || !answer.trim()) {
       return json({ error: "AI did not return a text answer. No points were deducted." }, 502, allowedOrigin);
     }
     // Intentionally no billing, points deduction, or chat persistence in this draft.
-    return json({ answer: answer.trim(), charged: false, persisted: false }, 200, allowedOrigin);
+    return json({ answer: answer.trim(), charged: false, persisted: false, model: MODEL }, 200, allowedOrigin);
   },
 };
