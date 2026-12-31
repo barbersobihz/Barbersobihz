@@ -1,0 +1,23 @@
+name: SOBI AI Worker tests
+
+on:
+  push:
+    branches: [feature/sobi-ai-main-port]
+    paths:
+      - "workers/sobi-ai/**"
+      - ".github/workflows/sobi-ai-worker-tests.yml"
+  pull_request:
+    branches: [feature/sobi-ai-main-port]
+    paths:
+      - "workers/sobi-ai/**"
+      - ".github/workflows/sobi-ai-worker-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test workers/sobi-ai/worker.test.mjs
