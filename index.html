@@ -769,7 +769,7 @@ function logout(){current='';localStorage.removeItem('bsclub_current');$('custom
 function updateProfile(){let u=user(),f=$('editFirst').value.trim(),l=$('editLast').value.trim();if(!f||!l)return toast('نام و نام خانوادگی اجباری است');u.first=f;u.last=l;u.phone=$('editPhone').value.trim();save();renderCustomer();toast('پروفایل ذخیره شد')}
 function switchTab(group,id){let root=$(group).parentElement;root.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));root.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));}
 document.querySelectorAll('.tabs').forEach(t=>t.addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(!b)return;switchTab(t.id,b.dataset.tab);if(t.id==='adminTabs')renderAdmin()}));
-function renderCustomer(){let u=user();if(!u)return;$('hello').textContent=u.first+' '+u.last;$('points').textContent=u.points;$('level').textContent=u.points>=700?'الماسی':u.points>=350?'طلایی':u.points>=150?'نقره‌ای':'برنزی';$('memberCode').textContent=u.id;$('editFirst').value=u.first;$('editLast').value=u.last;$('editPhone').value=u.phone||'';$('dailyText').textContent=u.daily===today()?'امتیاز امروز دریافت شده ✓':'با ورود روزانه +۱۰';$('bookingCount').textContent=data.bookings.filter(b=>b.user===current).length;$('unreadCount').textContent=data.messages.filter(m=>m.user===current&&!m.readByUser).length;
+function renderCustomer(){let u=user();if(!u)return;$('hello').textContent=u.first+' '+u.last;$('points').textContent=u.points;$('level').textContent=u.points>=15000?'VIP الماسی':u.points>=10000?'پلاتینیوم':u.points>=7500?'یاقوتی':u.points>=5000?'الماسی':u.points>=3000?'طلایی':u.points>=1000?'نقره‌ای':'برنزی';$('memberCode').textContent=u.id;$('editFirst').value=u.first;$('editLast').value=u.last;$('editPhone').value=u.phone||'';$('dailyText').textContent=u.daily===today()?'امتیاز امروز دریافت شده ✓':'با ورود روزانه +۱۰';$('bookingCount').textContent=data.bookings.filter(b=>b.user===current).length;$('unreadCount').textContent=data.messages.filter(m=>m.user===current&&!m.readByUser).length;
 $('customerServices').innerHTML=data.services.map(s=>`<div class="listitem"><b>${esc(s.name)}</b><div class="muted">${esc(s.price)}</div></div>`).join('')||'<p class="muted">خدمتی ثبت نشده</p>';
 $('bookService').innerHTML=data.services.map((s,i)=>`<option value="${i}">${esc(s.name)} — ${esc(s.price)}</option>`).join('');$('myBookings').innerHTML=data.bookings.filter(b=>b.user===current).map(b=>`<div class="listitem"><b>${esc(b.service)}</b><div class="booking-meta"><span>تاریخ<br>${esc(b.date)}</span><span>ساعت<br><b dir="ltr">${esc(b.time)}</b></span><span>وضعیت<br>${esc(b.status)}</span></div></div>`).join('')||'<p class="muted">هنوز نوبتی نداری.</p>';
 $('rewardsList').innerHTML=data.rewards.map((r,i)=>`<div class="listitem"><b>${esc(r.name)}</b><p class="muted">هزینه: ${r.cost} امتیاز</p><button onclick="redeem(${i})">درخواست جایزه</button></div>`).join('')||'<p class="muted">جایزه‌ای موجود نیست.</p>';
@@ -2471,7 +2471,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
  function refresh(){
   const u=member();if(!u)return;
   const visits=Number(u.visits)||0,points=Number(u.points)||0;
-  const level=points>=700?'الماسی':points>=350?'طلایی':points>=150?'نقره‌ای':'برنزی';
+  const level=points>=15000?'VIP الماسی':points>=10000?'پلاتینیوم':points>=7500?'یاقوتی':points>=5000?'الماسی':points>=3000?'طلایی':points>=1000?'نقره‌ای':'برنزی';
   if($('cardHolder'))$('cardHolder').textContent=[u.first,u.last].filter(Boolean).join(' ')||'دارنده کارت';
   if($('cardVisits'))$('cardVisits').textContent=fmt(visits);
   if($('cardLevel'))$('cardLevel').textContent=level;
@@ -2518,7 +2518,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
    ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=34;ctx.shadowOffsetY=20;ctx.drawImage(art,x,y,w,h);ctx.restore();
    ctx.save();ctx.fillStyle='rgba(8,8,8,.88)';ctx.fillRect(x+24,y+h-150,w-48,122);ctx.restore();
    ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#f5d997';
-   const visits=Number(u.visits)||0,points=Number(u.points)||0,level=points>=700?'الماسی':points>=350?'طلایی':points>=150?'نقره‌ای':'برنزی';
+   const visits=Number(u.visits)||0,points=Number(u.points)||0,level=points>=15000?'VIP الماسی':points>=10000?'پلاتینیوم':points>=7500?'یاقوتی':points>=5000?'الماسی':points>=3000?'طلایی':points>=1000?'نقره‌ای':'برنزی';
    ctx.font='bold 25px Tahoma, sans-serif';ctx.fillText([u.first,u.last].filter(Boolean).join(' ')||'دارنده کارت',540,y+h-110);
    ctx.font='20px Tahoma, sans-serif';ctx.fillText('مراجعه: '+fmt(visits)+'   •   سطح: '+level+'   •   امتیاز: '+fmt(points),540,y+h-72);
    ctx.font='18px Tahoma, sans-serif';ctx.fillText('کد عضویت: '+String(u.id||'—')+'   •   اعتبار تا: '+String(u.cardExpiry||'—'),540,y+h-42);
