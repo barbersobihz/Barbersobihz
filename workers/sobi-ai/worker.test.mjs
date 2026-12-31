@@ -9,7 +9,7 @@ const source = await readFile(new URL("./worker.js", import.meta.url), "utf8");
 const moduleSource = source.replace("export default {", "const worker = {");
 if (moduleSource === source) throw new Error("Could not load Worker module source");
 const { default: worker } = await import("data:text/javascript;base64," +
-  Buffer.from(moduleSource + "\\nexport default worker;").toString("base64"));
+  Buffer.from(moduleSource + "\nexport default worker;").toString("base64"));
 const origin = "https://barbersobihz.github.io";
 const env = {
   ALLOWED_ORIGIN: origin, AI_ENABLED: "true",
