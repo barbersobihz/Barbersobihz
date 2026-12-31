@@ -1,0 +1,13 @@
+name = "sobi-ai"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[vars]
+ALLOWED_ORIGIN = "https://barbersobihz.github.io"
+SUPABASE_URL = "https://ujqhacwwyngywvnzzzci.supabase.co"
+CLUB_API_URL = "https://ujqhacwwyngywvnzzzci.supabase.co/functions/v1/club-api"
+AI_ENABLED = "true"
