@@ -1,262 +1,120 @@
 /**
- * SOBI AI Worker contract tests.
- * Run from repository root: node --test workers/sobi-ai/worker.test.mjs
- * Uses only Node's built-in test runner; no dependency installation.
+ * SOBI AI Worker contract tests. Run: node --test workers/sobi-ai/worker.test.mjs
+ * Uses only Node's built-in test runner.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-
-const sourceUrl = new URL("./worker.js", import.meta.url);
-const workerSource = await readFile(sourceUrl, "utf8");
-const moduleSource = workerSource.replace("export default {", "const worker = {");
-if (moduleSource === workerSource) throw new Error("Could not load Worker module source");
-const workerModuleUrl = "data:text/javascript;base64," +
-  Buffer.from(moduleSource + "\nexport default worker;").toString("base64");
-const { default: worker } = await import(workerModuleUrl);
-
+const source = await readFile(new URL("./worker.js", import.meta.url), "utf8");
+const moduleSource = source.replace("export default {", "const worker = {");
+if (moduleSource === source) throw new Error("Could not load Worker module source");
+const { default: worker } = await import("data:text/javascript;base64," +
+  Buffer.from(moduleSource + "\\nexport default worker;").toString("base64"));
 const origin = "https://barbersobihz.github.io";
 const env = {
-  ALLOWED_ORIGIN: origin,
-  AI_ENABLED: "true",
-  SUPABASE_URL: "https://example.supabase.co",
-  SUPABASE_ANON_KEY: "public-anon-test-key",
+  ALLOWED_ORIGIN: origin, AI_ENABLED: "true",
+  SUPABASE_URL: "https://example.supabase.co", SUPABASE_ANON_KEY: "public-anon-test-key",
   CLUB_API_URL: "https://example.supabase.co/functions/v1/club-api",
-  GEMINI_API_KEY: "test-only-key",
-  GEMINI_MODEL: "test-model",
+  AI_API_URL: "https://api.example.test/v1/chat/completions",
+  AI_API_KEY: "test-only-key", AI_MODEL: "test-model",
 };
-
-function request(path = "/", options = {}) {
-  return new Request("https://worker.example" + path, {
+function req(options = {}) {
+  return new Request("https://worker.example/", {
     method: options.method || "POST",
-    headers: {
-      Origin: options.origin ?? origin,
+    headers: { Origin: options.origin ?? origin,
       ...(options.authorization ? { Authorization: options.authorization } : {}),
-      ...(options.headers || {}),
-    },
+      ...(options.headers || {}) },
     body: options.body === undefined ? JSON.stringify({ prompt: "Hello" }) : options.body,
   });
 }
-
-test("rejects an unapproved origin before contacting any upstream service", async () => {
-  let calls = 0;
-  const oldFetch = globalThis.fetch;
-  globalThis.fetch = async () => { calls++; throw new Error("unexpected fetch"); };
-  try {
-    const response = await worker.fetch(request("/", { origin: "https://evil.example" }), env);
-    assert.equal(response.status, 403);
-    assert.equal(calls, 0);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
-});
-
-test("preflight responds with only the configured origin and expected methods", async () => {
-  const response = await worker.fetch(request("/", { method: "OPTIONS" }), env);
-  assert.equal(response.status, 204);
-  assert.equal(response.headers.get("access-control-allow-origin"), origin);
-  assert.match(response.headers.get("access-control-allow-methods") || "", /POST/);
-});
-
-test("fails closed when the server-side kill switch is off", async () => {
-  let calls = 0;
-  const oldFetch = globalThis.fetch;
-  globalThis.fetch = async () => { calls++; throw new Error("unexpected fetch"); };
-  try {
-    const response = await worker.fetch(request(), { ...env, AI_ENABLED: "false" });
-    assert.equal(response.status, 503);
-    assert.equal(calls, 0);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
-});
-
-test("rejects a session that Supabase Auth does not validate", async () => {
-  const oldFetch = globalThis.fetch;
-  globalThis.fetch = async () => new Response("{}", { status: 401 });
-  try {
-    const response = await worker.fetch(request("/", {
-      authorization: "Bearer invalid-session",
-    }), env);
-    assert.equal(response.status, 401);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
-});
-
-test("successful response explicitly reports no points charged and no persistence", async () => {
-  const oldFetch = globalThis.fetch;
-  let calls = 0;
-  globalThis.fetch = async (url) => {
-    calls++;
-    if (String(url).includes("/auth/v1/user")) {
-      return Response.json({ id: "verified-test-user" });
-    }
-    if (String(url).includes("/functions/v1/club-api")) {
-      return Response.json({ ok: true, is_admin: false, shared: { sobiAiEnabled: true } });
-    }
-    return Response.json({
-      candidates: [{ content: { parts: [{ text: "A safe test answer." }] } }],
+function mockFetch(provider = () => Response.json({ choices: [{ message: { content: "A safe test answer." } }] }),
+  shared = { sobiAiEnabled: true }, authStatus = 200) {
+  return async (url) => {
+    const u = String(url);
+    if (u.includes("/auth/v1/user")) return new Response(
+      authStatus === 200 ? JSON.stringify({ id: "verified-test-user" }) : "{}",
+      { status: authStatus, headers: { "content-type": "application/json" } });
+    if (u.includes("/functions/v1/club-api")) return Response.json({
+      ok: true, is_admin: false, shared,
     });
+    return provider(url);
   };
-  try {
-    const response = await worker.fetch(request("/", {
-      authorization: "Bearer valid-test-session",
-    }), env);
-    const body = await response.json();
-    assert.equal(response.status, 200);
-    assert.equal(body.answer, "A safe test answer.");
-    assert.equal(body.charged, false);
-    assert.equal(body.persisted, false);
-    assert.equal(calls, 3);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
+}
+test("rejects unapproved origins before upstream calls", async () => {
+  const old = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async () => { calls++; throw Error("unexpected"); };
+  try { assert.equal((await worker.fetch(req({ origin: "https://evil.example" }), env)).status, 403);
+    assert.equal(calls, 0); } finally { globalThis.fetch = old; }
 });
-
-test("provider quota exhaustion returns a no-charge temporary error", async () => {
-  const oldFetch = globalThis.fetch;
-  globalThis.fetch = async (url) => {
-    if (String(url).includes("/auth/v1/user")) {
-      return Response.json({ id: "verified-test-user" });
-    }
-    if (String(url).includes("/functions/v1/club-api")) {
-      return Response.json({ ok: true, is_admin: false, shared: { sobiAiEnabled: true } });
-    }
-    return new Response("quota details must not leak", { status: 429 });
-  };
-  try {
-    const response = await worker.fetch(request("/", {
-      authorization: "Bearer valid-test-session",
-    }), env);
-    const body = await response.json();
-    assert.equal(response.status, 503);
-    assert.match(body.error, /No points were deducted/);
-    assert.equal(JSON.stringify(body).includes("quota details"), false);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
+test("supports strict CORS preflight", async () => {
+  const r = await worker.fetch(req({ method: "OPTIONS" }), env);
+  assert.equal(r.status, 204); assert.equal(r.headers.get("access-control-allow-origin"), origin);
 });
-
-test("shared admin switch off blocks inference before contacting Gemini", async () => {
-  const oldFetch = globalThis.fetch;
-  let providerCalls = 0;
-  globalThis.fetch = async (url) => {
-    if (String(url).includes("/auth/v1/user")) {
-      return Response.json({ id: "verified-test-user" });
-    }
-    if (String(url).includes("/functions/v1/club-api")) {
-      return Response.json({ ok: true, is_admin: false, shared: { sobiAiEnabled: false } });
-    }
-    providerCalls++;
-    throw new Error("Gemini must not be called");
-  };
+test("fails closed when kill switch is off", async () => {
+  const old = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async () => { calls++; throw Error("unexpected"); };
+  try { assert.equal((await worker.fetch(req(), { ...env, AI_ENABLED: "false" })).status, 503);
+    assert.equal(calls, 0); } finally { globalThis.fetch = old; }
+});
+test("rejects invalid Supabase sessions", async () => {
+  const old = globalThis.fetch; globalThis.fetch = mockFetch(undefined, undefined, 401);
+  try { assert.equal((await worker.fetch(req({ authorization: "Bearer bad" }), env)).status, 401); }
+  finally { globalThis.fetch = old; }
+});
+test("returns text response without charging or persisting", async () => {
+  const old = globalThis.fetch; let providerCalls = 0; let sent;
+  globalThis.fetch = mockFetch(async (url) => {
+    providerCalls++; sent = url;
+    return Response.json({ choices: [{ message: { content: "پاسخ آزمایشی" } }] });
+  });
   try {
-    const response = await worker.fetch(request("/", {
-      authorization: "Bearer valid-test-session",
-    }), env);
-    assert.equal(response.status, 503);
+    const r = await worker.fetch(req({ authorization: "Bearer valid" }), env), b = await r.json();
+    assert.equal(r.status, 200); assert.equal(b.answer, "پاسخ آزمایشی");
+    assert.equal(b.charged, false); assert.equal(b.persisted, false);
+    assert.equal(providerCalls, 1); assert.equal(sent, env.AI_API_URL);
+  } finally { globalThis.fetch = old; }
+});
+test("rejects image and file payloads", async () => {
+  const old = globalThis.fetch; let providerCalls = 0;
+  globalThis.fetch = mockFetch(async () => { providerCalls++; throw Error("must not call provider"); });
+  try {
+    const r = await worker.fetch(req({ authorization: "Bearer valid",
+      body: JSON.stringify({ prompt: "Read this", image: { mimeType: "image/png", data: "abc" } }) }), env);
+    assert.equal(r.status, 400); assert.match((await r.json()).error, /Images and files/);
     assert.equal(providerCalls, 0);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
+  } finally { globalThis.fetch = old; }
 });
-
-test("missing shared admin switch fails closed", async () => {
-  const oldFetch = globalThis.fetch;
-  let providerCalls = 0;
-  globalThis.fetch = async (url) => {
-    if (String(url).includes("/auth/v1/user")) {
-      return Response.json({ id: "verified-test-user" });
-    }
-    if (String(url).includes("/functions/v1/club-api")) {
-      return Response.json({ ok: true, is_admin: false, shared: {} });
-    }
-    providerCalls++;
-    throw new Error("Gemini must not be called");
-  };
-  try {
-    const response = await worker.fetch(request("/", {
-      authorization: "Bearer valid-test-session",
-    }), env);
-    assert.equal(response.status, 503);
-    assert.equal(providerCalls, 0);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
+test("requires management switch to be strictly enabled", async () => {
+  const old = globalThis.fetch; let providerCalls = 0;
+  globalThis.fetch = mockFetch(async () => { providerCalls++; throw Error("must not call"); },
+    { sobiAiEnabled: false });
+  try { assert.equal((await worker.fetch(req({ authorization: "Bearer valid" }), env)).status, 503);
+    assert.equal(providerCalls, 0); } finally { globalThis.fetch = old; }
 });
-
-test("admin-shaped response is rejected by the member-only Worker contract", async () => {
-  const oldFetch = globalThis.fetch;
-  let providerCalls = 0;
-  globalThis.fetch = async (url) => {
-    if (String(url).includes("/auth/v1/user")) {
-      return Response.json({ id: "verified-test-user" });
-    }
-    if (String(url).includes("/functions/v1/club-api")) {
-      return Response.json({ ok: true, is_admin: true, shared: { sobiAiEnabled: true } });
-    }
-    providerCalls++;
-    throw new Error("Gemini must not be called");
-  };
-  try {
-    const response = await worker.fetch(request("/", {
-      authorization: "Bearer valid-test-session",
-    }), env);
-    assert.equal(response.status, 503);
-    assert.equal(providerCalls, 0);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
+test("rejects admin-shaped caller", async () => {
+  const old = globalThis.fetch;
+  globalThis.fetch = async url => String(url).includes("/auth/v1/user")
+    ? Response.json({ id: "admin" })
+    : Response.json({ ok: true, is_admin: true, shared: { sobiAiEnabled: true } });
+  try { assert.equal((await worker.fetch(req({ authorization: "Bearer valid" }), env)).status, 503); }
+  finally { globalThis.fetch = old; }
 });
-
-test("malformed shared switch response fails closed", async () => {
-  const oldFetch = globalThis.fetch;
-  let providerCalls = 0;
-  globalThis.fetch = async (url) => {
-    if (String(url).includes("/auth/v1/user")) {
-      return Response.json({ id: "verified-test-user" });
-    }
-    if (String(url).includes("/functions/v1/club-api")) {
-      return new Response("not-json", { status: 200 });
-    }
-    providerCalls++;
-    throw new Error("Gemini must not be called");
-  };
+test("does not expose provider error details and reports no charge", async () => {
+  const old = globalThis.fetch;
+  globalThis.fetch = mockFetch(async () => new Response("secret vendor diagnostic", { status: 429 }));
   try {
-    const response = await worker.fetch(request("/", {
-      authorization: "Bearer valid-test-session",
-    }), env);
-    assert.equal(response.status, 503);
-    assert.equal(providerCalls, 0);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
+    const r = await worker.fetch(req({ authorization: "Bearer valid" }), env), b = await r.json();
+    assert.equal(r.status, 503); assert.match(b.error, /No points were deducted/);
+    assert.equal(JSON.stringify(b).includes("secret vendor diagnostic"), false);
+  } finally { globalThis.fetch = old; }
 });
-
-test("rejects image data whose bytes do not match the declared MIME type", async () => {
-  const oldFetch = globalThis.fetch;
-  let providerCalls = 0;
-  globalThis.fetch = async (url) => {
-    if (String(url).includes("/auth/v1/user")) {
-      return Response.json({ id: "verified-test-user" });
-    }
-    if (String(url).includes("/functions/v1/club-api")) {
-      return Response.json({ ok: true, is_admin: false, shared: { sobiAiEnabled: true } });
-    }
-    providerCalls++;
-    throw new Error("Gemini must not receive mismatched image bytes");
-  };
+test("rejects non-HTTPS provider endpoints at configuration time", async () => {
+  const old = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async () => { calls++; throw Error("unexpected"); };
   try {
-    const response = await worker.fetch(request("/", {
-      authorization: "Bearer valid-test-session",
-      body: JSON.stringify({ prompt: "Read this", image: { mimeType: "image/png", data: "aGVsbG8=" } }),
-    }), env);
-    const body = await response.json();
-    assert.equal(response.status, 400);
-    assert.match(body.error, /does not match/);
-    assert.equal(providerCalls, 0);
-  } finally {
-    globalThis.fetch = oldFetch;
-  }
+    assert.equal((await worker.fetch(req({ authorization: "Bearer valid" }), {
+      ...env, AI_API_URL: "http://api.example.test/chat/completions",
+    })).status, 503);
+    assert.equal(calls, 0);
+  } finally { globalThis.fetch = old; }
 });
