@@ -2626,33 +2626,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
  if(document.readyState!=='loading')refresh();
 })();
 </script>
-<script>
-/* SOBI AI safe local prototype: no network, storage, points or file access */
-(function(){
- const labels={study:'کمک درسی',general:'سؤالات عمومی',club:'راهنمای باشگاه',tools:'ابزارهای کاربردی'};
- window.sobiAiChoose=function(kind){
-  const box=document.getElementById('sobiAiMessages');
-  const prompt=document.getElementById('sobiAiPrompt');
-  if(!box||!prompt||!labels[kind])return;
-  document.querySelectorAll('.sobi-ai-tile').forEach((el)=>el.classList.remove('is-selected'));
-  const btn=document.querySelector('.sobi-ai-tile[onclick="sobiAiChoose(\''+kind+'\')"]');
-  if(btn)btn.classList.add('is-selected');
-  prompt.dataset.topic=kind;
-  prompt.placeholder='سؤالت درباره '+labels[kind]+' رو بنویس...';
-  box.innerHTML='<b>'+labels[kind]+'</b><p>موضوع انتخاب شد. می‌تونی سؤال رو در کادر پایین بنویسی.</p><p class="muted">این نسخه فقط پیش‌نمایش محلی است؛ هنوز پاسخ هوش مصنوعی تولید نمی‌کند.</p>';
-  prompt.focus();
- };
- window.sobiAiSendPreview=function(){
-  const prompt=document.getElementById('sobiAiPrompt');
-  const box=document.getElementById('sobiAiMessages');
-  if(!prompt||!box)return;
-  const value=(prompt.value||'').trim();
-  if(!value){box.innerHTML='<b>یک سؤال بنویس</b><p>برای پیش‌نمایش، ابتدا متن سؤال رو وارد کن.</p>';return;}
-  const safe=value.replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});
-  box.innerHTML='<b>پیش‌نمایش سؤال شما</b><p>'+safe+'</p><p class="sobi-ai-status">ارسال واقعی غیرفعال است. هیچ اطلاعاتی ارسال یا ذخیره نشد و هیچ امتیازی کم نشد.</p>';
- };
-})();
-</script>
+
 
 <script>
 /* SOBI AI server-controlled admin switch; no local fallback */
