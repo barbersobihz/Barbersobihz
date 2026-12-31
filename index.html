@@ -2660,4 +2660,40 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]
  };
 })();
 </script>
+
+/* SOBI AI server-controlled admin switch; no local fallback */
+(function(){
+ const $=id=>document.getElementById(id);
+ function paint(on){
+  const button=$('sobiAiMasterToggle'),state=$('sobiAiAdminState');
+  if(button){button.textContent=on?'روشن ✓':'خاموش';button.classList.toggle('good',on);button.classList.toggle('ghost',!on);button.setAttribute('aria-pressed',String(on));}
+  if(state)state.textContent=on?'کلید سراسری روشن است؛ آماده‌سازی اتصال مدل ادامه دارد.':'هوش مصنوعی برای همه اعضا خاموش است.';
+  const launch=document.querySelector('#c-ai .sobi-ai-launch');
+  if(launch){
+   let notice=$('sobiAiDisabledNotice');
+   if(!on){
+    if(!notice){notice=document.createElement('div');notice.id='sobiAiDisabledNotice';notice.className='notice';notice.textContent='هوش مصنوعی فعلاً توسط مدیریت خاموش شده است.';launch.prepend(notice);}
+    notice.hidden=false;
+   }else if(notice){notice.hidden=true;}
+   const prompt=$('sobiAiPrompt');if(prompt)prompt.disabled=!on;
+   launch.querySelectorAll('.sobi-ai-tile').forEach(b=>{b.disabled=!on;b.style.opacity=on?'1':'.55';});
+  }
+ }
+ window.sobiAiAdminToggle=async function(){
+  const button=$('sobiAiMasterToggle'),state=$('sobiAiAdminState');
+  if(button)button.disabled=true;
+  if(state)state.textContent='در حال دریافت وضعیت و ذخیره تغییر…';
+  try{
+   const current=await window.sobiEdge('admin_sobi_ai_settings',{mode:'load'});
+   const next=!current.enabled;
+   const result=await window.sobiEdge('admin_sobi_ai_settings',{mode:'update',enabled:next});
+   paint(result.enabled===true);
+   if(typeof toast==='function')toast(result.enabled?'کلید سراسری SOBI AI روشن شد.':'کلید سراسری SOBI AI خاموش شد.');
+  }catch(error){
+   if(state)state.textContent='ذخیره نشد؛ اتصال یا دسترسی مدیریت را بررسی کن.';
+   if(typeof toast==='function')toast(error?.message||'ذخیره تنظیمات ناموفق بود.');
+  }finally{if(button)button.disabled=false;}
+ };
+})();
+
 </body></html>
